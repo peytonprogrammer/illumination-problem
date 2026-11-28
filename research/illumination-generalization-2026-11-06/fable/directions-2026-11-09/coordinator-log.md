@@ -2164,3 +2164,9 @@ Added the L1-L4 proof architecture to PROGRAM.md. L1 (area bound / descent) is t
 - d240 review: no wrong step. Reran nothing beyond the reviewer's named checks (its checks_a.py covers the three named rooms). Forwarded verdict and corrections to Astra. Board claim released.
 - Daniel: "think of new ideas, work backwards". Generated five ideas; prior-work check by concept in RESULTS.md found all five (d241 table). Asked Astra to confirm the area ≤ W − 4 corollary only.
 - Ask to Daniel: approve a recount of rooms at areas 13–16, W ≤ 20, with the certificate test (closes the d240 gap).
+
+## 2026-11-28 08:27 HST d242 (Daniel: "keep thinking of new ideas ... from first principles")
+- Worked the chain from strands and cusps; reached TR + connectivity. Prior-work check by concept before any claim (lesson from d239): only d14's x-lit refutation is close.
+- Predictions written first. pilot.py on the 22-wall room, two fold rows, one hand-built staircase. All held.
+- Found the 10-wall wall-mark dark pair by hand while testing the k = 1 count on wall marks.
+- Briefed Astra: closest earlier note; TR versus B′; the wall-mark count. No census run.
