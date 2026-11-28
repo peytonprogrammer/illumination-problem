@@ -2170,3 +2170,10 @@ Added the L1-L4 proof architecture to PROGRAM.md. L1 (area bound / descent) is t
 - Predictions written first. pilot.py on the 22-wall room, two fold rows, one hand-built staircase. All held.
 - Found the 10-wall wall-mark dark pair by hand while testing the k = 1 count on wall marks.
 - Briefed Astra: closest earlier note; TR versus B′; the wall-mark count. No census run.
+
+## 2026-11-28 08:37 HST d242 census run (Daniel: "ok go")
+- Predictions C1–C5 and the gate written before the run. 1% sample first: 1 second.
+- d236 sample returned zero embedded rooms: that list is the non-embedded control. My description to Daniel ("1.38M rooms") was wrong; corrected in the README.
+- Full d237 run: 60 seconds wall, 10 CPU-minutes. Added an existing d9 subset list for W ≤ 20 coverage. Did not re-run any enumerator.
+- After the first pass, added the largest bound for certificate pairs and reran both lists. Counts unchanged.
+- Read Astra's tr-split.md. No review launched: no closure, and the wall-mark minima don't change a decision on the interior goal.

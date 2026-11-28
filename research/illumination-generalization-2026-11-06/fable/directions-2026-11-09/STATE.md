@@ -496,3 +496,11 @@ Wall budget (d145): R22's darkness costs a corner-only site plus all 6 axial ref
 - Pilot on four named rooms: unreached = certificate-disjoint, no relay triples. Predictions held.
 - Surprise: a hand-built 10-wall staircase (area 5) has two dark smooth-wall points, by a one-line parity proof. Interior marks are essential to the goal.
 - Ask to Daniel: census-wide certificate and tracing test with wall marks. Estimate 2–4%, unchanged.
+
+## 2026-11-28 08:37 HST — d242: census run with wall marks
+- Ran the certificate and tracing test on 634,779 embedded rooms (W 22–26, d237 list) and a 12,802-room d9 subset (area ≤ 12). Zero reached certificate pairs, zero unreached pairs without a certificate, zero relay triples.
+- Dark pairs with wall marks: 4 in the 22-wall room (known from d60); in the subset, 8 wall–wall at W = 12, 4 wall–interior at W = 16, 30 at W = 22.
+- New necessary condition: a W ≤ 20 proof must use that both marks are interior (16-wall room with one interior mark dark).
+- Correction: the d236 list has no embedded rooms; no W ≤ 20 embedded list exists. The full W ≤ 20 run needs the enumerator and Daniel's approval.
+- Astra's tr-split.md (unreviewed): TR + connectivity split is exact (E = E*, E* = P); certificate minima 10 and 16 walls with wall marks; triangle test fails as an iff; all nine reflex corners of the 22-wall room are individually necessary.
+- Estimate 2–4%, unchanged. Nothing moved it: the result is evidence for the conjecture, not a step of B′.

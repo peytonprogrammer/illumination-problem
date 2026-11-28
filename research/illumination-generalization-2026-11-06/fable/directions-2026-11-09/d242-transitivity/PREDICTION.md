@@ -9,3 +9,14 @@ Named rooms only: the 22-wall room (dark.tsv) and the two area-14 fold rows (fol
 - P1 (90%): in each room, lighting among same-class regular points is transitive.
 - P2 (75%): a same-class pair is unreached exactly when its block sets on the canonical partition are disjoint.
 - P3 (85%): the 22-wall room has at least one unreached pair with a wall mark.
+
+## Census-wide run (approved by Daniel, "ok go"; written 2026-11-28 08:30 HST, before the run)
+
+Scope: embedded discs only in the d236 and d237 lists (area ≤ 16). Marks: all regular lattice points, interior and smooth-wall. Certificate test on the canonical partition, then bounded tracing with escalation (B = 12, 40, 100). Gate: a 1% sample first; if the forecast exceeds 120 CPU-minutes, stop and report.
+
+- C1 (98%): interior–interior dark pairs are exactly the 22-wall room's pair.
+- C2 (95%): no certificate-disjoint pair is reached by a chord.
+- C3 (80%): every pair unreached at the last bound is certificate-disjoint.
+- C4 (85%): no relay triple (transitivity holds on every room).
+- C5 (70%): at least 1,000 dark pairs with a wall mark at W ≤ 20.
+- Stop result: a pair unreached at B = 100 without a certificate goes to Astra's exact decider before any claim.
