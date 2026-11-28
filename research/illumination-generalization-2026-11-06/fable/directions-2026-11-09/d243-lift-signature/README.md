@@ -35,3 +35,10 @@ Every pair with an unreached lift has one of two causes:
 ## Route close
 
 Closed the same day. Surprise worth keeping: the quadrant rule. Avoidable expense: none (5 CPU-minutes).
+
+## Astra's answer (2026-11-28 09:01 HST) and my replay
+
+- **The by-quadrant rule is false as a rule.** Room: the d242 staircase reflected across x = 0 and y = 1 (20 cells, 28 walls). S = (−1,1), T = (1,1), direction (1,4). The chord passes T, reflects at the wall point (2,1) and returns to T. It leaves S through a block-8 cell and arrives through a block-6 cell. My tracer and partition reproduce this. So the two W = 24 pairs fit the rule by observation only; it isn't a certificate.
+- **The midpoint cause needs a forbidden midpoint**, not only the symmetry (her example: the square [0,4]², (1,1) to (3,3)).
+- **Mixed fold-plus-midpoint darkness:** not excluded, not exhibited.
+- **Area is settled for it anyway (her claim, unreviewed):** any nontrivial canonical quotient forces n ≤ 2r = W − 4, even when the marks have equal images. At W ≤ 20 that is area ≤ 16, inside the census. So the mixed case can't be a gap for the goal.

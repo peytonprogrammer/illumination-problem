@@ -511,3 +511,4 @@ Wall budget (d145): R22's darkness costs a corner-only site plus all 6 axial ref
 - Per-lift counting gives no 8-versus-9 step (prediction S3 failed). Route closed.
 - Open question sent to Astra: can fold (three lifts) plus midpoint (fourth lift) make a pair dark with overlapping block sets, and which earlier note covers it.
 - Estimate 2–4%, unchanged.
+- 2026-11-28 09:01 HST: Astra answered the d243 question. By-quadrant rule false (28-wall counterexample, replayed). Mixed fold-plus-midpoint darkness isn't excluded, but any nontrivial quotient forces area ≤ W − 4 (her claim, unreviewed), so it can't be a gap at W ≤ 20. No open route.
