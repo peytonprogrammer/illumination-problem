@@ -2177,3 +2177,7 @@ Added the L1-L4 proof architecture to PROGRAM.md. L1 (area bound / descent) is t
 - Full d237 run: 60 seconds wall, 10 CPU-minutes. Added an existing d9 subset list for W ≤ 20 coverage. Did not re-run any enumerator.
 - After the first pass, added the largest bound for certificate pairs and reran both lists. Counts unchanged.
 - Read Astra's tr-split.md. No review launched: no closure, and the wall-mark minima don't change a decision on the interior goal.
+
+## 2026-11-28 08:56 HST d243 (Daniel: "keep thinking")
+- Worked the problem on the doubled room: wall marks and interior marks are both regular points there, and a room pair gets one lift per bounce-parity type. Prior-work search first: affine group on marks (d91, d92, l1-affine-transfer-obstruction.md) and large monodromy (l1-large-monodromy.md) already cover the group ideas I derived; dropped them.
+- Untested idea: lift signature. Prediction file first, then 5 CPU-minutes on existing lists. Result and route close in d243 README.

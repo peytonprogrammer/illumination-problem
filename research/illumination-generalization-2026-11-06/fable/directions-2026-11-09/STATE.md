@@ -504,3 +504,10 @@ Wall budget (d145): R22's darkness costs a corner-only site plus all 6 axial ref
 - Correction: the d236 list has no embedded rooms; no W ≤ 20 embedded list exists. The full W ≤ 20 run needs the enumerator and Daniel's approval.
 - Astra's tr-split.md (unreviewed): TR + connectivity split is exact (E = E*, E* = P); certificate minima 10 and 16 walls with wall marks; triangle test fails as an iff; all nine reflex corners of the 22-wall room are individually necessary.
 - Estimate 2–4%, unchanged. Nothing moved it: the result is evidence for the conjecture, not a step of B′.
+
+## 2026-11-28 08:56 HST — d243: lift signature (new idea, tested, closed)
+- Tallied which of the four mirror lifts of each interior pair is lit, on the d9 subset and the d237 list. 8 of 62,669 pairs outside the 22-wall room have an unreached lift.
+- Two causes cover all of them: the half-turn midpoint (odd-odd lift), and a fold that forbids by quadrant even when block sets overlap.
+- Per-lift counting gives no 8-versus-9 step (prediction S3 failed). Route closed.
+- Open question sent to Astra: can fold (three lifts) plus midpoint (fourth lift) make a pair dark with overlapping block sets, and which earlier note covers it.
+- Estimate 2–4%, unchanged.
