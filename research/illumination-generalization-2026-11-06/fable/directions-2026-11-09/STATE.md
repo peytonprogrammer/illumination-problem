@@ -485,3 +485,8 @@ Wall budget (d145): R22's darkness costs a corner-only site plus all 6 axial ref
 - d240: cert-a.md claims 1–4 CORRECT, claim 5 CORRECT WITH GAPS. A′ stands for interior same-class pairs. Gap: d9's room list is independently checked only through area 12; no human review of d9 found.
 - d241: backward chain. Five ideas, all map to closed routes (d87, d59/d115–d117, d55/d237, d220, cert-b). New corollary to confirm: certificate-dark rooms have area ≤ W − 4.
 - W ≤ 20 estimate: 2–4%, unchanged. No route to B′ with named leverage.
+
+## 2026-11-28 08:12 HST — status
+- Astra confirmed the area law in cert-a.md (appended, unreviewed): FP for interior same-class marks forces n ≤ 2r = W − 4 for every r ≥ 2. With d9, R22 is the unique certificate-dark room at 22 walls, conditional on d9's room list (independently checked through area 12).
+- Astra applied the four d240 corrections. She is idle; B′ held.
+- Waiting on Daniel: approval to recount rooms at areas 13–16. Estimate 2–4%.
