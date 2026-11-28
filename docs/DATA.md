@@ -4,8 +4,8 @@ Small supporting files are directly readable under [research/](../research/READM
 
 | Coverage | Current value |
 |---|---:|
-| Research source paths | 144,477 |
-| Research files in Git | 138,403 |
+| Research source paths | 144,484 |
+| Research files in Git | 138,410 |
 | Research files in packages | 6,074 |
 | Independent packages | 246 |
 | All packages, compressed | 7,168,412,225 bytes |

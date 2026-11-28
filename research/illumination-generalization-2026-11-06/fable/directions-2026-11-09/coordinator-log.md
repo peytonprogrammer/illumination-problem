@@ -2191,3 +2191,7 @@ Added the L1-L4 proof architecture to PROGRAM.md. L1 (area bound / descent) is t
 - Idea: count chords near a dark target; every such chord comes from a one-sided route. Closed at the prior-work check, no run.
 - Closest notes: l1-common-cylinder.md, l1-marked-cusp-frequency.md (d180: restatement, no N0), l1-swap-pole-averaging.md (d179).
 - Kept: one-sided routes are cylinder rims, so the d244 count is a rim count. Unreviewed.
+
+## 2026-11-28 10:20 HST d246 (Daniel: "keep thinking")
+- Question: where does the 3 in s >= 3(1 + i) come from? Prediction file first, two stages. 0.2 CPU-s on the 47 dark pairs.
+- Answer: private blockers are off-class reflex corners spanning three blocks of the canonical partition. The bound is the cert-a count seen from the chords. Closed.

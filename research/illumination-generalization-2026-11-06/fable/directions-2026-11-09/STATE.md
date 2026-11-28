@@ -523,3 +523,8 @@ Wall budget (d145): R22's darkness costs a corner-only site plus all 6 axial ref
 - No run. The asymptotic form equals the cusp-frequency statement (d180). The exact identity restates darkness.
 - Kept (unreviewed): a one-sided route is a cylinder rim, so d244's private-blocker count is a rim count.
 - No open route. Estimate 2-4%, unchanged.
+
+## 2026-11-28 10:20 HST — d246: which corners are private blockers (tested, closed)
+- Every private blocker is an off-class reflex corner whose three cells lie in three blocks of the canonical partition (47 of 47). The converse fails on 11.
+- So d244's packing bound restates the certificate count. No route to B' from it. Per-class bound K3 is false (12-wall pairs split 0/2/2).
+- No open route. Estimate 2-4%, unchanged.
