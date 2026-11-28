@@ -518,3 +518,8 @@ Wall budget (d145): R22's darkness costs a corner-only site plus all 6 axial ref
 - In the three smallest dark rooms every reflex corner is the midpoint of a two-step route from S to T.
 - No mechanism that produces blockers for a general dark pair. One question sent to Astra (bounded-length chords near a dark point).
 - Estimate 2–4%, unchanged.
+
+## 2026-11-28 09:54 HST — d245: chord count near a dark target (new idea, closed at the prior-work check)
+- No run. The asymptotic form equals the cusp-frequency statement (d180). The exact identity restates darkness.
+- Kept (unreviewed): a one-sided route is a cylinder rim, so d244's private-blocker count is a rim count.
+- No open route. Estimate 2-4%, unchanged.

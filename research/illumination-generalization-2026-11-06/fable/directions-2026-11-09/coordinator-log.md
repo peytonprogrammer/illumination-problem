@@ -2186,3 +2186,8 @@ Added the L1-L4 proof architecture to PROGRAM.md. L1 (area bound / descent) is t
 - Prior-work check: d87 and tr-split.md count blockers for the 22-wall interior pair only. Read cert-b-short-steps.md before proposing any two-step statement; it rules out a universal one.
 - Prediction file first. blockers.py on the 47 known dark pairs: all predictions held.
 - Considered and dropped without a brief: extending Theorem S to wall points at W <= 8 (finite path templates don't show a threshold mechanism).
+
+## 2026-11-28 09:54 HST d245 (Daniel: "keep thinking")
+- Idea: count chords near a dark target; every such chord comes from a one-sided route. Closed at the prior-work check, no run.
+- Closest notes: l1-common-cylinder.md, l1-marked-cusp-frequency.md (d180: restatement, no N0), l1-swap-pole-averaging.md (d179).
+- Kept: one-sided routes are cylinder rims, so the d244 count is a rim count. Unreviewed.
