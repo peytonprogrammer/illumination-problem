@@ -29,3 +29,10 @@ Structure in the three smallest rooms (staircase, the 16-wall room, the 22-wall 
 - Next question (sent to Astra, one paragraph): do the lit points near a dark T come from chords of bounded length? If yes, every dark pair has one-sided routes through corners, the first necessary condition for darkness that doesn't use the fold. If no, the packing shape is dead.
 
 Cost: under 1 CPU-minute. Avoidable expense: none.
+
+## Astra's answer and route close (2026-11-28 09:14 HST)
+
+- For the 22-wall room and the staircase: yes, bounded. One consistently one-sided route lights an open half-disc at T. The affine subgroup that fixes the endpoint lifts has a finite-index derivative group, its action on directions is minimal, and finitely many images of the half-disc cover a punctured disc. So one one-sided route suffices (her argument, unreviewed).
+- For an arbitrary dark pair: unknown. The shortest chord lengths could diverge as T' tends to T, and a bounded limit could meet several corners, which leaves a further step to a private blocker.
+- Route closed under the same-blocker rule. The missing step is again a statement about an arbitrary dark pair that doesn't use the fold. The bound s >= 3(1 + i) stays on record as an untested-away-from-minimum conjecture.
+- Surprise worth keeping: one one-sided route through corners lights everything near T except T.
