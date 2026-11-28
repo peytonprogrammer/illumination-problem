@@ -512,3 +512,9 @@ Wall budget (d145): R22's darkness costs a corner-only site plus all 6 axial ref
 - Open question sent to Astra: can fold (three lifts) plus midpoint (fourth lift) make a pair dark with overlapping block sets, and which earlier note covers it.
 - Estimate 2–4%, unchanged.
 - 2026-11-28 09:01 HST: Astra answered the d243 question. By-quadrant rule false (28-wall counterexample, replayed). Mixed fold-plus-midpoint darkness isn't excluded, but any nontrivial quotient forces area ≤ W − 4 (her claim, unreviewed), so it can't be a gap at W ≤ 20. No open route.
+
+## 2026-11-28 09:11 HST — d244: private blockers (new idea, tested, alive as a conjecture)
+- On all 47 known dark pairs, the number of private blockers is at least 3(1 + interior endpoints); tight at 10, 16 and 22 walls.
+- In the three smallest dark rooms every reflex corner is the midpoint of a two-step route from S to T.
+- No mechanism that produces blockers for a general dark pair. One question sent to Astra (bounded-length chords near a dark point).
+- Estimate 2–4%, unchanged.

@@ -2181,3 +2181,8 @@ Added the L1-L4 proof architecture to PROGRAM.md. L1 (area bound / descent) is t
 ## 2026-11-28 08:56 HST d243 (Daniel: "keep thinking")
 - Worked the problem on the doubled room: wall marks and interior marks are both regular points there, and a room pair gets one lift per bounce-parity type. Prior-work search first: affine group on marks (d91, d92, l1-affine-transfer-obstruction.md) and large monodromy (l1-large-monodromy.md) already cover the group ideas I derived; dropped them.
 - Untested idea: lift signature. Prediction file first, then 5 CPU-minutes on existing lists. Result and route close in d243 README.
+
+## 2026-11-28 09:11 HST d244 (Daniel: "keep testing")
+- Prior-work check: d87 and tr-split.md count blockers for the 22-wall interior pair only. Read cert-b-short-steps.md before proposing any two-step statement; it rules out a universal one.
+- Prediction file first. blockers.py on the 47 known dark pairs: all predictions held.
+- Considered and dropped without a brief: extending Theorem S to wall points at W <= 8 (finite path templates don't show a threshold mechanism).
