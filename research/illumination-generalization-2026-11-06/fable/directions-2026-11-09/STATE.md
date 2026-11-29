@@ -583,3 +583,6 @@ Wall budget (d145): R22's darkness costs a corner-only site plus all 6 axial ref
 
 ## 2026-11-28 23:57 HST — two-arm follow-up
 - Second eight-reflex pinned pair lit at every integer length (coordinator traces at six lengths). General admissibility inequality stated. Word-class question open. Estimate 2-4%.
+
+## 2026-11-29 00:10 HST — two-arm hard case lit
+- The six-reflex convex-blocker family defeats the up-to-up far passage only. Roof and floor passages light it at 10 traced lengths. Estimate 2-4%.

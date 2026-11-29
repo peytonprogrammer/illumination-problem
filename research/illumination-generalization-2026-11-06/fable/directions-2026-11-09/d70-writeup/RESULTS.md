@@ -1859,6 +1859,23 @@ by a real path. G2, different-parity pairs and 45-degree rooms remain open.
   checked. Open: whether r ≤ 8 forces some regular leg pair to pass the
   inequality in every two-arm chart; short lengths for arbitrary ends.
 
+- **Six-reflex two-arm "hard case" is lit** (`bbbb/two-arm-convex-blocker.md`,
+  2026-11-29; coordinator traces, no Opus review).
+  Keywords: two-arm chart, convex blocker, residual case, phase
+  cancellation, travel difference, far chamber, roof reflection, floor
+  reflection, flush mouths, named hard case.
+  Astra: with exact phase cancellation the strict test needs travel
+  difference |D_S − D_T| > 2d, and a six-reflex family (16 walls, d = 256,
+  tab depth J) fails it for every first exit, for the up-to-up far passage.
+  Coordinator: the pair is lit through the two passages outside that scope
+  (one roof or one floor reflection in the far chamber), at slopes
+  1 + t/(L+260) with t = (4−L) mod 16 or (12−L) mod 16. Exact traces at
+  L = 1, 2, 3, 4, 7, 9, 12, 20, 28, 300 reach T
+  (`d256-review-two-arm-phase-matching/hardcase.log`, `hardcase2.log`).
+  The hand derivation claims every integer L ≥ 1; corner avoidance for all
+  L isn't proved. Open: whether both alignments can cancel at once with
+  r ≤ 8.
+
 ### Open core
 
 - **Open lemma.** In a room with r ≤ 8 and d ≥ 2n/3, one of the

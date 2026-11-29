@@ -2258,3 +2258,8 @@ Added the L1-L4 proof architecture to PROGRAM.md. L1 (area bound / descent) is t
 ## 2026-11-28 23:57 HST two-arm follow-up
 - Astra answered the d256 question: general inequality; first sibling needs an extra near-end return; word-class question open. She applied both d256 Medium repairs.
 - Cheaper test instead of a second review: exact traces of the sibling at six lengths, all reach T. Depth-ratio note logged only.
+
+## 2026-11-29 00:10 HST two-arm hard case
+- Astra hit the stop rule with a six-reflex family (two-arm-convex-blocker.md). Her first-order guess check matched mine (travel difference > 2d).
+- Hand derivation, then exact traces: the family member J = 1 is lit at 10 lengths by roof or floor passages. First prediction (six of six with the roof passage alone, 80%) failed at L = 20; the second (floor passage added, 85%) held on five of five.
+- Sent Astra the derivation and the next question (both alignments failing at once). Sizing question still queued.
