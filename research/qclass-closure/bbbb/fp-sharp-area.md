@@ -1,0 +1,30 @@
+# A sharp area bound and a census-free wall threshold
+
+**Theorem (new derivation, pending independent review).** Let a strictly simple orthogonal lattice room admit FP for distinct interior same-class marks. With normalized area n and r reflex corners,
+     
+    n ≤ 5r/3,   r ≥ 9.
+
+R22 attains both bounds with n=15 and r=9. The lower bound on walls uses no census. Uniqueness among normalized 22-wall FP rooms still follows from d9. The proof concerns the certificate implication, leaving its converse open.
+
+Use the canonical quotient from the [certificate theorem](fp-certificate-theorem.md). Its cell partition respects the four edge involutions. Write k for block size, m for block count, z for the number of degree-three quotient points, and q for degree-two points. The marked parity is a. The two sets of marked quotient points are disjoint. Recall the four identities and inequalities
+     
+    n = km,   q = 2m−2−2z,   2q ≤ m,   kz ≤ r.
+
+**Singleton blocks.** For k=1 the three off-classes contain only physical corners. Counting their cell incidences gives 3n≤4r+4. Each interior mark forces four axial reflex neighbors. A shared neighbor would have all four incident cells. The third incident cell at the eastern neighbor of one mark forces a ninth reflex at a diagonal neighbor, of a different parity. Thus r≥9 and 3n≤5r. [Local count, d217 claim 4](../../illumination-generalization-2026-11-06/fable/directions-2026-11-09/d217-review-dark-implies-fold/review.md)
+
+**A proper certificate forces z≥3.** Separation gives m>1. From 3m≤4(z+1) one obtains z≥1. Since a degree-three point needs three sheets, m≥3 and hence z≥2. If z=2, the only outer degrees are 3 and 4. In both cases all four corner permutations are even, as the following fiber descriptions show. Each is a product of the corresponding horizontal and vertical edge involutions. Their signs therefore agree across all four edge involutions.
+
+- **m=3.** Here q=0. At a the permutation must be the identity: a 3-cycle would have no point of degree dividing two for an interior marked lift. Thus its two edge involutions coincide. All four edge involutions are transpositions: even involutions on three letters are identities, which cannot produce a 3-cycle. The common transposition at a partitions its three singleton cycles into two mirror orbits, of sizes one and two. Separation forces one mark into the singleton orbit. All four of its incident cells carry the same fixed label. At either axially adjacent parity a 3-cycle would use all three labels. Its preimage at the adjacent site would be a reflex with three distinct block labels. But two cells there already carry the same label. Thus neither adjacent parity has a 3-cycle. The remaining diagonal parity can carry at most one, contradicting z=2.
+- **m=4.** Here q=2. The two transpositions exhaust the fiber at a, so both marks have regular quotient images. The three off-class permutations have types (3,1), (3,1), and identity. If the four edge involutions were even, all would belong to the Klein four group, which cannot produce a 3-cycle. Hence all are transpositions. Write the two disjoint edge swaps at a as V=(12) and H=(34). Separation places one mark over (12), the other over (34). At the first mark, the two cells on either vertical side have equal labels because H fixes 1 and 2. At the x-adjacent parity a 3-cycle would arise from H and another transposition sharing one letter with H. Its support includes exactly one of 1 and 2. On the side bearing that label the adjacent site would have to be a reflex carrying three distinct labels. The repeated label excludes it. The other mark likewise excludes a 3-cycle at the y-adjacent parity. Only one off-class is an identity, a contradiction. This is the [earlier four-block exclusion](fold-converse.md), whose proof is independent of k.
+
+**Sharp area bound.** At z=3, integrality gives m≤5. At z≥4, 3m≤4(z+1)≤5z. Thus 3n≤5kz≤5r in every proper case. R22 shows the coefficient cannot decrease.
+
+**Census-free threshold.** Suppose r≤8. The proper case now has k=2 and z either 3 or 4, giving m≤6 and n≤12. Swap the two cells in each block. This permutation commutes with every edge involution: an edge move takes a two-element block bijectively to a two-element block. It induces a physical room symmetry σ. Here is a direct grid argument. Crossing a vertical edge changes the x parity of a cell in both the original and image, and preserves both y parities. Horizontal crossings have the analogous property. The coordinate parity differences between a cell and its partner are therefore constant on the connected cell graph. Since the edge colors record wall-line parity, every eastward step maps to one fixed horizontal sign, and every northward step to one fixed vertical sign. The partner map thus extends to a translation followed by coordinate sign changes. A nonidentity involutive symmetry of this bounded room is an axial reflection or a half-turn. It preserves vertex parity because it preserves each edge color.
+
+The physical orbits of S and T under σ are disjoint. Otherwise their incident cells would have the same block sets. Stars of distinct same-parity interior marks are disjoint four-cell sets.
+
+- If σ moves both marks, the four stars require 16 cells.
+- If σ fixes just one, the three stars require 12 cells. Equality fills the entire room with three aligned 2-by-2 squares on one coarse grid. Edge connectivity makes their centers a straight or bent triomino, with at most one reflex corner. This contradicts r≥kz≥6.
+- If σ fixes both, it must be axial. The reflection axis meets the simple polygon boundary in exactly two points. Indeed reflection reverses orientation on the boundary circle and has exactly two fixed points there. Since the axis contains interior marks, its intersection with the room between those endpoints is interior. The straight segment joins the marks, contradicting FP darkness.
+
+This exhausts all block sizes and endpoint images, including poles. The computation in the previous proof can therefore be reserved for uniqueness at 22 walls, where the sharp area bound requires only n≤15.

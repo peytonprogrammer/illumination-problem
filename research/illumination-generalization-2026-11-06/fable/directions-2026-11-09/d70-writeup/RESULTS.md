@@ -1722,6 +1722,17 @@ by a real path. G2, different-parity pairs and 45-degree rooms remain open.
   fine-lattice points are lit, 9,115,037 of them at W ≤ 20. The 22-wall dark
   pair stays open as a control. 128,796 witnesses replayed by exact ray
   casting. A thin slice: every side length is a multiple of the scale.
+- **Direction orbit versus Nielsen class** (d249, 2026-11-28; COMPUTED on
+  eight named rooms, not reviewed).
+  Keywords: Hurwitz orbit, pure braid, Nielsen class, monodromy tuple,
+  pillowcase cover, conjugacy classes, A_n, S_n, primitive, imprimitive.
+  The pure-braid orbit of a room's tuple (g_a, g_b, g_c, g_d) is the whole
+  class (same group, same four conjugacy classes, product 1) in 8 of 8 rooms
+  with 5 to 8 cells. Counting the class by cycle type is wrong for the two
+  6-cell rooms (group of order 24, two classes of type (1,1,2,2)). Groups:
+  S_n in 2 rooms, A_n in 3, imprimitive in 3. So on these rooms "has a dark
+  pair" depends only on the group and the classes. No proof step: tracking a
+  marked pair is the affine-stabilizer action (route B, d91, dead).
 
 ### Open core
 
