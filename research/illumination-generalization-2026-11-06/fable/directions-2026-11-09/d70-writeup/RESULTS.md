@@ -2003,6 +2003,8 @@ by a real path. G2, different-parity pairs and 45-degree rooms remain open.
   wrong. Orbits have 126 to 756 tuples, small enough to read off the
   joining step. Where: `d258-thin-affine-test/README.md`.
 
+- **Giant cell group does not force full affine symmetry** (Astra, `giant-swap-bridge.md`, 2026-11-29; COMPUTED, key orders rerun by the coordinator in `d258-thin-affine-test/small.txt`). A six-cell fork has cell group S_6 and M = C_3. A seven-cell centered cap has cell group S_7 and M = S_3, and Astra reports that every cusp (parabolic) return fixes its lifts. Both physically realize abstract exceptions already listed in d14 section 1.1 (claims C8 and C9). Both M are still transitive on unordered pairs. Consequence: the target 'A_n cell group implies M = Sym' is dead as an unrestricted statement; the live target is d14's Lemma H (M 2-homogeneous) for n >= 73, which is d99's open step. No failure of Lemma H is known.
+
 ### Open core
 
 - **Open lemma.** In a room with r ≤ 8 and d ≥ 2n/3, one of the

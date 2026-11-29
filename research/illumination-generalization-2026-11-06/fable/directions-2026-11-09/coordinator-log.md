@@ -2297,3 +2297,8 @@ Added the L1-L4 proof architecture to PROGRAM.md. L1 (area bound / descent) is t
 ## 2026-11-29 02:30 HST d258 thin affine test
 - Daniel: "see how you can help to come up with a breakthrough". Astra is on Daniel's NP question. The literature check (Hubert-Schmoll-Troubetzkoy modular fibers) found no transitivity theorem for pairs of rational points.
 - Cheapest test that could kill the affine route: M on thin rooms with A_n cell group. Predicted failure at 55%; got full symmetric M in 4 of 4 rooms. Route stays alive; brief to Astra queued with the new leverage (small orbits as a lab for the joining step).
+
+## 2026-11-29 02:45 HST giant-swap-bridge check
+- Reran Astra's fork6 and cap7 with marked.analyse: orders 720 and 5040 for the cell groups, M of orders 3 and 6, one unordered-pair orbit each. Claims confirmed. No Opus review: the refutation is a direct computation on two named rooms.
+- Avoidable expense: my d258 brief named 'A_n implies M = Sym' as the target. d14 section 1.1 already listed n = 6 and n = 7 failures (C8, C9). A concept-grep of d14 for 'M_t = S_q' would have pointed the brief at Lemma H directly.
+- Surprise: a physical room (cap7) where no cusp return moves a lift. Any proof of Lemma H must use hyperbolic returns.

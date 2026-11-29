@@ -604,3 +604,6 @@ Daniel approved option 2. `d257-conditional-theorem/README.md` states it: if eve
 
 ## 2026-11-29 02:30 HST — affine route test
 d258: in four thin rooms with A_n cell group, the affine action on lifts is the full symmetric group (prediction of failure was wrong). With the reviewed visible-pair lemma, proving "A_n cell group implies M = Sym" would light every same-class pair in every primitive room with n >= 73. Brief to Astra queued after her NP task. Estimate stays 2 to 4% until a proof step appears.
+
+## 2026-11-29 02:45 HST: affine route narrowed to Lemma H
+Astra's `giant-swap-bridge.md`: a 6-cell room has cell group S_6 but M = C_3; a 7-cell room has S_7 and M = S_3. The coordinator reran both with the unmodified marked.py (`d258-thin-affine-test/small.txt`). So 'A_n implies M = Sym' is false in general; d14 already had these as abstract exceptions. The live target is Lemma H (M transitive on unordered pairs) for primitive rooms with n >= 73. That is d99's open step, so the same-blocker rule applies: no new brief without new leverage. Estimate stays 2 to 4%.

@@ -34,3 +34,7 @@ The orbits are small (126 to 756 tuples). The step Astra stopped at, a return th
 
 - Surprise: thin arms don't shrink M once the cell group contains A_n. My prediction leaned the other way.
 - Avoidable expense: none; sympy was missing, and a 10-line Jordan test replaced it.
+
+## Follow-up, 2026-11-29 02:45 HST
+
+`small.py` reruns Astra's two small rooms from `giant-swap-bridge.md`. Output in `small.txt`: fork6 has cell group order 720 and M of order 3; cap7 has cell group order 5,040 and M of order 6 on each interior class. Both M act transitively on the 3 unordered pairs. The full-symmetry target is false in general; Lemma H (d14) is the remaining target.
