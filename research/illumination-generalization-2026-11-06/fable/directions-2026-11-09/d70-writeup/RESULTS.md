@@ -1906,6 +1906,22 @@ by a real path. G2, different-parity pairs and 45-degree rooms remain open.
   Astra's sizing: one growing gap holds one to five arms; several gaps can
   grow at once; full coverage gives finiteness only; no census-sized B(8).
 
+- **Two far-wall contacts light the nonflush pair at every L > 0; cyclic-gap test**
+  (`bbbb/two-arm-second-return.md`, 2026-11-29; coordinator traces, no Opus
+  review).
+  Keywords: two-arm chart, second return, k contacts, phase coverage, cyclic
+  gap, launch phases, nonflush room, sufficient condition, every length.
+  Astra: for k >= 2 far-wall contacts with b - a >= kw, set s0 = (b-a)/(2kd).
+  If each end's available launch phases at s0 have maximum cyclic gap below
+  w, the pair is lit at every L. Intermediate contacts hit solid wall
+  between the mouths. In the nonflush room, k = 2 and s0 = 1/2 give lower
+  phases {2, 7, 13} and upper phases {2, 6, 10, 14} modulo 16, gaps 6 and 4.
+  Coordinator: her formula traced exactly at L = 5, 12, 20, 28, 100 reaches
+  T with two far-wall contacts; the five runs use all seven tabled legs
+  (`d256-review-two-arm-phase-matching/nonflush3.log`). Prediction (85%)
+  held. Open, in her words: whether eight reflex corners guarantee
+  compatible launch phases at some contact count.
+
 ### Open core
 
 - **Open lemma.** In a room with r ≤ 8 and d ≥ 2n/3, one of the

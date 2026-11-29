@@ -2268,3 +2268,7 @@ Added the L1-L4 proof architecture to PROGRAM.md. L1 (area bound / descent) is t
 - Astra answered: both alignments can fail with r = 8 (two-arm-nonflush-lock.md), lighting undecided, path with near-wall reflections out of scope. Sizing: finiteness only.
 - Hand derivation of an n-excursion path, prediction written first (75%), five of five at L = 1. All-length version predicted (85%), five of five at L = 2, 7, 12, 13, 100. 1 CPU-s each.
 - Surprise: the lock uses cap periodicity M at slopes near 263 and 265; dividing the alignment by n leaves that regime. Expense avoided: no review spent on a lock that a 10-line derivation opens.
+
+## 2026-11-29 00:36 HST second-return check
+- Astra found a two-contact path on her own, simpler than the coordinator's n >= 133 path. Cheaper test instead of a review: her formula at five lengths, prediction first (85%), five of five.
+- Avoidable expense: the n >= 133 derivation kept the direct legs only; changing legs gives k = 2.

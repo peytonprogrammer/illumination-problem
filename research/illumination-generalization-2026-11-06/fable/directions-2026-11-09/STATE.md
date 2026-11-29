@@ -589,3 +589,6 @@ Wall budget (d145): R22's darkness costs a corner-only site plus all 6 axial ref
 
 ## 2026-11-29 00:24 HST — nonflush two-arm lock lit; sizing answer
 Astra's `two-arm-nonflush-lock.md` defeats every single far-wall excursion on a 20-wall room. The coordinator's n-excursion path (n in [133, 260], slope near 265/n) lights the pair; exact traces at 10 points over six lengths. Hand derivation covers every integer L >= 1, unreviewed. Astra's sizing answer: the pinned-pair route gives finiteness only, no census-sized B(8). Estimate stays 2 to 4%. Decisions with Daniel: pyramid search or pause; record the conditional theorem as the fallback.
+
+## 2026-11-29 00:36 HST — second-return note checked
+Astra's `two-arm-second-return.md` lights the nonflush pair at every L > 0 with two far-wall contacts and gives a cyclic-gap sufficient condition. Coordinator traces at five lengths reach T. The open L1 question for two-arm charts is now phase coverage: do r <= 8 corners guarantee compatible launch phases at some contact count? Question on that is with Astra. Estimate stays 2 to 4%.
