@@ -1876,6 +1876,36 @@ by a real path. G2, different-parity pairs and 45-degree rooms remain open.
   L isn't proved. Open: whether both alignments can cancel at once with
   r ≤ 8.
 
+- **Nonflush eight-reflex two-arm lock is lit by repeated far-wall excursions**
+  (`bbbb/two-arm-nonflush-lock.md`, 2026-11-29; coordinator derivation and
+  traces, no Opus review).
+  Keywords: two-arm chart, nonflush mouths, alignment failure, lock, single
+  excursion, multi-excursion, near-wall reflection, far chamber, signed
+  phase test, cap periodicity, named hard case, sizing, finiteness only.
+  Astra: a 20-wall room (r = 8, d = 256, M = 264, P = 528, H = dP) where
+  every single far-wall excursion fails the strict phase test for every
+  integer L >= 1, all sign choices and all k. Her signed test: alignment
+  2d s0 = 2Hk + f(b+w/2) - e(a+w/2), pass iff dist(A+B-t, 2wZ) > 2d|s-s0|,
+  t = 0 for equal signs and t = w for opposite signs. She also verified the
+  coordinator's flush six-reflex chords for every integer L >= 1.
+  Coordinator: the lock covers one excursion only. With n excursions the
+  floor alignment moves to 265/n. For n >= 133 the slope is below 2, the
+  direct legs give A + B = 0 at every slope, and the opposite-sign test
+  passes with margin 8. Prescribed slope s = (67852 + 16m)/(4 + L + 256n)
+  with |n(12+16m) - 265(4+L)| < 4n and n in [133, 260]. Exact traces reach
+  T at L = 1 (n = 133, 140, 150, 160, 165) and at L = 2, 7, 12, 13, 100
+  (`d256-review-two-arm-phase-matching/nonflush.log`, `nonflush2.log`).
+  Hand derivation for every integer L >= 1: no intermediate mouth hit
+  because 512s > 520; no far-chamber corner because that needs s(n-k) = 1.
+  Unreviewed.
+  Guess, not proved: on a slope interval with fixed regular near legs, the
+  equal-sign test needs A + B != 0 and the opposite-sign test needs
+  A + B != w, so both can't fail, and n-excursion alignment centres are
+  dense. If that holds, alignment locks can't pin a pair in a rectangular
+  far chamber. Open: intermediate mouth hits for general geometry.
+  Astra's sizing: one growing gap holds one to five arms; several gaps can
+  grow at once; full coverage gives finiteness only; no census-sized B(8).
+
 ### Open core
 
 - **Open lemma.** In a room with r ≤ 8 and d ≥ 2n/3, one of the

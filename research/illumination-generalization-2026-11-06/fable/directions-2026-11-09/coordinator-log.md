@@ -2263,3 +2263,8 @@ Added the L1-L4 proof architecture to PROGRAM.md. L1 (area bound / descent) is t
 - Astra hit the stop rule with a six-reflex family (two-arm-convex-blocker.md). Her first-order guess check matched mine (travel difference > 2d).
 - Hand derivation, then exact traces: the family member J = 1 is lit at 10 lengths by roof or floor passages. First prediction (six of six with the roof passage alone, 80%) failed at L = 20; the second (floor passage added, 85%) held on five of five.
 - Sent Astra the derivation and the next question (both alignments failing at once). Sizing question still queued.
+
+## 2026-11-29 00:24 HST nonflush lock
+- Astra answered: both alignments can fail with r = 8 (two-arm-nonflush-lock.md), lighting undecided, path with near-wall reflections out of scope. Sizing: finiteness only.
+- Hand derivation of an n-excursion path, prediction written first (75%), five of five at L = 1. All-length version predicted (85%), five of five at L = 2, 7, 12, 13, 100. 1 CPU-s each.
+- Surprise: the lock uses cap periodicity M at slopes near 263 and 265; dividing the alignment by n leaves that regime. Expense avoided: no review spent on a lock that a 10-line derivation opens.
