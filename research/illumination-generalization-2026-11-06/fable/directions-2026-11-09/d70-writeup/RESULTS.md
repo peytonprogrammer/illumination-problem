@@ -1953,6 +1953,28 @@ by a real path. G2, different-parity pairs and 45-degree rooms remain open.
   must be reached, and no route selects it uniformly in the area. No new
   leverage named.
 
+- **Second first-principles pass, 10-wall focus** (coordinator, 2026-11-29
+  01:24 HST; no compute, no delegation; nothing reviewed). Question: which
+  step of Theorem S fails at r = 3? Answer: Lemma B needs a flat door end.
+  The flat wall supplies the mirror image of S in the corridor wall line,
+  which widens the door window from w to 2w. Hand derivation (GUESS until
+  checked against d58 line by line): for T at depth h in a corridor of width
+  w, an image of S at door distance D with a full view of the door misses
+  only if D > h and a phase lies in an arc of relative length (1 - h/D)/2.
+  Two images that are mirrors in the corridor wall line never both miss.
+  This matches Lemma B and Lemma P (d58) and adds nothing to them. The
+  mirror argument does NOT extend to two-arm charts: the arm shift L*s0
+  moves the window off the mirror axis. Other ideas tried and matched to
+  prior work: affine-group orbits on vertices (route B; multitwists fix
+  most vertices), slope 1/K level walks (= stretch period, d211), small
+  step as a limit of r - 1 (= d89, accumulation.md), lattice-point-in-box
+  for the pyramid (= t10-pyramid-2.md cosets). No new leverage named.
+  Astra's new notes, both unreviewed: `two-arm-opposite-lips.md` (lit tail
+  for pinned marks with opposite-edge access, slope 1/K, traced example
+  with 37 reflections) and `r22-blind-recovery.md` (the dark marks of R22
+  and the four cell moves recover its five fold blocks; a lit control
+  gives singletons; darkness implies fold stays open).
+
 ### Open core
 
 - **Open lemma.** In a room with r ≤ 8 and d ≥ 2n/3, one of the

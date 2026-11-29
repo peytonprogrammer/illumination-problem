@@ -2277,3 +2277,9 @@ Added the L1-L4 proof architecture to PROGRAM.md. L1 (area bound / descent) is t
 - Daniel: "keep thinking from 1st principles". Derived the problem from the unfolded surface: leaf criterion, openness in real gaps, stretch periods, irrational rooms, small-support monodromy, compactness. Prior-work check by concept found every one in RESULTS.md. No compute, no delegation.
 - My density guess was wrong; Astra's counter-argument is two inequalities. Surprise worth keeping: a lock on a whole slope interval coexists with lighting elsewhere, so slope-interval tests can't certify darkness.
 - Avoidable expense: about 20 minutes of derivation before the concept grep. Run the grep first next time.
+
+## 2026-11-29 01:24 HST second first-principles pass
+- Daniel: "we need a breakthrough idea". Read d15 theorems.md (Lemma B), Lemma U and P entries, d238 README, t10-pyramid-2.md, and Astra's two new notes. Concept grep ran before most derivations this time.
+- Result: no idea survived the prior-work check. The corridor bad-arc and mirror derivation is Lemma B plus Lemma P. The mirror argument fails for two-arm charts because the arm shift moves the window.
+- Surprise worth keeping: deep targets are the cheap case in a corridor (an image at door distance D <= h with a full door view always hits); the open cases are shallow targets or blocked views. Unchecked against d58.
+- Avoidable expense: about 10 minutes on the corridor derivation before reading the Lemma P text.

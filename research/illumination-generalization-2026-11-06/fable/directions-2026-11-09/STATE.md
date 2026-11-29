@@ -595,3 +595,6 @@ Astra's `two-arm-second-return.md` lights the nonflush pair at every L > 0 with 
 
 ## 2026-11-29 00:58 HST — density guess refuted; first-principles pass
 Astra refuted the coordinator's density guess (every excursion count fails on 0 < s < 1/256 in the nonflush room) and wrote two unreviewed notes: a 16-interval first-return partition and a finite rational test over all excursion counts for supplied near legs. A first-principles pass by the coordinator re-derived six structural ideas; each is already recorded (d221, d215, d132, d211, d212, d35, d216, d220, d89). No new leverage. Estimate stays 2 to 4%. Decisions with Daniel unchanged.
+
+## 2026-11-29 01:24 HST — second first-principles pass, 10-wall focus
+Theorem S stops at r = 3 because Lemma B needs a flat door end (a mirror image of S in the corridor wall line). The coordinator's corridor derivation matches Lemma B and Lemma P and adds nothing. Four other ideas map to prior work (route B, d211, d89, t10-pyramid-2.md). No breakthrough idea; no new leverage. Astra wrote `two-arm-opposite-lips.md` and `r22-blind-recovery.md` (both unreviewed) and is working on the certificate converse. Estimate stays 2 to 4%. Decisions with Daniel unchanged: pyramid search or pause; conditional theorem as fallback.
