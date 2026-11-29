@@ -538,3 +538,8 @@ Wall budget (d145): R22's darkness costs a corner-only site plus all 6 axial ref
 - No dark interior pair in 12,802 stored rooms scaled by 2 and 3: 9,157,871 pairs, 9,115,037 of them at W <= 20, areas up to 108.
 - Control and independent replay passed. No proof step follows.
 - No open route. Estimate 2-4%, unchanged.
+
+## 2026-11-28 16:17 HST — d249: direction orbit versus Nielsen class (run, closed)
+- The pure-braid orbit of a room's corner tuple is the whole class (group and four conjugacy classes) in 8 of 8 named rooms with 5 to 8 cells.
+- The marked version is the affine-stabilizer action, route B, already dead (d91). No proof step follows.
+- No open route. Estimate 2-4%, unchanged.

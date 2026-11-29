@@ -2206,3 +2206,10 @@ Added the L1-L4 proof architecture to PROGRAM.md. L1 (area bound / descent) is t
 - Prediction file first. Scales 2 and 3 of the 12,802 stored rooms, interior marks, every same-class pair. All lit.
 - First control used the wrong list line and proved nothing. Reran it on the room stored in the dark-pair row: the dark pair stays open at scales 1 to 3.
 - Independent replay by exact ray casting: 128,796 witnesses, 0 failures.
+
+## 2026-11-28 16:17 HST d249 (Daniel: "keep thinking")
+- Idea: the room's corner tuple under direction changes is a pure-braid orbit. Is it the whole Nielsen class? Prediction file first; scope amended once, dated, before the other rooms ran.
+- Result: whole class in 8 of 8 named rooms (class by conjugacy in the group). H3 failed: the group is S_n in only 2 of 8.
+- Missed prior work on the group itself: primitive-stabilizer.md, bbbb-split.md, d99, d176. Found by a "primitive" search at write-up time.
+- Stopped at the marked version: it is route B (d91). No new leverage, no brief to Astra.
+- The record-update script failed once on a format string after RESULTS.md was written. Rerun for the other four files, then synced again.
