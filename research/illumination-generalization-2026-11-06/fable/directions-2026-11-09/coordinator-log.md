@@ -2287,3 +2287,9 @@ Added the L1-L4 proof architecture to PROGRAM.md. L1 (area bound / descent) is t
 ## 2026-11-29 01:40 HST conditional theorem
 - Daniel: "sure do 2". Wrote d257 from the reviewed certificate half. No compute, no delegation, no review: the deduction is three lines over reviewed inputs.
 - Scope care: the hypothesis is stated per wall count and on the normalized grid, because d240 shows FP can fail on a finer grid for a dark pair. It includes G1 (different-parity pairs).
+
+## 2026-11-29 02:10 HST public repo review and fixes
+- Daniel: "review the github repo" then "do all". CI had failed on every push since 2026-11-23 (d206 compare_small.json held plain text). Fixed; CI green from ef6e8c3af.
+- Front pages: README current-status section and counts; RESULTS.md R30-R35 and new open questions; fold-certificate README note. Commit 9cf0ca31e.
+- publish-illumination.py now refuses invalid JSON and rewrites Markdown links into the publication checkout. 33 notes re-published with working manuscript links. Home paths removed from 9 coordinator and reviewer files; d250 and d251 checks rerun with unchanged output.
+- Still blocked: 15 Astra files with home paths (asked her to redact). Repo description, topics and license need admin rights, which this account lacks.

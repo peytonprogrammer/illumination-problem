@@ -1,0 +1,1312 @@
+OpenAI Codex v0.167.1
+--------
+workdir: .
+model: gpt-6.1-sol
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a1cf04-2c73-7631-b72c-31689c24c237
+--------
+user
+# Why does the Apisa-Wright argument fail for square-tiled rooms, and does any of it survive at r <= 8?
+
+Read-only, no searches, under 1,200 words, PROVED / CITED / GUESSED. Do
+mathematics. Paths are under
+`.context/illumination-generalization-2026-11-06/fable/directions-2026-11-09/`.
+
+## The core problem
+Square-lattice orthogonal room P with W <= 20 (r <= 8). Its unfolding M is
+a square-tiled surface (torus cover); DP is a pillowcase cover in
+Q(1^r, -1^(r+4)). Proved: no fold (parity factor, any base) separates two
+interior same-class lattice points when r <= 8 (`d2-review/review.md`
+plus the k <= 6 theorem). So the 22-wall minimum on the square grid is
+equivalent to: no room with r <= 8 has a dark pair without a fold.
+Every known dark pair comes from a fold.
+
+## What Apisa-Wright prove off torus covers
+Read `d32-fold-minimum/literature.md` (exact quotes of Thms 1.1, 1.3,
+1.4, 3.6, 3.10, Lemma 3.8). Thm 3.6: finitely blocked x1, x2 on (X, w)
+are both M-periodic (or zeros) or have the same image under the minimal
+half-translation quotient. It excludes torus covers, where every pair is
+finitely blocked and every point with rational coordinates is periodic.
+
+## Questions
+1. Locate precisely where the proof of Thm 3.6 (and Thm 1.3) uses "not a
+   torus cover": is it (a) the existence of infinitely many non-periodic
+   points, (b) the orbit-closure classification of marked points
+   (rel/rank), (c) the finite-blocking-to-cover step, or something else?
+2. Darkness is stronger than finite blocking: the blocking set must be the
+   set of corner preimages, and the room's Klein-four symmetry acts. On a
+   square-tiled surface every marked configuration has a closed SL(2,Z)
+   orbit, so orbit closures carry no information. Replace "orbit closure"
+   by a finite object: the Veech group Gamma of (M; corners) acting on
+   pairs of lattice points, or the pure-braid orbit of the pair in the
+   pillowcase cover. State an analogue of Thm 3.6 for this finite action
+   ("dark implies a block system / cover collapsing the pair") and
+   identify the exact step whose analogue is unproved.
+3. Does anything survive with the hypothesis r <= 8 (few zeros: at most
+   8 cone points of angle 3 pi, r + 4 poles)? For example: a counting or
+   cylinder argument that, for small r, the Gamma-orbit of a pair must
+   contain a configuration where both points lie on the boundary of one
+   cylinder (lit), unless the orbit respects a block system. Test any
+   proposed lemma against the known dark pairs: the 22-wall room (r = 9,
+   fold of degree 3 over the 5-cell staircase) and P6 (r = 12) in
+   `d30-rigidity-proof/rigidity.md`.
+4. Verdict: does a torus-cover analogue of Apisa-Wright look provable for
+   r <= 8, and what is the first lemma to try?
+
+End with a probability.
+
+warning: Codex could not update marketplace `cursor-plugins`: git ls-remote marketplace source failed with status exit status: 128: remote: This request was rate-limited due to too many requests. Reduce the frequency of your requests or try again later.
+remote: For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service).
+fatal: unable to access 'https://github.com/cursor/plugins.git/': The requested URL returned error: 429
+codex
+I’ll trace where Apisa–Wright uses the non-torus hypothesis, then check what the finite orbit formulation can actually prove. I’ll test any proposed cylinder step against the two known dark rooms.
+
+exec
+/bin/zsh -lc "cat '.context/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d32-fold-minimum/literature.md'" in .
+ succeeded in 0ms:
+# Literature check: dark pairs vs. marked-point theorems
+
+Checked 2026-11-12 against arXiv PDFs: Apisa-Wright 1708.03411v3, Wolecki
+1905.09358v3, Apisa 2110.07540v1, Moeller math/0410262v2. Tags: CITED means
+quoted from the paper; ANALYSIS means this note's own reading.
+
+## Claim under test
+
+"For a rational polygon whose unfolding is not a torus cover, every
+non-illuminating pair comes from (a) a translation cover mapping both points
+to one point, or (b) periodic points, finite on non-arithmetic Teichmueller
+curves and absent or classified otherwise."
+
+## Verdict
+
+Yes for (a) and the finiteness part of (b), with these corrections:
+
+1. The cover in (a) goes to a half-translation surface, `(Q_min, q_min)`,
+   not a translation surface.
+2. In (b) both points must be periodic for the orbit closure `M` of the
+   unmarked unfolding, or zeros. Periodic points are finite for every `M`
+   that is not a torus-cover locus, not only for Teichmueller curves.
+3. "Absent or classified otherwise" is false in general. Classification is
+   known only in special loci, and Apisa-Wright pose the general case as
+   Problem 1.5.
+4. The theorem is a statement about finite blocking on the translation
+   surface. It covers non-illumination because polygon darkness lifts to
+   finite blocking on the unfolding.
+
+## Exact statements (CITED)
+
+- AW Theorem 1.3: "Let M be an affine invariant submanifold that does not
+  consist entirely of branched covers of tori. Any irreducible n-point
+  marking N over M with n > 1 arises from a half-translation surface
+  covering construction: for any (X, ω, S) ∈ N , there is a translation
+  covering map from (X, ω) to a half-translation surface that takes S to a
+  single point."
+- AW Theorem 3.6, under Assumption 3.2 ("(X, ω) is not a translation cover of
+  a torus"): "If x1 and x2 are finitely blocked on (X, ω), then either they
+  are both M-periodic points or zeros, where M is the orbit closure of
+  (X, ω), or πQmin(x1) = πQmin(x2)." This is the theorem that applies to
+  pairs. Theorem 1.3 is an input: the proof applies it to the orbit closure
+  `M_{x1,x2,B}` of `(X, ω; x1, x2; B)`, after Lemma 3.8 shows neither point is
+  free. Non-illumination is the case `B = ∅`. The introduction says the
+  results "also apply to the illumination problem, which is the special case
+  of the finite blocking problem when the blocking set is required to be
+  empty."
+- AW Lemma 3.3: `Q_min` is reached from `X_min` by a translation covering of
+  degree 1 or 2. Every translation cover of `(X, ω)` to a quadratic
+  differential factors through `π_{Q_min}`. This uses Moeller [Möl06,
+  Theorem 2.6].
+- AW Theorem 1.2 (Eskin-Filip-Wright): "An affine invariant submanifold has
+  infinitely many periodic points if and only if it consists entirely of
+  branched covers of tori."
+- AW Theorem 1.4: "Suppose Q is not Q(−1^4), Q(2, −1^2), or Q(2^2). If Q is
+  not hyperelliptic, the only Q̃-periodic points are fixed points of the
+  involution J. If Q is hyperelliptic, the only Q̃-periodic points are fixed
+  points for J and fixed points for the hyperelliptic involution." This
+  holds only when the orbit closure is the full locus `Q̃`.
+- AW Theorem 3.10: for a k-differential with k > 2 whose unfolding is not a
+  torus cover, "there are only finitely many pairs of finitely blocked
+  points." For this case, the proof rules out option (a) except at points
+  over the fixed points of powers of `t` on `X_min`.
+- AW Theorem 1.1(1): Gaussian, Eisenstein, or rectangle-tiled polygons give
+  "any two points are finitely blocked." Proposition 3.11 says these are
+  exactly the polygons whose unfolding is a torus cover.
+- AW Problem 1.5 leaves open the periodic points over eigenform loci, the
+  Veech-Ward-Bouw-Moeller curves, and the newer orbit closures. AW also
+  notes "an unexpected periodic point over the golden eigenform locus in
+  genus 2."
+- Moeller Theorem 5.1: "The only periodic points on a primitive Veech surface
+  in ΩM2(2) are the Weierstraß points." Theorem 3.3 says differences of
+  periodic points are torsion in an r-dimensional quotient of the Jacobian.
+  The abstract recovers finiteness on Teichmueller curves that do not come
+  from torus covers, a result first proved by Gutkin-Hubert-Schmidt.
+- Apisa 2110.07540, Theorem 9.3 (quoting AW): for a rank ≥ 2 component of a
+  quadratic stratum, "If Q is a hyperelliptic component, then the only
+  periodic points are fixed points of the hyperelliptic involution.
+  Otherwise, there are no periodic points." Theorem 1.3: "If P is an
+  unexceptional rational right or isosceles triangle then no two points of P
+  are finitely blocked from each other." Theorem 9.7 classifies the blocked
+  pairs for every rational right and isosceles triangle.
+
+## Gap between dark pairs and the theorems (ANALYSIS)
+
+1. Polygon to surface. Wolecki Lemma 2.1 says A and B are joined in Q minus E
+   if and only if some lift of A is joined to some lift of B in M minus
+   `π⁻¹(E) ∪ Σ`. A dark pair therefore lifts to pairs `(x, y)` that are
+   finitely blocked by the preimages of the π/n vertices, which are
+   removable singularities. They need not be non-illuminating on M. AW
+   Theorem 3.6 handles any finite blocking set, so this step is sound.
+2. Quadratic differentials. All AW theorems are stated for Abelian
+   differentials, so they apply to the unfolding `(X, ω)` and not to the
+   doubled polygon. The doubled polygon is `X / <T>`. For orthogonal rooms it
+   is a quadratic differential, and `X` is a cover of it, not always its
+   holonomy double cover. Quadratic differentials appear only as `Q_min` and
+   through `Q̃` in Theorem 1.4.
+3. The classification of (b) needs the orbit closure of the specific
+   unfolding. Theorem 1.4 and Theorem 9.3 apply only when that orbit is dense
+   in a quadratic stratum locus of rank ≥ 2.
+4. Torus covers. Square-lattice rooms whose walls are axis-parallel or at
+   45°, with integer vertices, are rectangle-tiled or Gaussian. By AW
+   Proposition 3.11 their unfoldings are torus covers, so the claim's
+   hypothesis fails for them. Every pair in such a room is finitely blocked
+   (AW Theorem 1.1(1)), and the theorems give no structure for dark pairs.
+
+## Wolecki (CITED, then ANALYSIS)
+
+Theorem 1.2(i): "Only finitely many pairs of points in Q do not illuminate
+each other." This holds for every rational polygon, including torus covers.
+Theorem 1.2(ii) states that {BC ≤ n} is finite for all n if and only if M is
+not a torus cover. Wolecki proves finiteness only and gives no classification
+of type (a) or (b). The claim is therefore not in Wolecki.
+
+Lemma 2.9 says that if `M_{|Γ|k} ⊊ M̂²`, then the lift `M_{Q,k}` meets each
+translation surface S affinely embedded in `M̂²` in a finite set. The proof
+applies the reflection `(R_h, 1)` and then requires the rank of the 4×4 system
+(rows (a,0,b,0), (0,a,0,b), (a′,0,b′,0), (0,−a′,0,b′)) to equal 2. It derives
+the contradiction −1 = 1 from that rank.
+
+This note finds that the matrix splits into real-part and imaginary-part
+blocks, with determinants `ab′ − ba′` and `ab′ + ba′`. Exactly one of these can
+vanish, which gives rank 3. Then `S ∩ (R_h,1)⁻¹S′` is a horizontal or vertical
+real segment that could hold infinitely many lifted pairs, and the proof does
+not exclude this case. The other reflections of an orthogonal polygon (`R_v`
+and −1) also preserve horizontal and vertical lines, so they cannot rule it
+out. This matches the suspected gap for orthogonal polygons. For polygons
+with an angle that is not a multiple of π/2, AW Theorem 3.10 gives finiteness
+on its own.
+
+exec
+/bin/zsh -lc "cat '.context/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d2-review/review.md'" in .
+ succeeded in 0ms:
+# Review of the parity-factor audit (d2-factor-audit)
+
+Adversarial second reader, 2026-11-09. Target: `../d2-factor-audit/audit.md`,
+`enum_targets.py`, `room_model.py`, `run_room_model.log`.
+
+You get four verdicts, then the evidence. I rederived claims 1 to 3 before
+reading the audit's proofs. Nothing here is formally verified or refereed.
+
+## Verdicts
+
+| Claim | Verdict |
+| --- | --- |
+| 1. `r = delta * z_N + t`, `s + 2t = 2 delta - 2`, `0 <= t <= delta - 1` | CONFIRMED |
+| 2. `Z' = p_a + (3/2) R_a + 2 z_a - 1` under the parity property | CONFIRMED |
+| 3. Case list `{(2,2),(2,3),(2,4),(3,2),(4,2)}` plus `delta = 1` for `r <= 8` | CONFIRMED, with a weaker hypothesis than the audit states |
+| 4. `k <= 2 delta - 2 <= 6`, so the `k <= 6` theorem covers every case | CONFIRMED WITH CORRECTION, and it has a scope GAP |
+
+I found no mathematical error in sections 1.1 to 1.8 of the audit.
+
+### Corrected statement of claim 4
+
+> Let `P` be a strictly simple orthogonal lattice room with `r <= 8`. Let `N`
+> be a parity factor other than the unit pillowcase `PC`. Then
+> `delta <= 4` and `k <= k_wall + 2 k_int <= s <= 2 delta - 2 <= 6`.
+> If `N` also separates two distinct interior A points, section 1.3 makes the
+> pair dark. Theorem 1.1 of `preprints/restricted-minimum-k6/manuscript.tex`
+> makes it lit. So no single parity factor separates two interior A points
+> when `r <= 8`.
+
+Three corrections to the summary wording:
+
+- "Any parity factor" is false. `PC` is a parity factor of every room, with
+  `delta = n`. The bound needs `N != PC`.
+- The theorem is not in `twenty-two-wall/manuscript.tex`. That manuscript
+  proves existence only and says "We make no claim that 22 sides is minimal".
+  The `W <= 21`, `k <= 6` theorem is Theorem 1.1 of
+  `preprints/restricted-minimum-k6/manuscript.tex`.
+- That theorem is computer-assisted. Its own text says it is not refereed and
+  not formalized. `review/baseline-review.md` says the 8.75 GB of
+  certificates were not replayed in that review.
+
+## Most serious problem
+
+Claim 4 excludes one darkness mechanism and nothing else. It is not a
+statement about dark pairs.
+
+- "Covers every case" means every `(delta, z_N)` case. It does not mean every
+  room. A room with `k >= 7` is outside the theorem. Claim 4 shows only that
+  such a room has `N_min = PC`.
+- The d9 census reports 100,538,916 rooms with `W <= 20` that have a pair
+  with `k >= 7`, and 20,332 rooms where every pair has `k <= 6`. So the
+  theorem decides illumination for a small fraction of rooms.
+- "Parity factor exists" is a sufficient condition for darkness. Nobody has
+  proved that it is necessary. The audit says this in sections 3.2 and 3.3.
+  The one-line summary of claim 4 drops it.
+- Later work in this project lists two more sufficient mechanisms that claim
+  4 does not exclude at `r <= 8`. `d10-mechanisms/theory.md`, section 3.8,
+  marks both OPEN for rooms: "Par with different factors" and "Rig in
+  general". The first one needs only `k >= 7` at `W <= 21`.
+- For "Par with different factors", the audit's bookkeeping does not apply.
+  The `Z'` formula needs all three non-A classes non-regular in one factor.
+  Without it, nothing gives `z_N >= 2`, `delta <= 4`, or the area bound
+  `n <= 16`. So "no finite check remains at `r <= 8`" holds for single
+  parity factors only.
+
+## What claim 4 implies about the universal target
+
+The target is: no dark pair of interior points in any strictly simple polygon
+with fewer than 22 walls.
+
+Claim 4 implies:
+
+- No single parity factor certifies a dark pair of interior lattice A points
+  in an orthogonal lattice room with `W <= 20`. This holds in every lattice
+  presentation of the room, because a rescaled room is still an orthogonal
+  lattice room with the same `r`.
+
+Claim 4 does not imply:
+
+- That an orthogonal room with `W <= 21` has no dark pair. That needs "dark
+  implies separating parity factor", which is open and is a lit-side
+  statement.
+- Anything about rooms with `k >= 7`, beyond `N_min = PC`.
+- Anything about the per-class parity mechanism or the rigid-factor
+  mechanism.
+- Anything about pairs that include a non-lattice point.
+- Anything about rooms with diagonal walls, other rational polygons, or
+  irrational polygons.
+- Anything about pairs that include a boundary point. For those the
+  statement is false: see "Hidden assumptions".
+
+## Independent derivation and comparison
+
+I derived claims 1 to 3 from the definitions in `coordinator-log.md` and
+`d4-monodromy-blocks/README.md`. My route and the audit's route agree in
+every formula.
+
+**Claim 1.** `angle(x) = e(x) * angle(phi(x))` with angles in
+`{pi, 2 pi, 3 pi}` leaves five local types `(L, m, e)`: `(1,1,1)`, `(2,2,1)`,
+`(3,3,1)`, `(2,1,2)`, `(3,1,3)`. A zero of `N` has `delta` preimages, all
+zeros. So `r = delta * z_N + t`. Riemann-Hurwitz for `phi` gives
+`s + 2t = 2 delta - 2`. No Galois assumption enters. For `delta = 1` you get
+`s = t = 0` and `r = z_N`.
+
+**Claim 2.** `Z'` is the number of zeros of `N` over the three non-A
+corners. Fibre sums give `p_X + 3 z_X = d` for non-A classes. Gauss-Bonnet
+gives `p_N - z_N = 4`. Eliminating gives the formula. It is an algebraic
+identity for a genus-0 target with the parity property.
+
+**Claim 3.** Riemann-Hurwitz for `psi` gives `z_N = d - 1 - R_A / 2`. With
+`d >= 2 R_A`, `z_N <= 1` forces `R_A = 0` and `d <= 2`. `d = 2` is impossible
+because a zero needs `d >= 3`. So `z_N >= 2` for every parity factor with
+`d >= 2`. Then `2 delta <= delta * z_N <= r <= 8` gives the list.
+
+Discrepancies with the audit, all minor:
+
+1. The audit says `z_N >= 2` "needs `phi(S) != phi(T)`". It needs only
+   `N != PC`. Separation implies `N != PC`, so the audit's use is valid.
+2. Part 2 says the case list needs `t <= delta - 1`. It does not. The list
+   follows from `delta * z_N <= r` alone.
+3. `0 <= t <= delta - 1` is correct and not sharp. `delta = 2` forces
+   `t = 0`, so cases `(2, z)` have `r = 2z` exactly. The audit uses this in
+   section 1.7 and omits it from the claim.
+4. Section 1.6 says the enumeration finds "exactly types I and II for
+   `z_N = 2`, three of each". The script prints nine targets with `z_N = 2`:
+   three of type I, three of type II, and three with `(p_A, R_A, z_A) =
+   (0,0,1)`. The hand text excludes `(0,0,1)` correctly. The computation
+   sentence is imprecise.
+
+**Section 1.3 (darkness).** I checked the fold-back argument line by line.
+It is correct. The step `phi(x_{j+1}) = phi(x_{j-1})` holds because `w` is
+primitive, so the open segments carry no lattice point and their images
+carry no cone point of `N`. The hypothesis "one lift of `S` misses every
+lift of `T`" is enough.
+
+**Section 1.8 (the chain).** Each link holds:
+
+- Hypotheses of Theorem 1.1: a finite edge-to-edge union of canonical
+  triangles, strictly simple, `W <= 21`, `k <= 6`, two distinct interior A
+  points. An orthogonal lattice room is such a union for any choice of
+  origin in `Z^2`, because it is a union of unit squares.
+- The theorem's `k` is `J + s_N`: interior plus smooth-boundary non-A
+  lattice points, each counted once. The audit's weighted count dominates
+  it.
+- `W = 2r + 4 <= 20`.
+- The optical model matches: corners stop rays, and smooth lattice points
+  on walls reflect.
+
+**Section 1.7 (hand case analysis).** This is outside the four claims. I
+reworked every case: `delta = 1`, the three `delta = 2` cases, `(3,2)` types
+I and II, and `(4,2)` types I and II with `X = B` and `X = C1`. I found no
+error. Lemma 3 matches the output of `enum_targets.py 4 -v`. The d9 census
+gives separate support: within area 20 it reports that `N_min` separates
+only the known 22-wall pair, and section 1.6 bounds the area by 16.
+
+## Exact tests on explicit rooms
+
+Script: `check_rooms.py`. Log: `check_rooms.log`. Run time: 10 seconds, one
+process.
+
+The script shares no code with the audit. It builds the four corner
+permutations by rotating about lattice points. It checks that the cycles
+equal the points of `DP` computed from cell counts. It lists all block
+systems three ways: every equal-size set partition (area at most 8), orbits
+of every candidate block through cell 0, and joins of single-pair closures.
+The three lists agree in every case.
+
+Rooms:
+
+- All 3,747 strictly simple fixed polyominoes of area at most 8, in all four
+  choices of the A class.
+- 19 rooms written by hand, area 5 to 20. They include the staircase, the
+  22-wall room, and unions of two, three, and four staircases.
+
+Checks on each of 30,868 factors, with none imposed as a filter:
+
+| Check | Result |
+| --- | --- |
+| Cone angles of `N` are in `{pi, 2 pi, 3 pi}` and `p_N - z_N = 4` | 0 failures |
+| `r = delta * z_N + t` and `s + 2t = 2 delta - 2` | 0 failures |
+| Sum of `e` over each fibre of `phi` equals `delta` | 0 failures |
+| `Z'` formula and `z_N = d - 1 - R_A/2` on 15,102 parity factors | 0 failures |
+| Corrected formula with `- R'/2` on 15,766 non-parity factors | 0 failures |
+| Parity property if and only if the partition contains `B_min` | 0 failures |
+| `k_wall + 2 k_int <= s` on parity factors | 0 failures |
+| `z_N >= 2` on parity factors other than `PC` | 0 failures |
+
+How strong the test is:
+
+- 744 factors are proper (`1 < delta < n`). 200 of them have `t > 0`.
+- Only 38 parity factors differ from `PC`, and 19 of those are proper. So
+  claims 2 and 3 are tested on few non-trivial instances.
+- Cases `(2,2)` and `(2,3)` occur in real rooms: 7 and 9 instances. Example:
+  the 8-cell pinwheel with the A class at `(1,1)` has a type II target with
+  `delta = 2` and `r = 4`. So the case list is not empty at room level. Two
+  interior A points are what the exclusion needs.
+- One parity factor has `t > 0`: three staircases around `(-1,0)`, with
+  `(delta, z_N, t) = (3, 3, 1)` and `r = 10`.
+- The only separating parity factor found is the known one in the 22-wall
+  room. No room with `r <= 8` has one. This covers 44 pair-factor
+  combinations, so it is a spot check and not a confirmation of section 1.7.
+
+`enum_check.py` enumerates abstract parity targets for `d <= 6` with a
+different parametrisation and canonical form. Its counts match the audit's:
+1, 0, 6, 7, 21, 57.
+
+## Script findings
+
+- **`room_model.py` reproduces its log.** A rerun gives the same output,
+  byte for byte (`rerun_room_model.log`).
+- **The corner permutations are right.** `cross_check_audit_scripts.py`
+  compares `pillow_model` with my construction on 15,064 room and origin
+  cases. Cycle sets, `B_min`, and generated block systems all agree.
+- **`all_block_systems` is incomplete.** It returns closures of single pairs
+  `(0, b)` only. It misses 76 block systems in 44 of the 15,064 cases. No
+  claim in the audit depends on it. The log line labels the output "from
+  pairs (0,b)", which is accurate. The function name is not.
+- **The formula check in `enum_targets.py` is vacuous.** The audit says
+  "Both displayed formulas hold on all of them". The script has no
+  assertion. It also keeps a target only if `poles - zeros == 4`. Given
+  that filter and the cycle types, the `Z'` formula is forced by algebra.
+  The filter is active: it removes 7, 19, and 176 transitive parity tuples
+  at `d = 3, 4, 6`. The formula is still true, because it is a proved
+  identity. The script adds no evidence for it.
+- **The illumination decider was not re-implemented here.** Section 3.4
+  rests on it for four boundary pairs. The interior pair of the 22-wall
+  room has separate certificates in `d3-review/`.
+
+## Hidden assumptions
+
+- **Normalization.** Claims 1 to 3 need none. `k` depends on the lattice
+  presentation, as the theorem's own text says. Claim 4 holds in each
+  presentation separately.
+- **Strict simplicity.** It gives cone angles of at most `3 pi`,
+  `W = 2r + 4`, and the pinch exclusions in section 1.7. A slit gives a
+  `4 pi` point and breaks section 1.1.
+- **Interior marks.** Claim 4 is false for smooth boundary A points. The
+  staircase has `r = 3`, `k = 0`, and `N = DP` separates `a` from `b`. That
+  pair is dark at `W = 10`, by Lemma 1 of the 22-wall manuscript. So the
+  universal target must say "interior".
+- **Points on flat walls.** A smooth point has one lift and costs 1. An
+  interior point has two lifts and costs 2. A regular A point over an A pole
+  also spends budget. The audit handles all three.
+- **Factors that are not Galois.** No step assumes a Galois factor. The
+  22-wall factor is not Galois: over one pole it has an `e = 2` point and an
+  `e = 1` point.
+- **Degree 1.** `N = DP` is a parity factor exactly when `k = 0`. Section
+  1.7 then gives `r >= 11`, so an orthogonal room with `k = 0` and two
+  interior A points has `W >= 26`.
+- **Degree `n`.** `N = PC` is always a parity factor and never separates.
+  Every bound in claim 4 excludes it silently.
+- **One factor for all three classes.** Sections 1.3 and 1.4 need it. The
+  per-class variant is a different mechanism with no bound here.
+- **Unit pillowcase only.** A factor is an intermediate cover of the fold to
+  `PC`. Section 3.1 argues that triangle-sphere factors add nothing for
+  orthogonal rooms. The argument reads correctly. I did not test it.
+
+## What is established
+
+For a strictly simple orthogonal lattice polygon, the Riemann-Hurwitz
+bookkeeping in claims 1 and 2 is correct, and it passes exact tests on 30,868
+factors of 3,766 rooms. A parity factor other than the pillowcase has
+`z_N >= 2`, so `r <= 8` leaves the five listed cases plus `delta = 1`, each
+with `k <= 6`. A separating parity factor makes a pair dark. No single
+parity factor separates two interior A points when `r <= 8`. Three sources
+support that: the computer-assisted `k <= 6` theorem, the hand proof in
+section 1.7 that I reworked, and the d9 census within area 20. This removes
+the finite check that direction 2 proposed. It does not show that rooms with
+`W <= 21` have no dark pair. That still needs the open lit-side statement
+"dark implies separating parity factor", and it needs the two open
+mechanisms in `d10-mechanisms/theory.md` to be excluded.
+
+## Not checked
+
+- The baseline theorem's certificates and finite reduction.
+- The exact illumination results in section 3.4.
+- The d9 census. I cite its reported totals only.
+- Section 3.1 beyond a read of the argument.
+- Rooms with diagonal walls.
+
+## Files
+
+- `review.md`: this file.
+- `check_rooms.py`, `check_rooms.log`: factor tests on explicit rooms.
+- `enum_check.py`, `enum_check.log`: independent target enumeration.
+- `cross_check_audit_scripts.py`, `cross_check_audit_scripts.log`:
+  comparison with `room_model.py`.
+- `rerun_room_model.log`: rerun of the audit's script.
+
+Reproduce from this directory:
+
+```
+python3 -B check_rooms.py 8
+python3 -B enum_check.py 6
+python3 -B cross_check_audit_scripts.py
+```
+
+web search: 
+web search: https://arxiv.org/pdf/1708.03411
+web search: 
+web search: https://arxiv.org/pdf/1708.03411
+exec
+/bin/zsh -lc 'cat .context/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d30-rigidity-proof/rigidity.md' in .
+ succeeded in 0ms:
+# Rigidity for rooms with a run: what holds, what fails
+
+Date: 2026-11-10. Direction d30. Nobody has reviewed this document.
+
+Tags: **PROVED** (proof here, one session, unreviewed), **CITED** (project
+files, not re-derived), **CHECKED** (exact computation, scope stated),
+**OPEN**.
+
+## 1. Answer
+
+- The rigidity conjecture for `W <= 20` is **OPEN**. This document doesn't
+  prove it and doesn't refute it.
+- Without the wall bound the conjecture is false. Room `P6` (Section 3) is a
+  strictly simple orthogonal lattice room with `W = 28`, `r = 12`, a run of
+  height 2, and a dark same-class interior pair strictly outside the run
+  rows. **PROVED**, with a bounded trace as a sanity check (**CHECKED**).
+- So a run of height 2 alone never implies lit. A proof for `W <= 20` must
+  use `r <= 8` quantitatively. Soft versions of attacks 1 and 3 can't work.
+- Two sub-claims of attack 2 are false: "a run forces `k >= 7`" (`P6` has
+  `k = 6`), and "a run is incompatible with the factor-cover mechanism"
+  (`P6` is a 4-fold cover of the staircase double, the factor of the 22-wall
+  room).
+- Partial theorem (Theorem R, Section 4, **PROVED**, no wall bound): a
+  non-trivial parity factor forces reflex corners next to the run. A run of
+  height `g >= 3` has no parity factor other than the unit pillowcase `PC`.
+  Height 3 is sharp: `P6` has height 2.
+- For `r <= 8`, rigidity equals the same-fibre conjecture restricted to rooms
+  with a run (Section 5). That lit-side statement is the exact obstruction.
+
+## 2. Conventions
+
+These follow `d2-factor-audit/audit.md`. `DP` is the double of `P`. A
+*parity factor* is a factorisation `DP -> N -> PC` of the fold map, by
+branched covers that are local isometries off cone points, in which no
+lattice point of `N` of a non-A class is regular. A is the class of `S` and
+`T`. `N` has cone angles `pi` (pole), `2 pi`, `3 pi` (zero) only. Over a zero
+every point of `DP` is a reflex corner with local degree 1. Over a pole a
+point of `DP` is a convex corner, a transparent point (local degree 2), or a
+reflex corner. **CITED** (audit 1.1).
+
+Fold-back lemma (**CITED**, audit 1.3; the review re-checked it): if
+`phi: DP -> N` is a parity factor and `phi(S~)` is not in `phi(lifts of T)`,
+the pair is dark. Reason: a witness passes lattice points `x_0 = S~, x_1,
+...` in steps of one primitive vector. Odd-index points have a non-A class,
+so their images are poles (a zero would make `x_j` a reflex corner). A
+geodesic through a pole folds back, so `phi(x_2j) = phi(S~)` for every `j`,
+and `T~` sits at an even index.
+
+## 3. The obstruction: a dark room with a run, W = 28
+
+### 3.1 Mirror doubling
+
+**Lemma M (PROVED).** Let `R` be a strictly simple orthogonal lattice room,
+`e` a wall of `R` on a line `l`, with `R` on one side of `l` and
+`R ∩ l = e`. Let `rho` be the reflection in `l` and `P = R ∪ rho(R)`. Then:
+
+1. `P` is strictly simple. The two cell rows next to `l` are identical, and
+   `l` meets no vertex of `P`. So `P` has a run of height 2 on `l`.
+2. The fold `P -> R` induces a degree-2 branched cover `DP -> DR`, branched
+   at the two ends of `e`.
+3. Every parity factor `DR -> N` gives a parity factor `DP -> DR -> N`. If it
+   separates `S` from `T` in `R`, the pair `(S, T)` is dark in `P`.
+
+*Proof.* (1) `R` and `rho(R)` meet in `e` only. The ends of `e` are convex
+corners of `R` (`R` lies on one side of `l`), so they are flat points of `P`.
+No other point of `P` lies on `l`. Rows next to `l` are mirror images of each
+other and each is the single chord over `e`. (2) Send the front of `R` to the
+front of `DR`, the front of `rho(R)` to the back by `rho`, and the reverse
+for the back sheet. This is a local isometry except at the ends of `e`, where
+angle `2 pi` covers angle `pi`. (3) The parity property concerns `N` only.
+The fold-back lemma gives darkness. ∎
+
+### 3.2 The room P6
+
+`Q` is the five-square staircase: cells `(0,0), (1,0), (1,1), (2,1), (2,2)`
+(cell `(i,j)` is `[i,i+1] x [j,j+1]`). `W = 10`, `r = 3`. Its 12 lattice
+points are 10 corners plus `S0 = (1,0)` and `T0 = (3,2)`, both of class
+A = (odd, even). So every non-A lattice point of `Q` is a corner and `DQ` has
+the parity property. **PROVED** (by listing). `DQ` is the factor of the
+22-wall room (**CITED**, d4).
+
+`Q` has four walls that join two convex corners: `e_B` (bottom, length 2,
+midpoint `S0`), `e_R` (right, length 2, midpoint `T0`), `e_L` and `e_T`
+(unit length). Gluing a reflected copy across such a wall keeps the fold map
+to `Q` well defined.
+
+`P6` is the union of four copies:
+
+| Copy | Definition | Cells |
+| --- | --- | --- |
+| `Q0` | `Q` | `(0,0) (1,0) (1,1) (2,1) (2,2)` |
+| `Q1` | `Q0` reflected in `y = 0` (across `e_B`) | `(0,-1) (1,-1) (1,-2) (2,-2) (2,-3)` |
+| `Q5` | `Q1` reflected in `x = 3` (across its `e_R`) | `(5,-1) (4,-1) (4,-2) (3,-2) (3,-3)` |
+| `Q0'` | `Q0` reflected in `y = 3` (across `e_T`) | `(0,5) (1,5) (1,4) (2,4) (2,3)` |
+
+**Proposition 1 (PROVED; CHECKED by `mirror_check.py`).**
+
+- `P6` is strictly simple, with 20 cells, `W = 28`, `r = 12`, `k = 6`.
+- The rows `2 < y < 3` and `3 < y < 4` are both the single cell
+  `2 < x < 3`. The line `y = 3` meets `P6` in the flat points `(2,3)` and
+  `(3,3)` only. So `P6` has a run of height 2 (a width-1 corridor).
+- `S = (1,0)` and `T = (3,-2)` are interior points of class A. They lie at
+  distance 2 or more from the run rows.
+- The fold map `DP6 -> DQ` is a degree-4 parity factor with `phi(S) = S0`,
+  `phi(T) = T0`. `S0` and `T0` are boundary points of `Q`, so each is one
+  point of `DQ`, and they differ. By the fold-back lemma `(S, T)` is dark.
+
+Checks run (`python3 mirror_check.py 30`, under 1 minute, 1 process):
+strict simplicity, wall count, fold-map consistency, the run, and an exact
+trace of every lattice chain from `S` with `|q|, |p| <= 30`: no witness.
+The trace is a sanity check; the proof is the fold-back lemma.
+
+### 3.3 The gap line through P6 (CHECKED, same script)
+
+Vary the height `g` of the run (`g = 2` is `P6`):
+
+| `g` | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Witness `(q, p)` | `(5,6)` | `(5,14)` | none, dark | `(3,-20)` | `(6,11)` | `(3,28)` | `(3,8)` |
+
+So the dark locus on this line contains the isolated gap `g = 2`, and the
+all-gaps-1 specialisation is lit. Consequences:
+
+- "Dark implies dark after shrinking every gap to 1" is false at `W = 28`.
+  No argument that ignores the wall bound reduces minimality to a box of
+  bounded size.
+- By Proposition 3 of d28, no witness with `p <= P` exists at
+  `g = 2 (mod Q_P)` on this line. Witness numerators are unbounded there.
+- Lemma B of d28 transports a witness between `g` and `g - 2` only for
+  directions `(L m, 1)` and the vertical one. That is why attack 4 gives
+  nothing at `g = 2`: the witnesses at `g = 0` and `g = 4` above have
+  `p = 6` and `p = 11`.
+
+Smaller examples with a weaker position hypothesis exist: five copies with
+`W = 34` where `S` lies on the boundary line of the run. Whether a dark room
+with a run exists for `22 <= W <= 26` is **OPEN** (three copies of `Q` never
+give one; other targets `N` were not examined).
+
+## 4. Theorem R: what a run forces on a parity factor
+
+Setting. `P` has a run on `y = c` (any `W`). Fix a chord `[a, a+w]` of the
+run rows. Let `phi: DP -> N` be a parity factor. Unfold the chord's band:
+`Sigma = R x (c-1, c+1)` maps to the band cylinder of `DP` by folding `x`
+at the chord walls, and `Phi: Sigma -> N` is the composite. Integer points
+of `Sigma` are lifts of lattice points; folding preserves the parity of `x`.
+Every lattice point on `y = c` is transparent.
+
+**Lemma 1 (continuation, PROVED).** If `x` in `Sigma` is a lift of a
+transparent non-A point, `Phi(z) = Phi(rho_x z)` for all `z` in
+`Sigma ∩ rho_x(Sigma)`, where `rho_x` is the rotation by `pi` about `x`.
+
+*Proof.* `Phi(x)` is a pole with local degree 2, so the two germs agree at
+`x`. The set where the germs of `Phi` and `Phi o rho_x` agree is open. It is
+closed: at a point over a regular point of `N` both maps are `+-z + const`
+in a chart and agree on a sequence of open sets; at a point over a pole a
+local isometry of degree 2 that respects the horizontal foliation is unique.
+The domain is convex. ∎
+
+**Theorem R (PROVED).** Suppose `N != PC`.
+
+- (O) If `y = c` carries no A point: `Phi` factors through the half-pillow
+  `H_1` (a disc of circumference 2 and radius 1 with two poles). Its
+  boundary loop carries one A point and one point `p_C` of the other class
+  of the lines `y = c +- 1`. `p_C` is a zero of `N`. So every non-A lattice
+  point on the closed segments `[a, a+w] x {c-1, c+1}` is a reflex corner
+  of `P`.
+- (E) If `y = c` carries A points: `Phi` factors through `H_2`
+  (circumference 4). The loop carries four non-A points `b_0..b_3`. At most
+  one is a pole of `N`; the others are zeros. So the lattice points on
+  `[a, a+w] x {c-1, c+1}` are reflex corners, except possibly those over one
+  `b_i` (one residue class modulo 4 in the unfolded coordinate, mirrored
+  between the two lines).
+- (Height 3) If the run has height `g >= 3`, `P` has no parity factor other
+  than `PC`. So `N_min = PC`, with no wall bound.
+
+*Proof.* (O) Every integer point of the line `y = c` is a lift of a
+transparent non-A point. By Lemma 1, `Phi` is invariant under all `rho_j`,
+so under translation by 2, and factors through `Sigma / <rho_j> = H_1`. The
+map `H_1 -> N` is a local isometry on the open disc. The loop is the image
+of `y = c + 1` (identified with `y = c - 1` by `rho`); it has length 2 and
+two lattice points, of classes A and non-A. `p_C` is non-A, so it's a pole
+or a zero. Suppose it's a pole. The band side of `p_C` is a sector of angle
+`pi` in a cone of angle `pi`, so its two boundary rays coincide. The two
+loop arcs from `p_C` are unit geodesics from one point in one direction with
+no cone point inside, so they coincide up to the A point. There the band
+sector has angle `pi` with both rays identified, so the cone angle is `pi`
+and the sector fills it. The image of the closed band is then open and
+compact, so it equals `N`, and `area(N) <= 2 = area(PC)`. Then `N = PC`, a
+contradiction. So `p_C` is a zero, and points of `DP` over a zero are
+reflex corners.
+
+(E) Only the points `x_0 + 2Z` of the line are known poles. `Phi` factors
+through `H_2`; the loop has length 4 with `b_i = Phi(x_0 + i, c + 1)`, all
+non-A. If `b_0` is a pole, zipping as above gives `b_1 = b_3`. If that point
+has angle `pi`, the sectors wrap, the next arcs coincide, `b_2 = b_0`, and
+the image closes up with area at most 2: `N = PC`. Otherwise `b_1 = b_3` is
+a zero. Then if `b_2` were also a pole the image would close up with
+`b_1 = b_3` regular, against the parity property. The cases starting from
+`b_1`, `b_2`, `b_3` are the same up to relabelling.
+
+(Height 3) Two adjacent lines `y = c`, `y = c + 1` are vertex-free with
+identical rows around them. One of them carries no A point; apply (O) to it.
+The other line is adjacent, vertex-free, and its closed chord segment holds
+`w + 1 >= 2` consecutive lattice points, so a non-A point that isn't a
+reflex corner. Contradiction. ∎
+
+Checks against known rooms (**PROVED** by inspection):
+
+- `P6`, line `y = 3`, case (O): the non-A points on the adjacent segments
+  are `(2,2)` and `(2,4)`, both reflex. Consistent, and it shows the reflex
+  condition can't be dropped.
+- `Q0 ∪ Q1` (10 cells, `W = 16`), line `y = 0`, case (E): `b_0 = (0,1)` is
+  a pole (convex corner), `b_1 = b_3 = (1,1)` and `b_2 = (2,1)` are zeros.
+  Case (E) with one pole occurs.
+
+Corollary (**PROVED**): in case (E) with `w` even, case "all reflex" is
+impossible (the cells above the segment would have to alternate and both end
+cells be present, which needs `w` odd).
+
+## 5. Status for W <= 20 and the exact obstruction
+
+- **CITED** (d2 audit and review, with the computer-assisted `k <= 6`
+  theorem): for `r <= 8` no parity factor separates two interior A points.
+  So for `r <= 8`, every interior A pair is a same-fibre pair, and rigidity
+  is the same-fibre conjecture restricted to rooms with a run.
+- Theorem R removes the dependence on the `k <= 6` certificates for the
+  factor side when `g >= 3` or when a non-reflex non-A point sits next to
+  the run. It says nothing on the lit side.
+- **OPEN, the exact obstruction:** a lit-side existence statement. You need
+  a witness for every same-fibre pair, and at gaps congruent to a blocked
+  specialisation the witness numerator `p` is unbounded (d28, Proposition
+  3). `P6` shows the blocked specialisation can be `g = 2` itself once
+  `r >= 12`. For `r <= 8` the only known blocked specialisations are slit
+  degenerations (`g = 0`); no theorem excludes others.
+- What a proof for `W <= 20` must use: `r <= 8` in a way that fails at
+  `r = 12`. The only such inputs in the project are the Riemann-Hurwitz
+  count `delta * z_N <= r` and the `k <= 6` census theorem.
+
+## 6. Attacks tried
+
+| Attack | Outcome |
+| --- | --- |
+| 1. Cylinder twist | No contradiction available: in `P6` the band cylinder has height 2 and the pair is dark. A twist argument would have to see `r`. |
+| 2. Factor structure | "`k >= 7`" false; "run incompatible with factors" false for `g = 2`, true for `g >= 3` (Theorem R). Reduction to same-fibre holds (Section 5). |
+| 3. Direct optics through a band point `X` | In `P6` every chain through the band points `(2,3)`, `(3,3)` folds back in `DQ`. Free horizontal visibility in the band gives no witness. |
+| 4. Degeneration | Lemma B links `g` and `g - 2` in directions `(L m, 1)` only. `P6` is dark at `g = 2` and lit at `g = 0, 1, 3..6`. |
+
+## 7. Weakest steps
+
+- Theorem R and Lemma 1 are one-session hand proofs. The step most worth a
+  second reader is the zip argument in case (E), where the map `H_2 -> N`
+  need not be injective.
+- Darkness of `P6` rests on the cited fold-back lemma and on the listing of
+  lattice points of `Q`. The trace to `|q|, |p| <= 30` is not a proof.
+- The tracer in `mirror_check.py` is new and has no second implementation.
+  The lit verdicts at `g != 2` in Section 3.3 depend on it. A lit verdict
+  can't be a false positive of a truncated search, but it can be a tracer
+  bug.
+- Section 5 inherits the unreplayed `k <= 6` certificates.
+
+## 8. Files
+
+- `rigidity.md`: this file.
+- `mirror_check.py`: builds `P6` from copies of `Q`, checks simplicity,
+  walls, the run, the fold map, and traces lattice chains.
+  `python3 mirror_check.py 30`.
+
+codex
+The precise failure is the loss of a finite set of periodic points: Apisa–Wright uses it to force marking slopes to ±1 and construct a quotient. For lattice marks, the periodic-point alternative already includes every pair. There’s also a distinction to preserve: the torus map collapses every same-class pair automatically, while a useful parity factor must separate the marked images.
+
+exec
+/bin/zsh -lc "sed -n '1,260p' .context/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d10-mechanisms/theory.md" in .
+ succeeded in 0ms:
+# D10: one theorem for the darkness mechanisms, and what survives for rooms
+
+Fable subagent, 2026-11-09. Author-proved in one session. No second review.
+
+Status tags: **PROVED** (argument written here), **CHECKED BY COMPUTATION** (with
+the bound), **CONJECTURAL**, **OPEN**.
+
+## Summary
+
+- Observations (i) and (iii) are correct. Observation (ii) has the right
+  conclusion and an incomplete reason. Section 1 gives the proofs.
+- One theorem contains the parity factor and A, G1, G5, G6, G7 (Theorem U,
+  section 2). Its "if" direction is proved. The census never contradicts it:
+  0 of 12,425 LIT pairs get a certificate, and all 439 DARK pairs get one.
+- For normalized rooms, G1, G7, class A, and the cut route are excluded by
+  proof. The per-class parity route and the rigid route are neither excluded
+  nor realized. No new dark room was found.
+- The same-fibre conjecture splits into a lit-side statement (D2) and a purely
+  algebraic statement about block systems (D3). D3 needs no decider.
+- The weakest point is D3. Section 5 says why.
+
+Files in this directory:
+
+| File | Purpose |
+| --- | --- |
+| `unified_test.py`, `unified_test.json` | Certificates of Theorem U on the saved census, n <= 10 |
+| `check_stretched_staircase.py` | Observation (i) |
+| `roomtools.py`, `room_certs.py`, `check_room22.py` | Certificates for one given room |
+| `check_saved_rooms.py`, `check_saved_rooms.json` | Certificates on the 1,027 rooms saved by `d8-perturbation-test` |
+| `immersed_flag.py` | Splits the d6 involution flag into its two cases |
+| `design_two_tilings.py` | One failed design for a second kind of dark room |
+
+No script enumerates rooms or covers. Each one reads saved data or one fixed
+polygon.
+
+## 0. Conventions and three local facts
+
+`Q -> B` is a genus-0 pillowcase cover with cycle lengths 1, 2, 3 (pole,
+regular point, zero). `sigma` and `tau` are distinct regular points over
+corner `a`. A factor is a quotient `phi : Q -> N = Q / Pi` by a block system.
+
+For a simple arc `alpha` from `a` to a corner `x`, `Gamma_alpha(Q)` is the
+bipartite graph of lifts of `alpha`. The light component `K_Q(alpha, sigma)` is
+the component of `sigma` in the subgraph induced on regular vertices. The pair
+is LIT when `tau` lies in `K_Q(alpha, sigma)` for some `x` and some `alpha`.
+
+**Fact L (PROVED).** Let `q` lie over `p = phi(q)` with local degree `e`. Then
+`len(q) = e * len(p)`. So:
+
+- `p` regular: `q` is regular and `e = 1`.
+- `p` a zero: `q` is a zero and `e = 1`.
+- `p` a pole: `q` is a pole, a regular point (`e = 2`), or a zero (`e = 3`).
+
+So `phi` is branched only over poles of `N`.
+
+**Definition.** A point of `N` is **live** when some regular point of `Q` lies
+over it. Regular points of `N` are live. Zeros are never live. A pole is live
+exactly when it has a preimage with `e = 2`. `K_N(alpha, u)` is the component
+of `u` in the subgraph of `Gamma_alpha(N)` induced on live vertices.
+
+**Lemma 1, projection (PROVED).** `phi(K_Q(alpha, sigma))` lies in
+`K_N(alpha, phi(sigma))`.
+
+Proof. `phi` maps lifts of `alpha` to lifts of `alpha`, so it is a graph map.
+Regular vertices go to live vertices. The image of a connected set is
+connected.
+
+**Lemma 2, lifting (PROVED).** Suppose every vertex of `K_Q(alpha, sigma)` maps
+to a regular point of `N`. Let `C` be the component of `phi(sigma)` in the
+subgraph of `Gamma_alpha(N)` induced on regular vertices.
+
+- If `C` is a path, `phi` is injective on `K_Q(alpha, sigma)`.
+- If `C` is a cycle whose lift through `sigma` is a closed curve, `phi` is
+  injective on `K_Q(alpha, sigma)`.
+
+Proof. At each vertex `e = 1`, so the two edges at a vertex of `K_Q` go to the
+two distinct edges at its image. A locally injective map from a connected
+graph of degree at most 2 to a path is injective. In the cycle case, `K_Q`
+lies in the lift of `C` through `sigma`, which maps bijectively to `C`.
+
+**Lemma 0, change of base (PROVED).** Let `Q -> P' -> B` with `P'` a
+pillowcase. Then `Q -> P'` is branched only over the four corners of `P'`, and
+the light rule over `P'` gives the same LIT pairs as the light rule over `B`.
+
+Proof. A point of `P'` over a corner of `B` that is not a corner of `P'` is
+regular, so by Fact L every point of `Q` above it is regular with `e = 1`.
+Both rules describe the straight segments of `Q` from `sigma` to `tau` that
+pass only regular points. They differ only at those extra points, which never
+stop a segment.
+
+## 1. Verdicts on the coordinator's observations
+
+### (i) The flagged n = 10 "room": CORRECT
+
+**CHECKED BY COMPUTATION** (`check_stretched_staircase.py`, one polygon).
+
+- The five-square staircase stretched by 2 in `x` has 10 cells, 10 walls, and
+  cycle types `a [3,2,2,1^3]`, `b [2^5]`, `c [2^5]`, `d [3,3,1^4]`. These equal
+  the flagged class.
+- Its vertex x-coordinates are 0, 2, 4, 6. Its corners occupy two parity
+  classes. So the lattice is not normalized.
+- The marks `(2,0)` and `(6,2)` are smooth wall points. The decider says DARK
+  (24 states). The only certificate is G1 over a pillowcase of degree 2.
+- In its own unit lattice the same polygon is the staircase with marks `(1,0)`
+  and `(3,2)`, and it has one ordinary parity factor.
+
+So the flagged case is the known base in a doubled lattice, with both marks on
+walls. It is not a new room.
+
+### (ii) G1 and normalized rooms: conclusion CORRECT, stated reason INCOMPLETE
+
+The stated reason is "G1 needs every point of `Q` over two corners to be
+regular". That holds only when `deg(P' -> B)` is even.
+
+- Write `P' = R^2 / <2 Lambda', -1>` with `Lambda'` a sublattice of `Z^2` of
+  index `m`. The corners of `P'` map onto the image of `Lambda'` in
+  `Z^2 / 2 Z^2`.
+- If `m` is even, that image has at most two classes. Two corners of `B` then
+  carry only regular points. This is the coordinator's statement.
+- If `m` is odd, the image is all four classes, and the statement fails. The
+  census has only `m = 2`. A G1 example with `m = 3` needs `n >= 12`, so the
+  census can't show one. No such example is verified here.
+
+The conclusion needs no parity count:
+
+**Proposition R1 (PROVED).** Let `P` be a normalized orthogonal lattice room.
+The only pillowcase factor of `DP` is `B`.
+
+Proof. Let `DP -> P' -> B` with `P'` a pillowcase. The front face of `P` is
+simply connected, so its map to `P' = R^2 / <2 Lambda', -1>` lifts to a map
+`D` into the plane. `D` commutes with the projections to `B`, so
+`D(p) = +-p + 2v`. Take `D` to be the identity. A vertex of `P` is a pole or a
+zero of `DP`. By Fact L its image in `P'` is a pole, so it lies in a coset of
+`Lambda'`. Edge vectors of `P` are differences of vertices, so `Lambda'`
+contains `(h, 0)` and `(0, w)` for every horizontal edge length `h` and
+vertical edge length `w`. Normalization gives gcd 1 in each direction. So
+`Lambda' = Z^2` and `P' = B`.
+
+Consequences for normalized rooms:
+
+- G1 and G7 never occur. No certificate relative to an intermediate pillowcase
+  exists.
+- Every factor `N != B` of `DP` has a zero, because a factor without zeros is
+  a pillowcase.
+- The proof uses a simply connected face and normalization only. It also holds
+  for immersed rooms.
+
+### (iii) Class A and interior marks: conclusion CORRECT, one detail corrected
+
+Class A needs a class `y` whose points are all convex corners.
+
+**Proposition R2 (PROVED).** Let `P` be a lattice room with an interior point
+`S` of class `a`. If every lattice point of some class `y != a` is a convex
+corner, then `P` is the 2 x 2 block around `S`.
+
+Proof. Let `K_S` be the four cells around `S`.
+
+- `y` adjacent to `a`: two mid-side points of `K_S` have class `y`. Each lies
+  in two cells of `K_S`, so it isn't convex. Contradiction.
+- `y` diagonal to `a`: the four corners of `K_S` have class `y`. A convex
+  corner belongs to one cell, so both edges of that cell at the corner are
+  walls. Each cell of `K_S` then has walls on its two outer edges, so
+  `P = K_S`.
+
+The 2 x 2 block has one interior point, so it has no interior pair.
+
+Correction: the mid-side points of `K_S` can be flat, reflex, or interior. The
+coordinator's note listed only flat and interior. The conclusion is unchanged.
+
+## 2. The unified statement
+
+### 2.1 Theorem U
+
+Fix a pillowcase factor `P'` of `Q`, with `P' = B` allowed, such that `sigma`
+and `tau` lie over corners `c_s` and `c_t` of `P'`. All notions below are taken
+relative to `P'` (Lemma 0). The **targets** are the three corners other than
+`c_s` when `c_s = c_t`, and the single corner `c_t` when `c_s != c_t`.
+
+A factor `N` with `Q -> N -> P'` is a **certificate at the target `x`** when
+one of the following holds.
+
+- **Par(x).** `c_s = c_t`, `phi(sigma) != phi(tau)`, and `N` has no regular
+  point over `x`.
+- **Rig(x).** `N -> P'` has identity monodromy at a corner `y` outside
+  `{c_s, x}`. `phi(tau)` lies outside `K_N(alpha, phi(sigma))` for one arc
+  `alpha` from `c_s` to `x`.
+- **Cut(x).** `c_s = c_t` and `phi(sigma) = phi(tau)`. Every regular point of
+  `Q` over `c_s` and over `x` maps to a regular point of `N`. The monodromy of
+  `N` at a corner outside `{c_s, x}` is a single cycle.
+
+**Theorem U (PROVED).** If some pillowcase factor `P'` has a certificate at
+every target, the pair is DARK.
+
+Every hypothesis is a finite check in one basis.
+
+### 2.2 Proof
+
+A light path projects to `P'` as a straight path from `c_s`. It runs back and
+forth along one saddle connection from `c_s` to a corner `x`, and it meets only
+the fibres over `c_s` and `x`. So `x` is a target, and it suffices to show that
+`tau` is outside `K_Q(alpha, sigma)` for every arc `alpha` from `c_s` to `x`.
+
+Par. A live vertex of `Gamma_alpha(N)` over `x` is a pole, because `N` has no
+regular point over `x`. A pole is a leaf. So `phi(sigma)` is the only vertex
+of `K_N(alpha, phi(sigma))` over `c_s`. Lemma 1 finishes.
+
+Rig. `N -> P'` is unbranched over `y`, so `N` covers the sphere minus the
+other three corners. All simple arcs from `c_s` to `x` are isotopic there, and
+the isotopy lifts with fixed end points. So `Gamma_alpha(N)`, with its
+vertices labelled by points of `N`, is the same for every `alpha`. Liveness
+depends only on the point. So one arc decides all arcs, and Lemma 1 finishes.
+
+Cut. Let `C` be as in Lemma 2. The hypothesis on regular points gives the
+assumption of Lemma 2. If `C` is a path, Lemma 2 finishes. Let `C` be a cycle.
+
+- `C` is a simple closed curve in the sphere `N`, and it is a whole component
+  of `Gamma_alpha(N)`.
+- Let `beta` be the arc between the other two corners that is disjoint from
+  `alpha`, and `T` its preimage in `N`. One corner has a single point of `N`
+  above it, so `T` is connected. `T` is disjoint from `C`.
+- `N` minus both graphs is a union of open annuli. Each annulus has one end on
+  `Gamma_alpha(N)` and the other on `T`.
+- A pole of `N` over `c_s` or `x` lies in a component of `Gamma_alpha(N)`
+  other than `C`. An adjacent annulus joins it to `T` without meeting `C`.
+  Poles over the other two corners lie on `T`.
+- So one of the two discs bounded by `C` contains no pole. By Fact L, `phi` is
+  unbranched over that closed disc. The lift of `C` through `sigma` is closed.
+
+Lemma 2 gives injectivity, and `tau != sigma` has the same image as `sigma`.
+
+Remark. Cut forces `deg(N -> P') <= 3`.
+
+### 2.3 The known mechanisms as special cases
+
+| Mechanism | Base `P'` | Certificates |
+| --- | --- | --- |
+| Separating parity factor | `B` | Par at `b`, `c`, `d` with one `N` |
+| G1 | proper pillowcase, `c_s = c_t` | Par at all three targets with one `N` |
+| G5 | `B` | Par or Cut at each corner, `N` may change |
+| G6 | `B` | `N` with identity at `y`: Par(y), Rig at the other two corners |
+| A | `B` | G6 with `N = Q` |
+| G7 | proper pillowcase, `c_s != c_t` | Rig at `c_t` with `N = Q` |
+
+Three corrections to the d6 README come out of the proofs:
+
+- **G6 edge rule.** `rigid_factor.py` adds an edge of `N` only when some sheet
+  of `Q` joins two regular points in the given basis. That rule depends on the
+  basis, so the README proof doesn't cover it. Theorem U uses live vertices.
+  On the census the two rules give the same verdict for every pair, corner,
+  and factor (0 differences).
+- **G6 union.** G6 asks for separation in the union of two graphs. Separation
+  per corner is enough.
+- **G7.** The hypothesis "sigma and tau are the only regular points over
+  `P'`-corners" is not needed. The README's G7 hypotheses alone don't prove
+  DARK. The check of one graph is part of the certificate. The script performs
+  it for the three G7 pairs.
+
+### 2.4 The "only if" direction
+
+**Conjecture U\* (CONJECTURAL).** If a pair is DARK, some pillowcase factor
+
+exec
+/bin/zsh -lc "sed -n '300,425p' .context/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d10-mechanisms/theory.md" in .
+ succeeded in 0ms:
+  cycles are the stars of those points: one cell (convex), two cells (smooth),
+  three cells (reflex), or two pairs of opposite cells (interior).
+- `kappa_E` crosses the edge of type `E`, and fixes a cell with a wall there.
+  Each `g_x` is a product of two `kappa`. A block system is invariant under
+  the reflection `iota` of `DP` exactly when every `kappa_E` preserves it.
+- An `iota`-invariant factor `N` carries a reflection. `N / iota` is a flat
+  disc `K`, and `P -> K` is a fold. `K` need not be embedded, and it can have
+  interior cone points.
+- By Proposition R1 the base is always `B`. The targets are the classes `b`,
+  `c`, `d`.
+
+### 3.2 Canonical certificates
+
+Let `B_x` be the finest block system that merges every 2-cycle of `g_x`. Let
+`R_y` be the finest block system that merges every cycle of `g_y`.
+
+**Proposition R3 (PROVED).**
+
+1. `DP / B_x` has no regular point over `x`. Par(x) holds for some factor
+   exactly when `B_x` separates the lift pair.
+2. `DP / R_y` has identity monodromy at `y`. Rig(x) holds for some factor with
+   identity at `y` exactly when it holds for `DP / R_y`.
+3. `B_x` and `R_y` are `iota`-invariant. So `DP / B_x` and `DP / R_y` are
+   doubles of fold targets of `P`.
+
+Proof.
+
+1. A block of `B_x` that contains a fixed cell or a 2-cycle of `g_x` is fixed.
+   Any other block holds only cells of 3-cycles, so its induced cycle has
+   length 1 or 3. A factor without regular points over `x` must merge each
+   2-cycle of `g_x`, so it is coarser than `B_x`. A coarser factor separates
+   less.
+2. A factor with identity at `y` is coarser than `R_y`. Apply Lemma 1 to
+   `DP / R_y -> N`: separation in `N` gives separation in `DP / R_y`.
+3. The two `kappa` whose edges meet at a class-`x` point permute the cells of
+   each star, and they map 2-cycles of `g_x` to 2-cycles. So they preserve the
+   generating pairs. The other two `kappa` differ from these by elements of
+   `G`.
+
+So a room has six partitions to compute by union-find: `B_b`, `B_c`, `B_d`,
+`R_b`, `R_c`, `R_d`. Each ordered pair `(x, y)` then gives one Rig check, six
+in total. `room_certs.py` computes them for one room.
+
+### 3.3 The cut route never yields a dark room
+
+**Proposition R4 (PROVED).** Suppose Cut(x) holds for a lift pair of `(S, T)`
+and class `x` has a transparent point. Then `x` is the class diagonal to `a`,
+`P` is the 12-wall cross, and the pair is LIT.
+
+Proof.
+
+1. `deg N <= 3`. Degree 1 has no regular point. Degree 2 is a pillowcase,
+   which R1 excludes. So `N` is the tromino double: types `[3]`, `[1^3]`,
+   `[2,1]`, `[2,1]`. `a` has type `[2,1]`. The cycle sits at `y`. If `x` had
+   type `[1^3]`, class `x` would have no transparent point. So `x` has type
+   `[2,1]`.
+2. The partition `Pi` of `N` is `iota`-invariant. Suppose not, and let `Pi'`
+   be its image. Both quotients are the same cover of `B`. `G` acts on
+   `Pi x Pi'`, and the pairs that intersect form one orbit of size 3, 6, or 9.
+   Size 3 means `Pi = Pi'`. Size 9 gives a connected cover of degree 9 with
+   branching index 14, which has genus -1. Size 6 makes the regular
+   `S_3`-cover `M` a factor of `DP`. One of the three `a`-points of `M` maps
+   to the pole of `N` with `e = 2`. By Fact L every point of `DP` above it is
+   regular. That contradicts the Cut hypothesis.
+3. The tromino double has trivial deck group, so its reflection is unique.
+   `P` folds onto the planar tromino `K`. The flat points of `K` have classes
+   `a` and `x`, and they are adjacent mid-sides. So `x` is diagonal to `a`.
+4. Each copy of `K` in `P` is a whole copy. Neighbouring copies are mirror
+   images in a side line of `K`. `P` is embedded, so `K` must lie on one side
+   of that line. `K` has four such lines. Mirrors in the two short ones create
+   a smooth point of class `a` or `x` over a pole, which the Cut hypothesis
+   forbids. Mirrors in the two long ones meet at one corner of `K`.
+5. So `P` is a union of at most four copies around that corner. Only the union
+   of all four has two interior points of class `a`. It is the 12-wall cross,
+   and the segment between the two points is a legal path.
+
+**CHECKED BY COMPUTATION** (`room_certs.py`): the 12-wall cross with
+`S = (1,2)`, `T = (3,2)` has Cut in one class, Par in a second, no certificate
+in the third, and the decider says LIT. This matches the counterexample to
+Claim 1 in the d3 audit.
+
+Step 4 uses embeddedness. The other steps don't.
+
+### 3.4 The rigid route: planar targets excluded, general case open
+
+**Lemma F (PROVED).** Let `P -> K` be a fold onto an embedded lattice polygon.
+If an interior point of `P` maps to a convex corner `v` of `K`, then `K` lies
+in the quadrant at `v` spanned by its two edges.
+
+Proof. The four copies of `K` around the point are mirror images in the edge
+lines at `v`. If `K` had cells on both sides of one line, two adjacent cells of
+`K` across that line would give a cell in two copies. `P` is embedded.
+
+**Proposition R5 (PROVED).** If `P / R_y` is an embedded lattice polygon, Rig
+with identity at `y` holds for no interior pair.
+
+Proof. Every class-`y` point of `K = P / R_y` is a convex corner. Each cell has
+one `y`-corner, and both edges there are walls. So all cells of `K` share
+their opposite corner, and `K` is a cell, a domino, an L-tromino, or a 2 x 2
+block. The cell gives `N = B`. The domino and the block give pillowcases,
+excluded by R1. For the tromino, the class-`a` points of `K` are one flat point
+and one convex corner that fails Lemma F. So both `S` and `T` map to the flat
+point, and Rig can't separate them.
+
+**OPEN.** `P / R_y` can be a disc that is not embedded or has interior cone
+points. Nothing here excludes Rig in that case. Bookkeeping for such an `N`
+with `d` sheets and `R` regular points: `z_N = d - 1 - R/2`, and
+`r >= delta * z_N` with `delta >= 2` by R2.
+
+Evidence. `R_b`, `R_c`, `R_d` are the one-block system for the 22-wall room.
+No Rig certificate occurs for any class of any pair in the 1,027 saved d8
+rooms.
+
+### 3.5 The per-class parity route: open
+
+Per-class blocking is sound for rooms. A direction of class `x` meets only
+points of classes `a` and `x`. So the provable criterion is:
+
+    B_b, B_c, and B_d each separate every lift pair   =>   DARK.
+
+`N_min = DP / (B_b v B_c v B_d)` separates less than each `B_x`. A room where
+each `B_x` separates and the join doesn't would be dark without a separating
+parity factor. Call that a **second kind** of dark room.
+
+**Proposition R6 (PROVED).** In a room with two interior points, two distinct
+classes can't have different congruences `B_x` that both have block size 2.
+
+codex
+**PROVED — the direct Apisa–Wright conclusion becomes vacuous here.** The torus projection already collapses every same-class lattice pair, and both endpoints are periodic. A useful analogue must recover a **separating parity factor**, which is substantially stronger.
+
+**CITED — scope correction.** [d2-review](<context>/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d2-review/review.md) excludes one common separating parity factor at \(r\le8\). It explicitly leaves per-class factors and general rigid-factor mechanisms open. Calling every such mechanism “a fold” would overstate the exclusion.
+
+**1. CITED — the precise non-torus input.** Apisa–Wright’s Theorem 1.2 supplies **finitely many periodic points**. Their proof uses this in:
+
+- **Theorem 2.8:** add those points to the zeros, obtaining a finite set \(\Sigma'\). A shortest saddle connection between points of \(\Sigma'\) forces marking slopes to be \(\pm1\).
+- **Lemma 2.10/Sublemma 2.11:** finitely many separatrix germs bound the size of an enlarged marking. A maximal marking then defines an equivalence relation and a half-translation quotient.
+- **Lemma 2.13:** the same slope restriction controls irreducible markings with more points.
+
+Theorem 3.6 combines this machinery with Lemma 3.8. The latter’s blocking/deformation observations survive; the covering conclusion needs the preceding machinery. See [the proof, §§2–3](https://arxiv.org/pdf/1708.03411).
+
+**PROVED — why small \(r\) does not repair that input.** On a square-tiled surface, rational-coordinate points form a dense periodic set: after fixing their denominator, affine images occupy finitely many positions in the finitely many squares. There is therefore no positive shortest distance between all periodic points. This fails already on a torus with no zeros.
+
+Thus the issue is neither absence of nonperiodic points nor simply rank one. It is the loss of a **finite exceptional set and the resulting local-isometry rigidity**. For lattice endpoints, Theorem 3.6’s periodic alternative would include every pair.
+
+**2. PROVED — the finite replacement exists, but does not supply rigidity.** Let \(C\) contain all physical corner lifts, including removable singularities. Polygon darkness means every segment between the two endpoint lift sets meets \(C\); a minimal blocker may be a proper subset of \(C\).
+
+Use the affine group preserving \(C\), with its finite action on rational marked configurations. The derivative group alone requires lift choices. For lattice marks this action is finite; arbitrary real marked configurations need not have finite or closed orbits.
+
+Equivalently, use the finite modular orbit of the marked square-tiled surface. Every possible joining segment has rational direction. Sending that direction horizontally reduces illumination to a finite horizontal visibility test in some orbit state.
+
+*Proof.* An integer displacement becomes horizontal under an integral unimodular matrix. Fixed-degree square gluings with fixed rational markings have finitely many permutation descriptions.
+
+**PROVED — two distinctions matter.** First, a partition invariant under this affine action need not define a surface cover. Covers require a congruence for the **pillowcase monodromy**, together with the appropriate compatibility with the room involutions. Second, transporting the Klein-four endpoint fibres requires tracking all lifts; an arbitrary affine map need not preserve those fibres as room fibres.
+
+**GUESSED — the useful finite analogue.** For strictly simple room doubles with \(r\le8\):
+\[
+\text{no horizontal visibility witness in the marked modular orbit}
+\Longrightarrow
+\text{a common separating parity quotient}.
+\]
+This is the desired theorem, not a consequence of finite orbit size.
+
+**PROVED — the missing step is compatibility across directions.** Let \(\Omega\) be the pillowcase sheet set. For each non-A class \(x\), generate the finest monodromy-invariant partition \(B_x\) identifying both sheets of every transparent \(x\)-point’s 2-cycle. Its quotient has no regular point over \(x\).
+
+The common parity partition is
+\[
+B_* = B_b\vee B_c\vee B_d.
+\]
+Turning absent visibility into separation by \(B_*\) is unproved. Its transitive closure combines identifications transported through different monodromy words. Those words need not describe one straight, corner-avoiding trajectory. Apisa–Wright obtains coherence from continuously moving points with slopes \(\pm1\); a finite orbit provides no replacement automatically.
+
+**3. PROVED — what the small-zero hypothesis actually bounds.** Write \(n=\deg(DP\to PC)\), and let \(u\) count regular points over the four pillowcase poles. Summing cycle lengths gives
+\[
+4n=(r+4)+3r+2u,\qquad
+\boxed{u=2n-2r-2}.
+\]
+Thus \(r\le8\) bounds singularities but not transparent points, degree, or finite-orbit size. Orthogonal L-shaped rooms can have arbitrarily long legs while retaining one reflex corner.
+
+**CITED — the surviving quantitative leverage is conditional.** Once a nontrivial parity factor exists, [d2-review](<context>/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d2-review/review.md) gives
+\[
+r=\delta z_N+t,\qquad s+2t=2\delta-2,\qquad z_N\ge2.
+\]
+Hence \(r\le8\) forces \(\delta\le4\) and the relevant transparent-point budget at most six. These inequalities constrain existing factors; they do not create one.
+
+**PROVED — a correct cylinder certificate.** Two distinct endpoint lifts inside one embedded \(C\)-free cylinder illuminate: join appropriate lifts by a straight segment in its Euclidean strip. Regular points on opposite boundary components also connect through its interior. Merely placing both points on one boundary component supplies no such argument.
+
+**CITED — known-room tests.** The 22-wall room has \((r,\delta,z_N,s)=(9,3,3,4)\). P6 has \((12,4,3,6)\), both over the staircase. Their folds prohibit every valid cylinder visibility certificate. P6 additionally refutes “a run gives illumination”; see [d30](<context>/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d30-rigidity-proof/rigidity.md). Neither contradicts an explicitly \(r\le8\) lemma.
+
+**4. GUESSED — first lemma to try: per-class amalgamation.** Prove that, for interior marks and \(r\le8\),
+\[
+B_b,\ B_c,\ B_d\text{ each separate all endpoint lift pairs}
+\Longrightarrow B_*\text{ does too}.
+\]
+This is a concrete algebraic obstruction already isolated in [d10](<context>/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d10-mechanisms/theory.md).
+
+**PROVED — it needs geometry.** Partitions \(12|34\) and \(13|24\) each separate 1 from 4, while their join identifies everything. Monodromy invariance alone therefore cannot establish amalgamation. A proof must use the room involutions, planarity, or a reflex-corner charge. Even success would leave the separate visibility-to-certificate step.
+
+**GUESSED — verdict:** this looks like a plausible finite combinatorial programme, but not a straightforward extension of Apisa–Wright. My probability that it yields “dark implies one separating parity factor” for \(r\le8\) is **35%**.
+tokens used
+359,350
+**PROVED — the direct Apisa–Wright conclusion becomes vacuous here.** The torus projection already collapses every same-class lattice pair, and both endpoints are periodic. A useful analogue must recover a **separating parity factor**, which is substantially stronger.
+
+**CITED — scope correction.** [d2-review](<context>/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d2-review/review.md) excludes one common separating parity factor at \(r\le8\). It explicitly leaves per-class factors and general rigid-factor mechanisms open. Calling every such mechanism “a fold” would overstate the exclusion.
+
+**1. CITED — the precise non-torus input.** Apisa–Wright’s Theorem 1.2 supplies **finitely many periodic points**. Their proof uses this in:
+
+- **Theorem 2.8:** add those points to the zeros, obtaining a finite set \(\Sigma'\). A shortest saddle connection between points of \(\Sigma'\) forces marking slopes to be \(\pm1\).
+- **Lemma 2.10/Sublemma 2.11:** finitely many separatrix germs bound the size of an enlarged marking. A maximal marking then defines an equivalence relation and a half-translation quotient.
+- **Lemma 2.13:** the same slope restriction controls irreducible markings with more points.
+
+Theorem 3.6 combines this machinery with Lemma 3.8. The latter’s blocking/deformation observations survive; the covering conclusion needs the preceding machinery. See [the proof, §§2–3](https://arxiv.org/pdf/1708.03411).
+
+**PROVED — why small \(r\) does not repair that input.** On a square-tiled surface, rational-coordinate points form a dense periodic set: after fixing their denominator, affine images occupy finitely many positions in the finitely many squares. There is therefore no positive shortest distance between all periodic points. This fails already on a torus with no zeros.
+
+Thus the issue is neither absence of nonperiodic points nor simply rank one. It is the loss of a **finite exceptional set and the resulting local-isometry rigidity**. For lattice endpoints, Theorem 3.6’s periodic alternative would include every pair.
+
+**2. PROVED — the finite replacement exists, but does not supply rigidity.** Let \(C\) contain all physical corner lifts, including removable singularities. Polygon darkness means every segment between the two endpoint lift sets meets \(C\); a minimal blocker may be a proper subset of \(C\).
+
+Use the affine group preserving \(C\), with its finite action on rational marked configurations. The derivative group alone requires lift choices. For lattice marks this action is finite; arbitrary real marked configurations need not have finite or closed orbits.
+
+Equivalently, use the finite modular orbit of the marked square-tiled surface. Every possible joining segment has rational direction. Sending that direction horizontally reduces illumination to a finite horizontal visibility test in some orbit state.
+
+*Proof.* An integer displacement becomes horizontal under an integral unimodular matrix. Fixed-degree square gluings with fixed rational markings have finitely many permutation descriptions.
+
+**PROVED — two distinctions matter.** First, a partition invariant under this affine action need not define a surface cover. Covers require a congruence for the **pillowcase monodromy**, together with the appropriate compatibility with the room involutions. Second, transporting the Klein-four endpoint fibres requires tracking all lifts; an arbitrary affine map need not preserve those fibres as room fibres.
+
+**GUESSED — the useful finite analogue.** For strictly simple room doubles with \(r\le8\):
+\[
+\text{no horizontal visibility witness in the marked modular orbit}
+\Longrightarrow
+\text{a common separating parity quotient}.
+\]
+This is the desired theorem, not a consequence of finite orbit size.
+
+**PROVED — the missing step is compatibility across directions.** Let \(\Omega\) be the pillowcase sheet set. For each non-A class \(x\), generate the finest monodromy-invariant partition \(B_x\) identifying both sheets of every transparent \(x\)-point’s 2-cycle. Its quotient has no regular point over \(x\).
+
+The common parity partition is
+\[
+B_* = B_b\vee B_c\vee B_d.
+\]
+Turning absent visibility into separation by \(B_*\) is unproved. Its transitive closure combines identifications transported through different monodromy words. Those words need not describe one straight, corner-avoiding trajectory. Apisa–Wright obtains coherence from continuously moving points with slopes \(\pm1\); a finite orbit provides no replacement automatically.
+
+**3. PROVED — what the small-zero hypothesis actually bounds.** Write \(n=\deg(DP\to PC)\), and let \(u\) count regular points over the four pillowcase poles. Summing cycle lengths gives
+\[
+4n=(r+4)+3r+2u,\qquad
+\boxed{u=2n-2r-2}.
+\]
+Thus \(r\le8\) bounds singularities but not transparent points, degree, or finite-orbit size. Orthogonal L-shaped rooms can have arbitrarily long legs while retaining one reflex corner.
+
+**CITED — the surviving quantitative leverage is conditional.** Once a nontrivial parity factor exists, [d2-review](<context>/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d2-review/review.md) gives
+\[
+r=\delta z_N+t,\qquad s+2t=2\delta-2,\qquad z_N\ge2.
+\]
+Hence \(r\le8\) forces \(\delta\le4\) and the relevant transparent-point budget at most six. These inequalities constrain existing factors; they do not create one.
+
+**PROVED — a correct cylinder certificate.** Two distinct endpoint lifts inside one embedded \(C\)-free cylinder illuminate: join appropriate lifts by a straight segment in its Euclidean strip. Regular points on opposite boundary components also connect through its interior. Merely placing both points on one boundary component supplies no such argument.
+
+**CITED — known-room tests.** The 22-wall room has \((r,\delta,z_N,s)=(9,3,3,4)\). P6 has \((12,4,3,6)\), both over the staircase. Their folds prohibit every valid cylinder visibility certificate. P6 additionally refutes “a run gives illumination”; see [d30](<context>/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d30-rigidity-proof/rigidity.md). Neither contradicts an explicitly \(r\le8\) lemma.
+
+**4. GUESSED — first lemma to try: per-class amalgamation.** Prove that, for interior marks and \(r\le8\),
+\[
+B_b,\ B_c,\ B_d\text{ each separate all endpoint lift pairs}
+\Longrightarrow B_*\text{ does too}.
+\]
+This is a concrete algebraic obstruction already isolated in [d10](<context>/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d10-mechanisms/theory.md).
+
+**PROVED — it needs geometry.** Partitions \(12|34\) and \(13|24\) each separate 1 from 4, while their join identifies everything. Monodromy invariance alone therefore cannot establish amalgamation. A proof must use the room involutions, planarity, or a reflex-corner charge. Even success would leave the separate visibility-to-certificate step.
+
+**GUESSED — verdict:** this looks like a plausible finite combinatorial programme, but not a straightforward extension of Apisa–Wright. My probability that it yields “dark implies one separating parity factor” for \(r\le8\) is **35%**.

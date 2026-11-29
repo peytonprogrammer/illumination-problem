@@ -1,0 +1,707 @@
+OpenAI Codex v0.167.1
+--------
+workdir: .
+model: gpt-6.1-sol
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a1cf04-2c73-7631-b72c-31689c24c237
+--------
+user
+# Round 3: make the (1,3,4) pi/8 minimum a finite problem and list profiles
+
+Same rules: read-only, no searches, under 1,200 words, PROVED / CITED /
+GUESSED. Your round-2 charge table is in `d32-fold-minimum/astra-r2.md`;
+the enumeration results are in `d33-134-rooms/README.md` (no dark room at
+W <= 21 with <= 8 extra tiles; Astra's 17-wall 40-tile room is lit).
+
+Coordinator's finiteness observation (check it): every triangle has one B
+vertex; a B point with k triangles has angle 3k pi/8, never pi or 2 pi,
+so every B point is a room corner, 1 <= k <= 5. Hence F = sum over B
+corners of k_B <= 5 W, and the turning identity
+  sum_B (8 - 3 k_B) + sum_{A corners} (8 - k_A) + sum_C c = 16
+gives F = (8 b - 16 + sum_A (8 - k_A) + sum_C c) / 3 with b = number of B
+corners. So for W <= 21 the tile count is bounded (roughly F <= 55).
+
+Tasks:
+1. Confirm or correct the finiteness argument and give the exact maximum
+   F for each W in 17..21, using also: A incidences (interior A = 16,
+   flat A = 8, A corners k != 8, 16), F = sum over A points of k_A,
+   C corners (k = 1 convex, k = 3 reflex), the two interior A stars of
+   the pair (32 triangles, 16 distinct B corners, no shared C-tip and no
+   shared edge, as you proved).
+2. List every corner profile (b, the multiset of k_B, A corners with k_A,
+   C corners, number of interior and flat A points, F) compatible with a
+   dark pair for W = 18, 19, 20, 21. Prune with every necessary condition
+   you can prove (for example the star structure, the mandatory 16 B
+   corners, integrality of F, constraints from fans around B corners).
+   Give counts per W and the profiles themselves if there are few.
+3. Suggest the most efficient search organization: build rooms by
+   attaching tiles to the two disjoint stars, prune by profile, and what
+   invariant to track so the search provably covers every room with
+   W <= 21. Estimate the number of rooms.
+
+End with the feasibility verdict: can a computer search close W >= 22 for
+this triangle, and roughly how large is it?
+
+codex
+I’ll check the tile bound and enumerate integer corner profiles without generating rooms or paths. I’ll distinguish the largest counts allowed by those constraints from counts attained by actual rooms.
+
+exec
+/bin/zsh -lc "cat '.context/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d32-fold-minimum/astra-r2.md'" in .
+ succeeded in 0ms:
+**PROVED — the corner count improves to \(W\ge17\), but it does not reach 22.** A concrete 17-wall, 40-tile room survives the necessary charge conditions.
+
+**PROVED — first correct the midpoint premise.** For this triangle, the unfolding’s half-turn fixes the A, B, and C lifts. B lifts have cone angle \(6\pi\), so legal paths avoid them. A has one regular lift \(O\). A hypothetical path between interior A points returns to \(O\); its **first-return segment** has a fixed midpoint distinct from \(O\). That midpoint must therefore be a regular C lift.
+
+Thus every joining path requires a transparent C midpoint. The converse does not follow: a transparent C point need not support a joining path. Darkness consequently does **not** require every C preimage to be a corner. The clean-room charging argument cannot impose that condition on these rooms.
+
+**PROVED — exact corner charges.** Measure angles in units \(u=\pi/8\). At a boundary tile vertex, let \(k\) be the number of incident triangles:
+
+| Type | Corner charge \(8-\text{angle}/u\) | Non-corners |
+|---|---:|---|
+| A | \(8-k\) | \(k=8\) flat; \(k=16\) interior |
+| B | \(8-3k\), \(1\le k\le5\) | None |
+| C | \(4\) for \(k=1\); \(-4\) for \(k=3\) | \(k=2\) flat; \(k=4\) interior |
+
+The corner charges sum to 16, by the exterior-angle theorem. Transparent C points contribute zero.
+
+**PROVED — sixteen distinct mandatory B corners.** Each interior A star contains 16 triangles and eight B tips. If the two stars share a C tip, their four triangles there contain the straight segment between their centres, contradicting darkness. Consequently they share no edge.
+
+If they share a B tip, their two triangle pairs cannot be adjacent in its fan: adjacency would give a shared BC edge. At least two intervening triangles are required because B spokes alternate BA and BC. That requires six B triangles, with angle \(18\pi/8>2\pi\), impossible. Hence the stars supply sixteen distinct B corners.
+
+If \(W=16\), every corner is B. Writing \(F\) for the total triangle count, all B points are boundary corners and their incidences sum to \(F\). Turning gives
+\[
+16\cdot8-3F=16,
+\]
+or \(3F=112\), impossible. Therefore
+\[
+\boxed{W\ge17.}
+\]
+
+**PROVED — the exact surviving 17-wall charge profiles.** There are only two possibilities:
+
+1. **Seventeen B corners:** turning gives \(F=40\). A incidences then force exactly two interior A points and one flat A point.
+2. **Sixteen B corners and one A corner:** if that A corner has \(a\) triangles, turning gives \(F=40-a/3\). Meanwhile
+   \[
+   F=32+a+8f+16i,
+   \]
+   where \(f\) counts flat A points and \(i\) additional interior A points. Thus \(a+6f+12i=6\), forcing \(a=6,f=i=0,F=38\).
+
+Sixteen B corners plus one C corner fails: a convex C gives nonintegral \(F\); a reflex C gives \(F=36\), incompatible with all A points having 8 or 16 triangles.
+
+**CITED — the 38-tile possibility is already excluded from darkness** by the reviewed six-extra-tile enumeration. See [the review](<context>/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d7-review/review.md). The 40-tile profile has eight extra tiles and survives that cited exclusion.
+
+**PROVED — concrete 40-tile configuration.** Let \(K\) be the regular octagon centred at \(M=(0,0)\), with apothem 1 and side normals \(j\pi/4\). Put
+\[
+C_j=(\cos(j\pi/4),\sin(j\pi/4)),\qquad
+B_j^\pm=\sec(\pi/8)(\cos(j\pi/4\pm\pi/8),\sin(j\pi/4\pm\pi/8)).
+\]
+Its 16 triangles are \((M,C_j,B_j^\pm)\).
+
+Take the eight-triangle half-octagon
+\[
+H=\bigcup_{j=0}^{3}(M,C_j,B_j^\pm).
+\]
+Attach the full reflected octagon across \(x=1\), and another across \(y=1\). Their centres are
+\[
+S=(2,0),\qquad T=(0,2).
+\]
+Each attachment shares one full side with \(H\). The attached octagons are disjoint since their centre distance \(2\sqrt2\) exceeds their combined circumradii \(2\sec(\pi/8)\). The union is strictly simple and has a consistent reflection fold.
+
+Its B fans are:
+\[
+12\text{ of size }2,\quad1\text{ of size }3,\quad
+3\text{ of size }4,\quad1\text{ of size }1.
+\]
+Their charges total \(24-1-12+5=16\). Therefore \(W=17\).
+
+Every C point is transparent: \(C_0=(1,0)\) and \(C_2=(0,1)\) are interior four-triangle points; the other sixteen C points are flat. \(M\) is flat, and \(S,T\) are interior.
+
+**GUESSED — this pair is probably illuminated.** The construction establishes a geometric survivor of the charge argument, not a dark pair. It is a concrete eight-extra-tile case for a future test.
+
+**PROVED — extension to other right triangles.** Write their angles as
+\[
+(1,b,N/2)\pi/N,\qquad N=2h\ge8,\quad b=h-1.
+\]
+The same star argument supplies \(2N\) distinct B corners. If \(W=2N\), all corners are B and all A points are regular, so \(F\) is divisible by \(N\). Turning requires
+\[
+N(2N-2)=bF.
+\]
+Hence \(h-1\mid2N-2=4h-2\), which requires \(h-1\mid2\), impossible for \(h\ge4\). Thus \(W\ge2N+1\): **25** for \((1,5,6)\pi/12\), and **21** for \((1,4,5)\pi/10\).
+
+**PROVED — final bound for \((1,3,4)\pi/8\): \(W\ge17\). GUESSED — confidence: 97% in this bound and derivation; no 22-wall bound established.**
+exec
+/bin/zsh -lc "cat '.context/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d33-134-rooms/README.md'" in .
+ succeeded in 0ms:
+# d33: capped search for dark (1,3,4) rooms with at most 21 walls
+
+Date: 2026-11-12. Approved by Daniel on 2026-11-12. Compute used: about 18 CPU minutes, under 200 KB of disk.
+
+## Result
+
+No dark room found. Every strictly simple room with two full stars, at most 8 extra tiles, and `W <= 21` is lit by an exact path for every interior A pair. That's 3,734 rooms, with no candidates. The checkpoint (clean-room) criterion never applied, because no room is clean.
+
+## Method
+
+- `scan.py` reuses `../d7-review/enum_rooms.py` (exhaustive Redelmeier enumeration) and `../d7-review/shoot.py` (exact tracer).
+- It drops every T whose star shares a C-tip with St(S) (`T = 2c`). Proposition R2.1 lights those rooms. Only one T is dropped, but it carries about 99.9% of the rooms.
+- For every interior A pair, the scan runs a plain image search at depth 0 to 4, then a midpoint search at depth 1 to 4.
+- `fastshoot.py` prefilters candidates in floats. Every accepted path is rebuilt from its reflection word and confirmed by the exact `Tracer.trace`.
+
+## Validation against d7-review (k <= 6)
+
+- No-shared-tip rooms: 915, with the same W histogram as d7-review (17:2, 18:4, 19:6, 20:137, 21:54, 22:48, 23:664).
+- On the 251 rooms with `W <= 22`, the exact-only run (`k6-exact.log`, 276 s) and the prefiltered run (`k6-fast.log`, 28 s) give identical depth tables. The 38-tile, 20-wall room again needs a midpoint path with 12 reflections.
+
+## Counts, no shared C-tip (all W; searched rooms have W <= 21)
+
+| k (max extra tiles) | Rooms | W = 17 | 18 | 19 | 20 | 21 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| <= 6 | 915 | 2 | 4 | 6 | 137 | 54 |
+| <= 7 | 9,535 | 2 | 8 | 126 | 137 | 306 |
+| <= 8 | 76,862 | 8 | 41 | 134 | 445 | 3,106 |
+
+## Hardest lit rooms
+
+- Five 40-tile, 21-wall rooms with k = 8 need midpoint-targeted paths with 13 or 14 reflections (`scan-k8-W21-21.json`, `hardest`).
+- In total, 20 rooms with W = 21 need the midpoint search; none goes past midpoint depth 3.
+
+## Astra's 17-wall test room
+
+`astra_room.py` builds the room from `../d32-fold-minimum/astra-r2.md`. It's valid, strictly simple, and has 40 tiles and W = 17 (`astra_room.log`). The pair (S, T) is lit by an exact path with 2 reflections. Four enumerated k = 8 rooms match its corner sequence, and all four are lit.
+
+## Not covered
+
+- Rooms with more than 8 extra tiles.
+- Triangles other than (1,3,4) and (1,4,5).
+
+## Follow-up: (1,4,5) pi/10 triangle (n, b = 10, 4)
+
+Requested by the coordinator after the first run. Astra's bound for this triangle is `W >= 21`, so only `W = 21` matters. Run: `python3 scan.py k 21 4 4 0 10 4`. Compute: about 11 CPU minutes, so about 29 minutes for d33 in total.
+
+**Result.** No dark room exists with at most 10 extra tiles and `W <= 21`. Through k = 10, exactly two rooms have 21 walls, and none has fewer. Both have 46 tiles and k = 6. Both are lit by exact 3-reflection paths found at image depth 3. Neither room is clean, so the checkpoint criterion doesn't apply.
+
+**Validation.**
+
+- k <= 2 (`--nofilter`, all T kept): 551 rooms, W 18 to 22. Every star pair shares a C-tip, and every room is lit by a direct segment, as R2.1 predicts. The exact-only and prefiltered runs agree (`v2-10-4-*.log`).
+- k <= 6, W <= 23, rooms with no shared C-tip: 12 rooms. The exact-only and prefiltered runs give identical depth tables (`v6-10-4-*.log`).
+
+**Counts, no shared C-tip.**
+
+| k (max extra tiles) | Rooms | W = 21 | W = 22 | W = 23 | Enumeration time |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| <= 4 | 2 | 0 | 0 | 2 | < 1 s |
+| <= 6 | 986 | 2 | 4 | 6 | < 1 s |
+| <= 7 | 10,692 | 2 | 8 | 126 | 2 s |
+| <= 9 | 604,630 | 2 | 42 | 244 | 85 s |
+| <= 10 | 3,513,725 | 2 | 54 | 566 | 515 s |
+
+Logs: `k9-10-4.log`, `k10-10-4.log`. Rooms: `scan-10-4-k10-W0-21.json`.
+
+For k <= 7, the three smallest wall counts match the (1,3,4) counts shifted by 4 walls (2, 4 or 8, 6 or 126). Larger wall counts differ.
+
+**Not covered.** k >= 11 would take an estimated 70 CPU minutes or more, which exceeds the cap.
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+from itertools import combinations_with_replacement
+Avals=[k for k in range(1,16) if k"'!=8]
+def bprofiles(b,F):
+ for n1 in range(b-15):
+  for n5 in range((F-b)//4+1):
+   for n4 in range((F-b-4*n5)//3+1):
+    # n2+n3=b-n1-n4-n5; n2+2*n3=F-b-3*n4-4*n5
+    n3=F-2*b+n1-2*n4-3*n5
+    n2=b-n1-n3-n4-n5
+    if n2>=0 and n3>=0:yield(n1,n2,n3,n4,n5)
+for W in range(17,22):
+ groups=[];total=0;remaining=0;mx=0;maxgs=[]
+ for b in range(16,W+1):
+  for a in range(W-b+1):
+   c=W-b-a
+   for A in combinations_with_replacement(Avals,a):
+    K=sum(A)
+    for cp in range(c+1):
+     cm=c-cp
+     v=8*b-16+8*a-K+4*(cp-cm)
+     if v%3:continue
+     F=v//3
+     if F<32 or F<cp+3*cm or (F-c)%2:continue
+     for I in range(2,F//16+1):
+      r=F-16*I-K
+      if r<0 or r%8:continue
+      f=r//8
+      H=F-2*I-W-f+2
+      if H<max(0,16-cm):continue
+      Bs=[B for B in bprofiles(b,F) if sum((k//2)*n for k,n in enumerate(B,1))>=8*I]
+      if not Bs:continue
+      groups.append((b,A,cp,cm,I,f,F,len(Bs)))
+      total+=len(Bs)
+      if F>40:remaining+=len(Bs)
+      if F>mx:mx=F;maxgs=[]
+      if F==mx:maxgs.append(groups[-1])
+ print('"'W',W,'maxF',mx,'macro',len(groups),'full',total,'F>40macro',sum(g[6]>40 for g in groups),'F>40full',remaining)
+ print('max groups',maxgs)
+ print('remaining macro', [g for g in groups if g[6]>40])
+PY" in .
+ succeeded in 0ms:
+W 17 maxF 40 macro 2 full 22 F>40macro 0 F>40full 0
+max groups [(17, (), 0, 0, 2, 1, 40, 15)]
+remaining macro []
+W 18 maxF 42 macro 10 full 111 F>40macro 3 F>40full 48
+max groups [(16, (1, 1), 0, 0, 2, 1, 42, 14), (17, (2,), 0, 0, 2, 1, 42, 22)]
+remaining macro [(16, (1,), 1, 0, 2, 1, 41, 12), (16, (1, 1), 0, 0, 2, 1, 42, 14), (17, (2,), 0, 0, 2, 1, 42, 22)]
+W 19 maxF 44 macro 31 full 516 F>40macro 24 F>40full 454
+max groups [(16, (1, 1, 2), 0, 0, 2, 1, 44, 19), (17, (1, 3), 0, 0, 2, 1, 44, 30), (17, (2, 2), 0, 0, 2, 1, 44, 30), (18, (4,), 0, 0, 2, 1, 44, 36)]
+remaining macro [(16, (2,), 2, 0, 2, 1, 42, 14), (16, (1, 2), 1, 0, 2, 1, 43, 16), (16, (2, 7), 1, 0, 2, 0, 41, 12), (16, (3, 6), 1, 0, 2, 0, 41, 12), (16, (4, 5), 1, 0, 2, 0, 41, 12), (16, (1, 1, 2), 0, 0, 2, 1, 44, 19), (16, (1, 2, 7), 0, 0, 2, 0, 42, 14), (16, (1, 3, 6), 0, 0, 2, 0, 42, 14), (16, (1, 4, 5), 0, 0, 2, 0, 42, 14), (16, (2, 2, 6), 0, 0, 2, 0, 42, 14), (16, (2, 3, 5), 0, 0, 2, 0, 42, 14), (16, (2, 4, 4), 0, 0, 2, 0, 42, 14), (16, (3, 3, 4), 0, 0, 2, 0, 42, 14), (17, (1,), 0, 1, 2, 1, 41, 18), (17, (3,), 1, 0, 2, 1, 43, 26), (17, (9,), 1, 0, 2, 0, 41, 18), (17, (1, 3), 0, 0, 2, 1, 44, 30), (17, (1, 9), 0, 0, 2, 0, 42, 22), (17, (2, 2), 0, 0, 2, 1, 44, 30), (17, (3, 7), 0, 0, 2, 0, 42, 22), (17, (4, 6), 0, 0, 2, 0, 42, 22), (17, (5, 5), 0, 0, 2, 0, 42, 22), (18, (4,), 0, 0, 2, 1, 44, 36), (18, (10,), 0, 0, 2, 0, 42, 25)]
+W 20 maxF 48 macro 100 full 2218 F>40macro 87 F>40full 2106
+max groups [(20, (), 0, 0, 2, 2, 48, 71), (20, (), 0, 0, 3, 0, 48, 1)]
+remaining macro [(16, (1,), 2, 1, 2, 1, 41, 12), (16, (3,), 3, 0, 2, 1, 43, 16), (16, (9,), 3, 0, 2, 0, 41, 12), (16, (1, 1), 1, 1, 2, 1, 42, 14), (16, (1, 3), 2, 0, 2, 1, 44, 19), (16, (1, 9), 2, 0, 2, 0, 42, 14), (16, (2, 2), 2, 0, 2, 1, 44, 19), (16, (3, 7), 2, 0, 2, 0, 42, 14), (16, (4, 6), 2, 0, 2, 0, 42, 14), (16, (5, 5), 2, 0, 2, 0, 42, 14), (16, (1, 1, 1), 0, 1, 2, 1, 43, 16), (16, (1, 1, 3), 1, 0, 2, 1, 45, 21), (16, (1, 1, 7), 0, 1, 2, 0, 41, 12), (16, (1, 1, 9), 1, 0, 2, 0, 43, 16), (16, (1, 2, 2), 1, 0, 2, 1, 45, 21), (16, (1, 2, 6), 0, 1, 2, 0, 41, 12), (16, (1, 3, 5), 0, 1, 2, 0, 41, 12), (16, (1, 3, 7), 1, 0, 2, 0, 43, 16), (16, (1, 4, 4), 0, 1, 2, 0, 41, 12), (16, (1, 4, 6), 1, 0, 2, 0, 43, 16), (16, (1, 5, 5), 1, 0, 2, 0, 43, 16), (16, (2, 2, 5), 0, 1, 2, 0, 41, 12), (16, (2, 2, 7), 1, 0, 2, 0, 43, 16), (16, (2, 3, 4), 0, 1, 2, 0, 41, 12), (16, (2, 3, 6), 1, 0, 2, 0, 43, 16), (16, (2, 4, 5), 1, 0, 2, 0, 43, 16), (16, (3, 3, 3), 0, 1, 2, 0, 41, 12), (16, (3, 3, 5), 1, 0, 2, 0, 43, 16), (16, (3, 4, 4), 1, 0, 2, 0, 43, 16), (16, (1, 1, 1, 3), 0, 0, 2, 1, 46, 24), (16, (1, 1, 1, 9), 0, 0, 2, 0, 44, 19), (16, (1, 1, 2, 2), 0, 0, 2, 1, 46, 24), (16, (1, 1, 3, 7), 0, 0, 2, 0, 44, 19), (16, (1, 1, 4, 6), 0, 0, 2, 0, 44, 19), (16, (1, 1, 5, 5), 0, 0, 2, 0, 44, 19), (16, (1, 2, 2, 7), 0, 0, 2, 0, 44, 19), (16, (1, 2, 3, 6), 0, 0, 2, 0, 44, 19), (16, (1, 2, 4, 5), 0, 0, 2, 0, 44, 19), (16, (1, 3, 3, 5), 0, 0, 2, 0, 44, 19), (16, (1, 3, 4, 4), 0, 0, 2, 0, 44, 19), (16, (2, 2, 2, 6), 0, 0, 2, 0, 44, 19), (16, (2, 2, 3, 5), 0, 0, 2, 0, 44, 19), (16, (2, 2, 4, 4), 0, 0, 2, 0, 44, 19), (16, (2, 3, 3, 4), 0, 0, 2, 0, 44, 19), (16, (3, 3, 3, 3), 0, 0, 2, 0, 44, 19), (17, (2,), 1, 1, 2, 1, 42, 22), (17, (4,), 2, 0, 2, 1, 44, 30), (17, (10,), 2, 0, 2, 0, 42, 22), (17, (1, 2), 0, 1, 2, 1, 43, 26), (17, (1, 4), 1, 0, 2, 1, 45, 35), (17, (1, 10), 1, 0, 2, 0, 43, 26), (17, (2, 3), 1, 0, 2, 1, 45, 35), (17, (2, 7), 0, 1, 2, 0, 41, 18), (17, (2, 9), 1, 0, 2, 0, 43, 26), (17, (3, 6), 0, 1, 2, 0, 41, 18), (17, (4, 5), 0, 1, 2, 0, 41, 18), (17, (4, 7), 1, 0, 2, 0, 43, 26), (17, (5, 6), 1, 0, 2, 0, 43, 26), (17, (1, 1, 4), 0, 0, 2, 1, 46, 40), (17, (1, 1, 10), 0, 0, 2, 0, 44, 30), (17, (1, 2, 3), 0, 0, 2, 1, 46, 40), (17, (1, 2, 9), 0, 0, 2, 0, 44, 30), (17, (1, 4, 7), 0, 0, 2, 0, 44, 30), (17, (1, 5, 6), 0, 0, 2, 0, 44, 30), (17, (2, 2, 2), 0, 0, 2, 1, 46, 40), (17, (2, 3, 7), 0, 0, 2, 0, 44, 30), (17, (2, 4, 6), 0, 0, 2, 0, 44, 30), (17, (2, 5, 5), 0, 0, 2, 0, 44, 30), (17, (3, 3, 6), 0, 0, 2, 0, 44, 30), (17, (3, 4, 5), 0, 0, 2, 0, 44, 30), (17, (4, 4, 4), 0, 0, 2, 0, 44, 30), (18, (3,), 0, 1, 2, 1, 43, 30), (18, (5,), 1, 0, 2, 1, 45, 42), (18, (9,), 0, 1, 2, 0, 41, 20), (18, (11,), 1, 0, 2, 0, 43, 30), (18, (1, 5), 0, 0, 2, 1, 46, 49), (18, (1, 11), 0, 0, 2, 0, 44, 36), (18, (2, 4), 0, 0, 2, 1, 46, 49), (18, (2, 10), 0, 0, 2, 0, 44, 36), (18, (3, 3), 0, 0, 2, 1, 46, 49), (18, (3, 9), 0, 0, 2, 0, 44, 36), (18, (5, 7), 0, 0, 2, 0, 44, 36), (18, (6, 6), 0, 0, 2, 0, 44, 36), (19, (6,), 0, 0, 2, 1, 46, 52), (19, (12,), 0, 0, 2, 0, 44, 37), (20, (), 0, 0, 2, 2, 48, 71), (20, (), 0, 0, 3, 0, 48, 1)]
+W 21 maxF 50 macro 239 full 7372 F>40macro 220 F>40full 7183
+max groups [(19, (1, 1), 0, 0, 2, 2, 50, 91), (19, (1, 1), 0, 0, 3, 0, 50, 7), (20, (2,), 0, 0, 2, 2, 50, 94), (20, (2,), 0, 0, 3, 0, 50, 7)]
+remaining macro [(16, (2,), 3, 1, 2, 1, 42, 14), (16, (4,), 4, 0, 2, 1, 44, 19), (16, (10,), 4, 0, 2, 0, 42, 14), (16, (1, 2), 2, 1, 2, 1, 43, 16), (16, (1, 4), 3, 0, 2, 1, 45, 21), (16, (1, 10), 3, 0, 2, 0, 43, 16), (16, (2, 3), 3, 0, 2, 1, 45, 21), (16, (2, 7), 2, 1, 2, 0, 41, 12), (16, (2, 9), 3, 0, 2, 0, 43, 16), (16, (3, 6), 2, 1, 2, 0, 41, 12), (16, (4, 5), 2, 1, 2, 0, 41, 12), (16, (4, 7), 3, 0, 2, 0, 43, 16), (16, (5, 6), 3, 0, 2, 0, 43, 16), (16, (1, 1, 2), 1, 1, 2, 1, 44, 19), (16, (1, 1, 4), 2, 0, 2, 1, 46, 24), (16, (1, 1, 10), 2, 0, 2, 0, 44, 19), (16, (1, 2, 3), 2, 0, 2, 1, 46, 24), (16, (1, 2, 7), 1, 1, 2, 0, 42, 14), (16, (1, 2, 9), 2, 0, 2, 0, 44, 19), (16, (1, 3, 6), 1, 1, 2, 0, 42, 14), (16, (1, 4, 5), 1, 1, 2, 0, 42, 14), (16, (1, 4, 7), 2, 0, 2, 0, 44, 19), (16, (1, 5, 6), 2, 0, 2, 0, 44, 19), (16, (2, 2, 2), 2, 0, 2, 1, 46, 24), (16, (2, 2, 6), 1, 1, 2, 0, 42, 14), (16, (2, 3, 5), 1, 1, 2, 0, 42, 14), (16, (2, 3, 7), 2, 0, 2, 0, 44, 19), (16, (2, 4, 4), 1, 1, 2, 0, 42, 14), (16, (2, 4, 6), 2, 0, 2, 0, 44, 19), (16, (2, 5, 5), 2, 0, 2, 0, 44, 19), (16, (3, 3, 4), 1, 1, 2, 0, 42, 14), (16, (3, 3, 6), 2, 0, 2, 0, 44, 19), (16, (3, 4, 5), 2, 0, 2, 0, 44, 19), (16, (4, 4, 4), 2, 0, 2, 0, 44, 19), (16, (1, 1, 1, 2), 0, 1, 2, 1, 45, 21), (16, (1, 1, 1, 4), 1, 0, 2, 1, 47, 27), (16, (1, 1, 1, 10), 1, 0, 2, 0, 45, 21), (16, (1, 1, 2, 3), 1, 0, 2, 1, 47, 27), (16, (1, 1, 2, 7), 0, 1, 2, 0, 43, 16), (16, (1, 1, 2, 9), 1, 0, 2, 0, 45, 21), (16, (1, 1, 3, 6), 0, 1, 2, 0, 43, 16), (16, (1, 1, 4, 5), 0, 1, 2, 0, 43, 16), (16, (1, 1, 4, 7), 1, 0, 2, 0, 45, 21), (16, (1, 1, 5, 6), 1, 0, 2, 0, 45, 21), (16, (1, 2, 2, 2), 1, 0, 2, 1, 47, 27), (16, (1, 2, 2, 6), 0, 1, 2, 0, 43, 16), (16, (1, 2, 3, 5), 0, 1, 2, 0, 43, 16), (16, (1, 2, 3, 7), 1, 0, 2, 0, 45, 21), (16, (1, 2, 4, 4), 0, 1, 2, 0, 43, 16), (16, (1, 2, 4, 6), 1, 0, 2, 0, 45, 21), (16, (1, 2, 5, 5), 1, 0, 2, 0, 45, 21), (16, (1, 3, 3, 4), 0, 1, 2, 0, 43, 16), (16, (1, 3, 3, 6), 1, 0, 2, 0, 45, 21), (16, (1, 3, 4, 5), 1, 0, 2, 0, 45, 21), (16, (1, 4, 4, 4), 1, 0, 2, 0, 45, 21), (16, (2, 2, 2, 5), 0, 1, 2, 0, 43, 16), (16, (2, 2, 2, 7), 1, 0, 2, 0, 45, 21), (16, (2, 2, 3, 4), 0, 1, 2, 0, 43, 16), (16, (2, 2, 3, 6), 1, 0, 2, 0, 45, 21), (16, (2, 2, 4, 5), 1, 0, 2, 0, 45, 21), (16, (2, 3, 3, 3), 0, 1, 2, 0, 43, 16), (16, (2, 3, 3, 5), 1, 0, 2, 0, 45, 21), (16, (2, 3, 4, 4), 1, 0, 2, 0, 45, 21), (16, (3, 3, 3, 4), 1, 0, 2, 0, 45, 21), (16, (1, 1, 1, 1, 4), 0, 0, 2, 1, 48, 30), (16, (1, 1, 1, 1, 10), 0, 0, 2, 0, 46, 24), (16, (1, 1, 1, 2, 3), 0, 0, 2, 1, 48, 30), (16, (1, 1, 1, 2, 9), 0, 0, 2, 0, 46, 24), (16, (1, 1, 1, 4, 7), 0, 0, 2, 0, 46, 24), (16, (1, 1, 1, 5, 6), 0, 0, 2, 0, 46, 24), (16, (1, 1, 2, 2, 2), 0, 0, 2, 1, 48, 30), (16, (1, 1, 2, 3, 7), 0, 0, 2, 0, 46, 24), (16, (1, 1, 2, 4, 6), 0, 0, 2, 0, 46, 24), (16, (1, 1, 2, 5, 5), 0, 0, 2, 0, 46, 24), (16, (1, 1, 3, 3, 6), 0, 0, 2, 0, 46, 24), (16, (1, 1, 3, 4, 5), 0, 0, 2, 0, 46, 24), (16, (1, 1, 4, 4, 4), 0, 0, 2, 0, 46, 24), (16, (1, 2, 2, 2, 7), 0, 0, 2, 0, 46, 24), (16, (1, 2, 2, 3, 6), 0, 0, 2, 0, 46, 24), (16, (1, 2, 2, 4, 5), 0, 0, 2, 0, 46, 24), (16, (1, 2, 3, 3, 5), 0, 0, 2, 0, 46, 24), (16, (1, 2, 3, 4, 4), 0, 0, 2, 0, 46, 24), (16, (1, 3, 3, 3, 4), 0, 0, 2, 0, 46, 24), (16, (2, 2, 2, 2, 6), 0, 0, 2, 0, 46, 24), (16, (2, 2, 2, 3, 5), 0, 0, 2, 0, 46, 24), (16, (2, 2, 2, 4, 4), 0, 0, 2, 0, 46, 24), (16, (2, 2, 3, 3, 4), 0, 0, 2, 0, 46, 24), (16, (2, 3, 3, 3, 3), 0, 0, 2, 0, 46, 24), (17, (1,), 1, 2, 2, 1, 41, 18), (17, (3,), 2, 1, 2, 1, 43, 26), (17, (5,), 3, 0, 2, 1, 45, 35), (17, (9,), 2, 1, 2, 0, 41, 18), (17, (11,), 3, 0, 2, 0, 43, 26), (17, (1, 1), 0, 2, 2, 1, 42, 22), (17, (1, 3), 1, 1, 2, 1, 44, 30), (17, (1, 5), 2, 0, 2, 1, 46, 40), (17, (1, 9), 1, 1, 2, 0, 42, 22), (17, (1, 11), 2, 0, 2, 0, 44, 30), (17, (2, 2), 1, 1, 2, 1, 44, 30), (17, (2, 4), 2, 0, 2, 1, 46, 40), (17, (2, 10), 2, 0, 2, 0, 44, 30), (17, (3, 3), 2, 0, 2, 1, 46, 40), (17, (3, 7), 1, 1, 2, 0, 42, 22), (17, (3, 9), 2, 0, 2, 0, 44, 30), (17, (4, 6), 1, 1, 2, 0, 42, 22), (17, (5, 5), 1, 1, 2, 0, 42, 22), (17, (5, 7), 2, 0, 2, 0, 44, 30), (17, (6, 6), 2, 0, 2, 0, 44, 30), (17, (1, 1, 3), 0, 1, 2, 1, 45, 35), (17, (1, 1, 5), 1, 0, 2, 1, 47, 45), (17, (1, 1, 9), 0, 1, 2, 0, 43, 26), (17, (1, 1, 11), 1, 0, 2, 0, 45, 35), (17, (1, 2, 2), 0, 1, 2, 1, 45, 35), (17, (1, 2, 4), 1, 0, 2, 1, 47, 45), (17, (1, 2, 10), 1, 0, 2, 0, 45, 35), (17, (1, 3, 3), 1, 0, 2, 1, 47, 45), (17, (1, 3, 7), 0, 1, 2, 0, 43, 26), (17, (1, 3, 9), 1, 0, 2, 0, 45, 35), (17, (1, 4, 6), 0, 1, 2, 0, 43, 26), (17, (1, 5, 5), 0, 1, 2, 0, 43, 26), (17, (1, 5, 7), 1, 0, 2, 0, 45, 35), (17, (1, 6, 6), 1, 0, 2, 0, 45, 35), (17, (2, 2, 3), 1, 0, 2, 1, 47, 45), (17, (2, 2, 7), 0, 1, 2, 0, 43, 26), (17, (2, 2, 9), 1, 0, 2, 0, 45, 35), (17, (2, 3, 6), 0, 1, 2, 0, 43, 26), (17, (2, 4, 5), 0, 1, 2, 0, 43, 26), (17, (2, 4, 7), 1, 0, 2, 0, 45, 35), (17, (2, 5, 6), 1, 0, 2, 0, 45, 35), (17, (3, 3, 5), 0, 1, 2, 0, 43, 26), (17, (3, 3, 7), 1, 0, 2, 0, 45, 35), (17, (3, 4, 4), 0, 1, 2, 0, 43, 26), (17, (3, 4, 6), 1, 0, 2, 0, 45, 35), (17, (3, 5, 5), 1, 0, 2, 0, 45, 35), (17, (4, 4, 5), 1, 0, 2, 0, 45, 35), (17, (1, 1, 1, 5), 0, 0, 2, 1, 48, 51), (17, (1, 1, 1, 11), 0, 0, 2, 0, 46, 40), (17, (1, 1, 2, 4), 0, 0, 2, 1, 48, 51), (17, (1, 1, 2, 10), 0, 0, 2, 0, 46, 40), (17, (1, 1, 3, 3), 0, 0, 2, 1, 48, 51), (17, (1, 1, 3, 9), 0, 0, 2, 0, 46, 40), (17, (1, 1, 5, 7), 0, 0, 2, 0, 46, 40), (17, (1, 1, 6, 6), 0, 0, 2, 0, 46, 40), (17, (1, 2, 2, 3), 0, 0, 2, 1, 48, 51), (17, (1, 2, 2, 9), 0, 0, 2, 0, 46, 40), (17, (1, 2, 4, 7), 0, 0, 2, 0, 46, 40), (17, (1, 2, 5, 6), 0, 0, 2, 0, 46, 40), (17, (1, 3, 3, 7), 0, 0, 2, 0, 46, 40), (17, (1, 3, 4, 6), 0, 0, 2, 0, 46, 40), (17, (1, 3, 5, 5), 0, 0, 2, 0, 46, 40), (17, (1, 4, 4, 5), 0, 0, 2, 0, 46, 40), (17, (2, 2, 2, 2), 0, 0, 2, 1, 48, 51), (17, (2, 2, 3, 7), 0, 0, 2, 0, 46, 40), (17, (2, 2, 4, 6), 0, 0, 2, 0, 46, 40), (17, (2, 2, 5, 5), 0, 0, 2, 0, 46, 40), (17, (2, 3, 3, 6), 0, 0, 2, 0, 46, 40), (17, (2, 3, 4, 5), 0, 0, 2, 0, 46, 40), (17, (2, 4, 4, 4), 0, 0, 2, 0, 46, 40), (17, (3, 3, 3, 5), 0, 0, 2, 0, 46, 40), (17, (3, 3, 4, 4), 0, 0, 2, 0, 46, 40), (18, (2,), 0, 2, 2, 1, 42, 25), (18, (4,), 1, 1, 2, 1, 44, 36), (18, (6,), 2, 0, 2, 1, 46, 49), (18, (10,), 1, 1, 2, 0, 42, 25), (18, (12,), 2, 0, 2, 0, 44, 36), (18, (1, 4), 0, 1, 2, 1, 45, 42), (18, (1, 6), 1, 0, 2, 1, 47, 56), (18, (1, 10), 0, 1, 2, 0, 43, 30), (18, (1, 12), 1, 0, 2, 0, 45, 42), (18, (2, 3), 0, 1, 2, 1, 45, 42), (18, (2, 5), 1, 0, 2, 1, 47, 56), (18, (2, 9), 0, 1, 2, 0, 43, 30), (18, (2, 11), 1, 0, 2, 0, 45, 42), (18, (3, 4), 1, 0, 2, 1, 47, 56), (18, (3, 10), 1, 0, 2, 0, 45, 42), (18, (4, 7), 0, 1, 2, 0, 43, 30), (18, (4, 9), 1, 0, 2, 0, 45, 42), (18, (5, 6), 0, 1, 2, 0, 43, 30), (18, (6, 7), 1, 0, 2, 0, 45, 42), (18, (1, 1, 6), 0, 0, 2, 1, 48, 64), (18, (1, 1, 12), 0, 0, 2, 0, 46, 49), (18, (1, 2, 5), 0, 0, 2, 1, 48, 64), (18, (1, 2, 11), 0, 0, 2, 0, 46, 49), (18, (1, 3, 4), 0, 0, 2, 1, 48, 64), (18, (1, 3, 10), 0, 0, 2, 0, 46, 49), (18, (1, 4, 9), 0, 0, 2, 0, 46, 49), (18, (1, 6, 7), 0, 0, 2, 0, 46, 49), (18, (2, 2, 4), 0, 0, 2, 1, 48, 64), (18, (2, 2, 10), 0, 0, 2, 0, 46, 49), (18, (2, 3, 3), 0, 0, 2, 1, 48, 64), (18, (2, 3, 9), 0, 0, 2, 0, 46, 49), (18, (2, 5, 7), 0, 0, 2, 0, 46, 49), (18, (2, 6, 6), 0, 0, 2, 0, 46, 49), (18, (3, 4, 7), 0, 0, 2, 0, 46, 49), (18, (3, 5, 6), 0, 0, 2, 0, 46, 49), (18, (4, 4, 6), 0, 0, 2, 0, 46, 49), (18, (4, 5, 5), 0, 0, 2, 0, 46, 49), (19, (), 2, 0, 2, 2, 48, 70), (19, (), 2, 0, 3, 0, 48, 1), (19, (1,), 1, 0, 2, 2, 49, 80), (19, (1,), 1, 0, 3, 0, 49, 3), (19, (5,), 0, 1, 2, 1, 45, 44), (19, (7,), 1, 0, 2, 1, 47, 61), (19, (11,), 0, 1, 2, 0, 43, 30), (19, (13,), 1, 0, 2, 0, 45, 44), (19, (1, 1), 0, 0, 2, 2, 50, 91), (19, (1, 1), 0, 0, 3, 0, 50, 7), (19, (1, 7), 0, 0, 2, 1, 48, 70), (19, (1, 13), 0, 0, 2, 0, 46, 52), (19, (2, 6), 0, 0, 2, 1, 48, 70), (19, (2, 12), 0, 0, 2, 0, 46, 52), (19, (3, 5), 0, 0, 2, 1, 48, 70), (19, (3, 11), 0, 0, 2, 0, 46, 52), (19, (4, 4), 0, 0, 2, 1, 48, 70), (19, (4, 10), 0, 0, 2, 0, 46, 52), (19, (5, 9), 0, 0, 2, 0, 46, 52), (19, (7, 7), 0, 0, 2, 0, 46, 52), (20, (2,), 0, 0, 2, 2, 50, 94), (20, (2,), 0, 0, 3, 0, 50, 7), (20, (14,), 0, 0, 2, 0, 46, 51)]
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+from itertools import combinations_with_replacement as C
+for W in range(17,22):
+ groups=[]; maxF=0
+ for b in range(16,W+1):
+  for a in range(W-b+1):
+   c=W-b-a
+   for A in C([k for k in range(1,16) if k"'!=8],a):
+    K=sum(A)
+    for cp in range(c+1):
+     cm=c-cp; v=8*b-16+8*a-K+4*(cp-cm)
+     if v%3:continue
+     F=v//3
+     if F<32 or (F-c)%2:continue
+     for I in range(2,F//16+1):
+      r=F-16*I-K
+      if r<0 or r%8:continue
+      f=r//8; H=F-2*I-W-f+2
+      if H<max(0,16-cm) or (I==3 and b<20):continue
+      profiles=[]
+      for n1 in range(b-15):
+       if I==3 and b==20 and n1:continue
+       for n5 in range(0,b+1):
+        for n4 in range(0,b-n5+1):
+         n3=F-2*b+n1-2*n4-3*n5; n2=b-n1-n3-n4-n5
+         if n2<0 or n3<0 or n2+2*n3+3*n4+4*n5!=F-b+n1:continue
+         B=(n1,n2,n3,n4,n5)
+         if sum((k//2)*n for k,n in enumerate(B,1))<8*I:continue
+         if I==3 and b==20 and n4+n5<4:continue
+         profiles.append(B)
+      if profiles:groups.append((b,A,cp,cm,I,f,F,profiles));maxF=max(maxF,F)
+ print(W,'"'max',maxF,'all families',len(groups),'allprofiles',sum(len(g[-1]) for g in groups),'remainingfamilies',sum(g[6]>40 for g in groups),'remainingprofiles',sum(len(g[-1]) for g in groups if g[6]>40))
+ print('I3',[(g[:-1],g[-1]) for g in groups if g[4]==3])
+PY" in .
+ succeeded in 19ms:
+17 max 40 all families 2 allprofiles 14 remainingfamilies 0 remainingprofiles 0
+I3 []
+18 max 42 all families 10 allprofiles 99 remainingfamilies 3 remainingprofiles 36
+I3 []
+19 max 44 all families 31 allprofiles 343 remainingfamilies 24 remainingprofiles 296
+I3 []
+20 max 48 all families 100 allprofiles 1343 remainingfamilies 87 remainingprofiles 1248
+I3 [((20, (), 0, 0, 3, 0, 48), [(0, 16, 0, 4, 0)])]
+21 max 50 all families 236 allprofiles 3803 remainingfamilies 217 remainingprofiles 3665
+I3 [((20, (2,), 0, 0, 3, 0, 50), [(0, 14, 2, 4, 0), (0, 15, 0, 5, 0), (0, 15, 1, 3, 1), (0, 16, 0, 2, 2)])]
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+from itertools import combinations_with_replacement as C
+for W in range(17,22):
+ groups=[]
+ for b in range(16,W+1):
+  for a in range(W-b+1):
+   c=W-b-a
+   for A in C([k for k in range(1,16) if k"'!=8],a):
+    K=sum(A)
+    for cp in range(c+1):
+     cm=c-cp;v=8*b-16+8*a-K+4*(cp-cm)
+     if v%3:continue
+     F=v//3
+     if F<32 or (F-c)%2:continue
+     for I in range(2,F//16+1):
+      r=F-16*I-K
+      if r<0 or r%8:continue
+      f=r//8;H=F-2*I-W-f+2
+      if H<max(0,16-cm) or (I==3 and b<20):continue
+      Bs=[]
+      for n1 in range(b-15):
+       if I==3 and b==20 and n1:continue
+       for n5 in range(b+1):
+        for n4 in range(b-n5+1):
+         n3=F-2*b+n1-2*n4-3*n5;n2=b-n1-n3-n4-n5
+         if n2<0 or n3<0:continue
+         B=(n1,n2,n3,n4,n5)
+         assert sum(B)==b and sum(k*n for k,n in enumerate(B,1))==F
+         if sum((k//2)*n for k,n in enumerate(B,1))<8*I:continue
+         if I==3 and b==20 and n4+n5<4:continue
+         Bs.append(B)
+      if Bs:groups.append((b,A,cp,cm,I,f,F,Bs))
+ print(W,'"'max',max(g[6] for g in groups),'all families',len(groups),'all profiles',sum(len(g[-1]) for g in groups),'remaining families',sum(g[6]>40 for g in groups),'remaining profiles',sum(len(g[-1]) for g in groups if g[6]>40))
+ print('I3',[(g[:-1],g[-1]) for g in groups if g[4]==3])
+PY" in .
+ succeeded in 13ms:
+17 max 40 all families 2 all profiles 22 remaining families 0 remaining profiles 0
+I3 []
+18 max 42 all families 10 all profiles 111 remaining families 3 remaining profiles 48
+I3 []
+19 max 44 all families 31 all profiles 516 remaining families 24 remaining profiles 454
+I3 []
+20 max 48 all families 100 all profiles 2218 remaining families 87 remaining profiles 2106
+I3 [((20, (), 0, 0, 3, 0, 48), [(0, 16, 0, 4, 0)])]
+21 max 50 all families 236 all profiles 7358 remaining families 217 remaining profiles 7169
+I3 [((20, (2,), 0, 0, 3, 0, 50), [(0, 14, 2, 4, 0), (0, 15, 0, 5, 0), (0, 15, 1, 3, 1), (0, 16, 0, 2, 2)])]
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+from itertools import combinations_with_replacement as C
+for W in range(17,22):
+ groups=[]
+ for b in range(16,W+1):
+  for a in range(W-b+1):
+   c=W-b-a
+   for A in C([k for k in range(1,16) if k"'!=8],a):
+    K=sum(A);oA=sum(k%2 for k in A)
+    for cp in range(c+1):
+     cm=c-cp;v=8*b-16+8*a-K+4*(cp-cm)
+     if v%3:continue
+     F=v//3
+     if F<32 or (F-c)%2:continue
+     for I in range(2,F//16+1):
+      r=F-16*I-K
+      if r<0 or r%8:continue
+      f=r//8;H=F-2*I-W-f+2
+      if H<max(0,16-cm) or (I==3 and b<20):continue
+      # possible numbers of flat C / interior C; boundary edge counts
+      xs=[]
+      for t in range(H//2+1):
+       s=H-2*t;x=b+a+f-c-s
+       y=2*(a+f)-x;z=2*b-x
+       if s+t+cm<16:continue
+       if not(oA<=x<=2*(a+f)-oA and (x-oA)%2==0):continue
+       if min(y,z)<c or max(y,z)>c+2*s or (y-c)%2:continue
+       xs.append(x)
+      if not xs:continue
+      Bs=[]
+      for n1 in range(b-15):
+       if I==3 and b==20 and n1:continue
+       for n5 in range(b+1):
+        for n4 in range(b-n5+1):
+         n3=F-2*b+n1-2*n4-3*n5;n2=b-n1-n3-n4-n5
+         if n2<0 or n3<0:continue
+         B=(n1,n2,n3,n4,n5);oB=n1+n3+n5
+         if sum((k//2)*n for k,n in enumerate(B,1))<8*I:continue
+         if I==3 and b==20 and n4+n5<4:continue
+         if not any(oB<=x<=2*b-oB and (x-oB)%2==0 for x in xs):continue
+         Bs.append(B)
+      if Bs:groups.append((b,A,cp,cm,I,f,F,Bs))
+ print(W,'"'max',max(g[6] for g in groups),'all families',len(groups),'all profiles',sum(len(g[-1]) for g in groups),'remaining families',sum(g[6]>40 for g in groups),'remaining profiles',sum(len(g[-1]) for g in groups if g[6]>40))
+ if W==18:print([g for g in groups if g[6]>40])
+PY" in .
+ succeeded in 52ms:
+17 max 40 all families 2 all profiles 10 remaining families 0 remaining profiles 0
+18 max 42 all families 10 all profiles 54 remaining families 3 remaining profiles 27
+[(16, (1,), 1, 0, 2, 1, 41, [(0, 10, 3, 3, 0), (0, 11, 1, 4, 0), (0, 11, 2, 2, 1), (0, 12, 0, 3, 1), (0, 12, 1, 1, 2), (0, 13, 0, 0, 3)]), (16, (1, 1), 0, 0, 2, 1, 42, [(0, 9, 4, 3, 0), (0, 10, 2, 4, 0), (0, 11, 0, 5, 0), (0, 10, 3, 2, 1), (0, 11, 1, 3, 1), (0, 11, 2, 1, 2), (0, 12, 0, 2, 2), (0, 12, 1, 0, 3)]), (17, (2,), 0, 0, 2, 1, 42, [(0, 11, 4, 2, 0), (0, 12, 2, 3, 0), (0, 13, 0, 4, 0), (0, 12, 3, 1, 1), (0, 13, 1, 2, 1), (0, 13, 2, 0, 2), (0, 14, 0, 1, 2), (1, 10, 3, 3, 0), (1, 11, 1, 4, 0), (1, 11, 2, 2, 1), (1, 12, 0, 3, 1), (1, 12, 1, 1, 2), (1, 13, 0, 0, 3)])]
+19 max 44 all families 31 all profiles 240 remaining families 24 remaining profiles 219
+20 max 48 all families 95 all profiles 1005 remaining families 86 remaining profiles 975
+21 max 50 all families 228 all profiles 3324 remaining families 214 remaining profiles 3255
+
+codex
+The arithmetic tile ceilings are 40, 42, 44, 48, and 50 for 17–21 walls. Thus at most 18 tiles lie outside the marked stars. Boundary edge types give another useful constraint: the number of odd B fans cannot exceed twice the number of boundary A points.
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+from itertools import combinations_with_replacement as C
+Bdict={}
+for b in range(16,22):
+ for fan in C(range(1,6),b):
+  if fan.count(1)>b-16:continue
+  F=sum(fan)
+  if not 32<=F<=50:continue
+  nu=tuple(fan.count(j) for j in range(1,6))
+  Bdict.setdefault((b,F),[]).append(nu)
+for W in range(17,22):
+ total=remain=mac=remmac=0
+ for I in [2,3]:
+  for f in range(3):
+   budget=2*W-4-12*I-6*f
+   if budget<0:continue
+   for p in range(W-15):
+    for m in range(W-15-p):
+     K=budget-p-3*m
+     if K<0:continue
+     for a in range(W-15-p-m):
+      b=W-a-p-m
+      if b<16:continue
+      if I==3 and b<20:continue
+      for A in C([j for j in range(1,16) if j"'!=8],a):
+       if sum(A)!=K:continue
+       F=16*I+8*f+K;c=p+m;oA=sum(j%2 for j in A)
+       allowed=[]
+       for nu in Bdict.get((b,F),[]):
+        if sum((j//2)*nu[j-1] for j in range(1,6))<8*I:continue
+        if I==3 and b==20 and (nu[0] or nu[3]+nu[4]<4):continue
+        oB=nu[0]+nu[2]+nu[4]
+        for t in range(F//4+1):
+         left=F-p-3*m-4*t
+         if left<0 or left%2:continue
+         s=left//2
+         if F!=2*(I+t)+W+f+s-2:continue
+         if s+t+m<16:continue
+         AB=b+a+f-c-s;AC=2*(a+f)-AB;BC=2*b-AB
+         if not(oA<=AB<=2*(a+f)-oA and (AB-oA)%2==0):continue
+         if not(oB<=AB<=2*b-oB and (AB-oB)%2==0):continue
+         if min(AC,BC)<c or max(AC,BC)>c+2*s or (AC-c)%2:continue
+         allowed.append(nu);break
+       if allowed:
+        mac+=1;total+=len(allowed)
+        if F>40:remmac+=1;remain+=len(allowed)
+ print(W,mac,total,remmac,remain)
+PY' in .
+ succeeded in 0ms:
+17 2 10 0 0
+18 10 54 3 27
+19 31 240 24 219
+20 95 1005 86 975
+21 228 3324 214 3255
+
+codex
+**PROVED — the problem is finite: \(W\le21\) implies \(F\le50\), hence at most 18 extra tiles.** The coordinator’s argument is correct; 55 can be sharpened. This bounds possible dark rooms, without asserting that the bounds are attained by dark rooms.
+
+**PROVED — sharper incidence identity.** Write:
+
+- \(A=(a_1,\ldots,a_a)\): A-corner fan sizes, each in \(\{1,\ldots,15\}\setminus\{8\}\);
+- \(K=\sum a_i\);
+- \(p,m\): convex and reflex C-corner counts;
+- \(I,f\): interior and flat A-point counts;
+- \(\nu_j\): number of B corners with \(j\) triangles; \(b=\sum_{j=1}^5\nu_j\).
+
+Then
+\[
+F=\sum j\nu_j=16I+8f+K,\qquad W=b+a+p+m.
+\]
+Substituting A incidences into turning gives the particularly useful identity
+\[
+\boxed{K+p+3m+12I+6f=2W-4.}
+\]
+Since \(I\ge2\),
+\[
+K+p+3m+6f=2W-28-12(I-2).
+\]
+Every variable is nonnegative. For \(W\le21\), necessarily \(I\in\{2,3\}\) and \(f\le2\). Maximizing \(F=16I+8f+K\) gives:
+
+| \(W\) | Exact arithmetic maximum \(F\) | Maximum extras \(F-32\) |
+|---:|---:|---:|
+| 17 | 40 | 8 |
+| 18 | 42 | 10 |
+| 19 | 44 | 12 |
+| 20 | 48 | 16 |
+| 21 | 50 | 18 |
+
+These maxima survive the additional incidence tests below. Geometric attainment is a separate question.
+
+**PROVED — compact enumeration of every surviving profile.** There are too many individual tuples to print under the word limit. The following finite parameter specification lists them unambiguously; it includes every possible dark profile, while allowing profiles that geometry may exclude.
+
+Choose \(W\), \(I,f,A,p,m\) satisfying the boxed identity and set \(b=W-a-p-m\). Require:
+
+\[
+b\ge16,\qquad
+\sum\nu_j=b,\qquad
+\sum j\nu_j=F,
+\]
+\[
+\nu_1\le b-16,\qquad
+\sum\lfloor j/2\rfloor\nu_j\ge8I.
+\]
+
+*Proof.* The marked stars require sixteen distinct B tips, each containing at least two triangles. Each interior A point requires eight internal BA spokes; a B fan supplies at most \(\lfloor j/2\rfloor\).
+
+For \(I=3\), additionally require \(b\ge20\). If \(b=20\), require \(\nu_1=0\) and \(\nu_4+\nu_5\ge4\).
+
+*Proof.* Two full stars sharing a B tip must share a side, hence two B tips. The marked pair cannot share. The third star can therefore remove at most four tips from the initial 24. Equality requires four B points containing two star pairs.
+
+**PROVED — boundary-edge compatibility gives substantial further pruning.** Let \(s,t\) count flat and interior C points. Require existence of nonnegative integers \(s,t\) with
+\[
+F=p+3m+2s+4t,
+\]
+\[
+F=2(I+t)+W+f+s-2,\qquad s+t+m\ge16.
+\]
+The second equation is Euler’s formula for a triangulated disc; the inequality counts the marked stars’ sixteen distinct C tips.
+
+Put
+\[
+o_A=\#\{a_i\text{ odd}\},\quad o_B=\nu_1+\nu_3+\nu_5,\quad c=p+m,
+\]
+\[
+x=b+a+f-c-s.
+\]
+Require
+\[
+o_A\le x\le2(a+f)-o_A,\qquad
+o_B\le x\le2b-o_B,
+\]
+\[
+x\equiv o_A\equiv o_B\equiv c\pmod2,
+\]
+and both \(2(a+f)-x\) and \(2b-x\) lie in \([c,c+2s]\).
+
+*Proof.* These three expressions count boundary AB, AC, and BC edges. An odd fan contributes one boundary edge of each incident type; an even fan contributes two of one type.
+
+**PROVED — integer-profile counts.** Direct enumeration of precisely these bounded integer conditions gives the following counts. I checked them with two independently organized arithmetic enumerations; neither generated rooms or paths.
+
+| \(W\) | All surviving profiles | Remaining with \(F>40\) |
+|---:|---:|---:|
+| 17 | 10 | 0 |
+| 18 | 54 | 27 |
+| 19 | 240 | 219 |
+| 20 | 1,005 | 975 |
+| 21 | 3,324 | 3,255 |
+
+A profile means the requested tuple \((b,\nu,A,p,m,I,f,F)\); different choices of \(s,t\) are not counted separately.
+
+For \(W=18,F>40\), the complete list has only three families:
+
+| \(b\) | \(A\) | \((p,m)\) | \((I,f)\) | \(F\) | B-multiset variants |
+|---:|---|---|---|---:|---:|
+| 16 | \((1)\) | \((1,0)\) | \((2,1)\) | 41 | 6 |
+| 16 | \((1,1)\) | \((0,0)\) | \((2,1)\) | 42 | 8 |
+| 17 | \((2)\) | \((0,0)\) | \((2,1)\) | 42 | 13 |
+
+Their B multisets are exactly those generated by the displayed conditions.
+
+**CITED — the \(F\le40\) portion is illuminated** by [d33’s reported exhaustive enumeration](<context>/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d33-134-rooms/README.md). Combined with the proved ceiling, that closes \(W=17\), subject to the enumeration’s correctness.
+
+**PROVED — complete search organization.** Fix one marked star. A shortest dual-graph path between the marked stars contains at most 18 extra triangles, so its length is at most 19. Generate second-star placements through reflection words of that bounded length, then enumerate attachments with canonical duplicate suppression.
+
+Track exact tile coordinates, labels, fan orders, occupied sectors, and the set of achievable completion profiles. Coordinates can use exact \(\mathbb Q(\sqrt2)\) arithmetic. Reject overlaps, impossible fans, and states having no completion profile.
+
+Do **not** reject merely because an intermediate union has too many walls, holes, or disconnected vertex fans: later attachments can repair these. The coverage invariant is: every admissible final room retains at least one construction order from its two marked stars.
+
+**GUESSED — size and feasibility.** The observed all-wall-count enumeration grows from 9,535 rooms through seven extras to 76,862 through eight. Extrapolating that factor through eighteen suggests roughly \(10^{14}\) unfiltered rooms. That is an uncertain extrapolation, not a measured workload; profile pruning could reduce it substantially.
+
+**PROVED — feasibility verdict:** a complete search through **50 tiles / 18 extras**, with a certified illuminating path for every retained marked pair, would prove \(W\ge22\) for this triangle. **GUESSED:** it needs strong profile pruning; naive brute force is probably prohibitive. A bounded path search without a witness cannot certify darkness.
+tokens used
+314,547
+**PROVED — the problem is finite: \(W\le21\) implies \(F\le50\), hence at most 18 extra tiles.** The coordinator’s argument is correct; 55 can be sharpened. This bounds possible dark rooms, without asserting that the bounds are attained by dark rooms.
+
+**PROVED — sharper incidence identity.** Write:
+
+- \(A=(a_1,\ldots,a_a)\): A-corner fan sizes, each in \(\{1,\ldots,15\}\setminus\{8\}\);
+- \(K=\sum a_i\);
+- \(p,m\): convex and reflex C-corner counts;
+- \(I,f\): interior and flat A-point counts;
+- \(\nu_j\): number of B corners with \(j\) triangles; \(b=\sum_{j=1}^5\nu_j\).
+
+Then
+\[
+F=\sum j\nu_j=16I+8f+K,\qquad W=b+a+p+m.
+\]
+Substituting A incidences into turning gives the particularly useful identity
+\[
+\boxed{K+p+3m+12I+6f=2W-4.}
+\]
+Since \(I\ge2\),
+\[
+K+p+3m+6f=2W-28-12(I-2).
+\]
+Every variable is nonnegative. For \(W\le21\), necessarily \(I\in\{2,3\}\) and \(f\le2\). Maximizing \(F=16I+8f+K\) gives:
+
+| \(W\) | Exact arithmetic maximum \(F\) | Maximum extras \(F-32\) |
+|---:|---:|---:|
+| 17 | 40 | 8 |
+| 18 | 42 | 10 |
+| 19 | 44 | 12 |
+| 20 | 48 | 16 |
+| 21 | 50 | 18 |
+
+These maxima survive the additional incidence tests below. Geometric attainment is a separate question.
+
+**PROVED — compact enumeration of every surviving profile.** There are too many individual tuples to print under the word limit. The following finite parameter specification lists them unambiguously; it includes every possible dark profile, while allowing profiles that geometry may exclude.
+
+Choose \(W\), \(I,f,A,p,m\) satisfying the boxed identity and set \(b=W-a-p-m\). Require:
+
+\[
+b\ge16,\qquad
+\sum\nu_j=b,\qquad
+\sum j\nu_j=F,
+\]
+\[
+\nu_1\le b-16,\qquad
+\sum\lfloor j/2\rfloor\nu_j\ge8I.
+\]
+
+*Proof.* The marked stars require sixteen distinct B tips, each containing at least two triangles. Each interior A point requires eight internal BA spokes; a B fan supplies at most \(\lfloor j/2\rfloor\).
+
+For \(I=3\), additionally require \(b\ge20\). If \(b=20\), require \(\nu_1=0\) and \(\nu_4+\nu_5\ge4\).
+
+*Proof.* Two full stars sharing a B tip must share a side, hence two B tips. The marked pair cannot share. The third star can therefore remove at most four tips from the initial 24. Equality requires four B points containing two star pairs.
+
+**PROVED — boundary-edge compatibility gives substantial further pruning.** Let \(s,t\) count flat and interior C points. Require existence of nonnegative integers \(s,t\) with
+\[
+F=p+3m+2s+4t,
+\]
+\[
+F=2(I+t)+W+f+s-2,\qquad s+t+m\ge16.
+\]
+The second equation is Euler’s formula for a triangulated disc; the inequality counts the marked stars’ sixteen distinct C tips.
+
+Put
+\[
+o_A=\#\{a_i\text{ odd}\},\quad o_B=\nu_1+\nu_3+\nu_5,\quad c=p+m,
+\]
+\[
+x=b+a+f-c-s.
+\]
+Require
+\[
+o_A\le x\le2(a+f)-o_A,\qquad
+o_B\le x\le2b-o_B,
+\]
+\[
+x\equiv o_A\equiv o_B\equiv c\pmod2,
+\]
+and both \(2(a+f)-x\) and \(2b-x\) lie in \([c,c+2s]\).
+
+*Proof.* These three expressions count boundary AB, AC, and BC edges. An odd fan contributes one boundary edge of each incident type; an even fan contributes two of one type.
+
+**PROVED — integer-profile counts.** Direct enumeration of precisely these bounded integer conditions gives the following counts. I checked them with two independently organized arithmetic enumerations; neither generated rooms or paths.
+
+| \(W\) | All surviving profiles | Remaining with \(F>40\) |
+|---:|---:|---:|
+| 17 | 10 | 0 |
+| 18 | 54 | 27 |
+| 19 | 240 | 219 |
+| 20 | 1,005 | 975 |
+| 21 | 3,324 | 3,255 |
+
+A profile means the requested tuple \((b,\nu,A,p,m,I,f,F)\); different choices of \(s,t\) are not counted separately.
+
+For \(W=18,F>40\), the complete list has only three families:
+
+| \(b\) | \(A\) | \((p,m)\) | \((I,f)\) | \(F\) | B-multiset variants |
+|---:|---|---|---|---:|---:|
+| 16 | \((1)\) | \((1,0)\) | \((2,1)\) | 41 | 6 |
+| 16 | \((1,1)\) | \((0,0)\) | \((2,1)\) | 42 | 8 |
+| 17 | \((2)\) | \((0,0)\) | \((2,1)\) | 42 | 13 |
+
+Their B multisets are exactly those generated by the displayed conditions.
+
+**CITED — the \(F\le40\) portion is illuminated** by [d33’s reported exhaustive enumeration](<context>/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d33-134-rooms/README.md). Combined with the proved ceiling, that closes \(W=17\), subject to the enumeration’s correctness.
+
+**PROVED — complete search organization.** Fix one marked star. A shortest dual-graph path between the marked stars contains at most 18 extra triangles, so its length is at most 19. Generate second-star placements through reflection words of that bounded length, then enumerate attachments with canonical duplicate suppression.
+
+Track exact tile coordinates, labels, fan orders, occupied sectors, and the set of achievable completion profiles. Coordinates can use exact \(\mathbb Q(\sqrt2)\) arithmetic. Reject overlaps, impossible fans, and states having no completion profile.
+
+Do **not** reject merely because an intermediate union has too many walls, holes, or disconnected vertex fans: later attachments can repair these. The coverage invariant is: every admissible final room retains at least one construction order from its two marked stars.
+
+**GUESSED — size and feasibility.** The observed all-wall-count enumeration grows from 9,535 rooms through seven extras to 76,862 through eight. Extrapolating that factor through eighteen suggests roughly \(10^{14}\) unfiltered rooms. That is an uncertain extrapolation, not a measured workload; profile pruning could reduce it substantially.
+
+**PROVED — feasibility verdict:** a complete search through **50 tiles / 18 extras**, with a certified illuminating path for every retained marked pair, would prove \(W\ge22\) for this triangle. **GUESSED:** it needs strong profile pruning; naive brute force is probably prohibitive. A bounded path search without a witness cannot certify darkness.

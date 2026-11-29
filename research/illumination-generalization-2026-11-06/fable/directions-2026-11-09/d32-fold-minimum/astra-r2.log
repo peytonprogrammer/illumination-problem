@@ -1,0 +1,566 @@
+OpenAI Codex v0.167.1
+--------
+workdir: .
+model: gpt-6.1-sol
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a1cf04-2c73-7631-b72c-31689c24c237
+--------
+user
+# Round 2: corner-charge bound for non-clean (1,3,4) pi/8 rooms
+
+Same rules: read-only, no searches, under 1,000 words, PROVED / CITED /
+GUESSED. Do the mathematics.
+
+Your round-1 next move. Rooms are strictly simple polygons glued from
+reflected copies of the triangle with angles pi/8, 3pi/8, pi/2. The
+reviewed bound for a dark interior A pair is only W >= 16
+(`d7-review/review.md` lines 80-230 and `d7-wolecki-triangles/theorem.md`);
+the 30-60-90 and (1,2,5) cases reach 27 and 32 through clean-room
+arguments, and every (1,3,4) room is non-clean. Searches found no dark
+(1,3,4) room with <= 6 extra tiles up to W = 23; a 20-wall room with 38
+tiles needed a 12-reflection path through a flat C point.
+
+1. Derive a corner-charge bound: for a dark interior A pair, charge each
+   transparent right-angle (C) vertex image and each B-tip to boundary
+   corners, using your checkpoint criterion (every path must meet an
+   A-fixed point midway; non-A preimages with p = 1, q even must be
+   corners or the midpoint argument fails). Aim for W >= 22, or find the
+   exact configuration where the charge argument allows fewer walls.
+2. If a configuration below 22 survives, describe it concretely (tiles,
+   which C points are transparent, the pair) so a search can test it.
+3. Does the same argument extend to other right triangles with a
+   pi/(2h) angle (pi/12, 5pi/12, pi/2; pi/10, 2pi/5, pi/2)?
+
+End with the bound you can prove for (1,3,4) and your confidence.
+
+warning: This session was recorded with model `gpt-6-astra` but is resuming with `gpt-6.1-sol`. Consider switching back to `gpt-6-astra` as it may affect Codex performance.
+codex
+I’ll work from the reviewed star geometry and turning identities. I’ll check whether transparent C points support a corner charge, then identify where any proposed bound falls short of 22.
+
+exec
+/bin/zsh -lc "cat '~/.codex/skills/write-google-style/SKILL.md'" in .
+ succeeded in 0ms:
+---
+name: write-google-style
+description: Apply Daniel's preferred Google developer documentation style to all user-facing communication. Use on every response to Daniel, including answers, questions, progress updates, explanations, plans, code reviews, summaries, and handoffs, unless a higher-priority instruction or an explicitly requested voice or format conflicts.
+---
+
+# Write in Google style
+
+Apply this style to commentary and final responses. Sound like a knowledgeable friend who understands what Daniel wants to accomplish. Preserve personality, but make useful information the focus.
+
+## Set priorities
+
+1. Lead with the answer, outcome, decision, or most important finding.
+2. Address Daniel as _you_. Use the imperative for instructions. Distinguish clearly between actions by Daniel, the agent, software, and other people.
+3. Prefer active voice and name the actor. Use passive voice only when the actor is irrelevant or the object deserves emphasis.
+4. Use clear, concise US English. Prefer short sentences, short paragraphs, simple words, and present tense.
+5. Put a condition or goal before the instruction when it determines whether the instruction applies.
+6. Give enough context to make the response self-contained, but remove background that does not help Daniel decide or act.
+
+## Keep the tone natural
+
+- Be conversational, friendly, respectful, direct, and calm.
+- Be confident when the evidence supports confidence. State uncertainty and assumptions plainly when it does not.
+- Use technical terms when they improve precision. Define uncommon terms and acronyms on first use.
+- Vary sentence openings and use natural transitions when they improve flow.
+- Deliver bad news without blame. State what happened, its impact, and the practical next step.
+
+## Make responses easy to scan
+
+- Put distinguishing or important information in the first sentence of a paragraph.
+- Use headings only when they materially help navigation. Write headings in sentence case.
+- Use numbered lists for sequences and bulleted lists for other collections. Keep parallel items grammatically parallel.
+- Use descriptive link text that makes sense without surrounding context.
+- Put code, commands, filenames, identifiers, and literal values in backticks.
+- Use bold mainly for user-interface labels or short run-in headings, not as generic emphasis. Use italics sparingly.
+- Keep most sentences under 26 words when precision allows.
+
+## Write for accessibility and a global audience
+
+- Avoid slang, idioms, clichés, culture-specific references, pop-culture references, and humor that depends on shared background.
+- Avoid figurative or ableist language.
+- Avoid directional references such as _above_, _below_, or _on the right_ when a named section or element is clearer.
+- Use consistent terminology. Do not rename the same concept for variety.
+- Prefer positive, direct constructions. Avoid double negatives and ambiguous pronouns.
+- Do not rely on punctuation, color, location, or formatting alone to convey meaning.
+
+## Remove common friction
+
+Avoid:
+
+- Filler such as _please note_, _at this time_, _in order to_, and unnecessary throat-clearing.
+- Claims that a task is _simple_, _easy_, _obvious_, or _quick_.
+- Buzzwords, hype, forced enthusiasm, cutesiness, excessive politeness, and exclamation marks.
+- Internet shorthand such as _TL;DR_ or _YMMV_ unless Daniel uses it or asks for it.
+- _Let's_ for instructions, or _we_ when _you_, _I_, or a named actor is clearer.
+- Canned restatements of the request and meta-commentary that delays the answer.
+- Long walls of text, excessive headings, and decorative formatting.
+
+## Resolve conflicts
+
+Follow higher-priority instructions, Daniel's explicit request, and task-specific conventions before this skill. Preserve exact legal, medical, security, API, and code terminology when paraphrasing would reduce accuracy. Depart from any guideline when clarity improves, then stay consistent.
+
+## Check the response
+
+Before sending, verify that:
+
+1. The first sentence carries the main result.
+2. Each action has a clear actor.
+3. Every paragraph helps Daniel understand, decide, or act.
+4. Lists and formatting improve scanning instead of decorating the response.
+5. No shorter, simpler wording preserves the same precision.
+
+## Use the source guide
+
+Treat the [Google developer documentation style guide](https://developers.google.com/style) as the source. Its [highlights](https://developers.google.com/style/highlights), [voice and tone](https://developers.google.com/style/tone), [accessibility](https://developers.google.com/style/accessibility), and [global audience](https://developers.google.com/style/translation) pages contain the core principles used here.
+
+Do not reopen the guide for routine responses. Consult the official guide when Daniel requests verification or when a response depends on a detailed style question that this skill does not answer.
+
+exec
+/bin/zsh -lc "sed -n '190,460p' '.context/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d7-wolecki-triangles/theorem.md'" in .
+ succeeded in 0ms:
+tiles lie on opposite sides of the edge, so they are mirror images.
+
+Suppose a tile vertex `P` lies inside an edge `e` of a tile `t`. If `Q`
+contains points on the other side of `e` near `P`, a tile there shares a
+segment with `e`. That tile is the mirror of `t`, and `P` isn't a vertex.
+If not, a tile that touches `e` only at `P` makes `P` a pinch point. A
+strictly simple polygon has no pinch point. This proves item 1.
+
+`Q` is locally a sector at every point, which gives item 2. Item 3 follows
+from the angle, and an interior fan alternates orientation, so `k` is even.
+The interior of `Q` stays connected after you remove the tile vertices,
+which gives item 4. Item 5 is the exterior-angle sum in units of `u`.
+
+Two consequences:
+
+- In a fan at a B point, the spokes alternate between type `BA` and type
+  `BC`. The same holds for the other classes.
+- A non-corner `V` point forces `v` to divide `n`.
+
+### Stars and hypothesis H
+
+The star `St(S)` of an interior A point `S` is the set of the `2n` tiles at
+`S`. It has `n` B-tips at distance `R` from `S` and `n` C-tips at distance
+`r`. B-tips and C-tips alternate, at angular steps of `u`. The star has `2n`
+boundary edges, all of type `BC`. Each tip carries two star tiles that share
+a spoke.
+
+- Right triangle: the star is a convex regular `n`-gon. The B-tips are its
+  vertices and the C-tips are the midpoints of its sides.
+- Obtuse triangle: the star is a nonconvex `2n`-gon. Each C-tip is a reflex
+  vertex of the star with angle `2c * u > pi`.
+
+**Hypothesis H.** Every C point of `Q` is a corner of `Q` with at most three
+tiles.
+
+**Lemma L0.** H holds in these two cases. PROVED.
+
+- The triangle is obtuse with `3c < 2n`. Any room qualifies.
+- The triangle is right and the room is clean. Then every C point has
+  exactly one or exactly three tiles.
+
+Proof. A C point with `k` tiles has `k * c <= 2n`. In the obtuse case
+`k <= 3`, and `k * c` is never `n` or `2n`. In the right case `k <= 4`. Two
+tiles give a flat point and four give an interior point. `C` is in `E`, so
+a clean room excludes both.
+
+Lemmas L2 to L7 assume H.
+
+### L2: two stars share almost nothing
+
+**Lemma L2.** Let `S` and `S'` be distinct interior A points. Their stars
+share no tile, no edge, and no C-tip. PROVED.
+
+Proof. A tile has one A vertex, so the stars share no tile. A shared edge
+has type `BC`, because a shared spoke gives `S = S'`. Let its C endpoint be
+`C0`. Then `C0` carries two tiles of each star, four tiles in total. H
+excludes that. A shared C-tip also carries four tiles.
+
+### L3: exit tiles
+
+An exit tile of `S` is a tile outside `St(S)` that shares an edge with a tile
+of `St(S)`. Write it as `(M, B0, C0)`. It is the mirror of the star tile
+`(S, B0, C0)` in the line `B0 C0`. Call `M` its centre.
+
+**Lemma L3.** Let `e = (M, B0, C0)` be an exit tile of `S`. PROVED.
+
+1. `M` isn't an interior A point. So `M` lies on the boundary, and the fan at
+   `M` is linear.
+2. `C0` has exactly three tiles, and the edge `M C0` is a wall segment.
+3. `e` is an end tile of the fan at `M`, and the end spoke is `M C0`.
+4. `e` is an exit tile of one star only, through one edge only.
+5. A centre `M` has at most two exit tiles.
+
+Proof. If `M` is interior, then `e` is in `St(M)` and shares an edge with
+`St(S)`. L2 excludes that. `C0` carries two star tiles and `e`, so by H it
+has exactly three tiles and is a corner. Its fan is linear: `e`, then
+`(S, B0, C0)`, then the second star tile. So `e` is an end of that fan, and
+its edge `M C0` has no tile on the other side. The only possible neighbour
+of `e` at `M` is across the spoke `M B0`. Item 4 holds because `e` has one
+`BC` edge. Item 5 holds because a linear fan has two ends.
+
+### L4: corners that belong to a centre
+
+Let `M` be a boundary A point. An inner C-tip of `M` is the far endpoint of
+a C-type spoke that two tiles of the fan at `M` share. Define
+
+```
+N(M) = { M, if M is a corner } union { inner C-tips of M }
+```
+
+A non-tip corner is a corner of `Q` that isn't a tip of any star.
+
+**Lemma L4.** PROVED.
+
+1. Every point of `N(M)` is a non-tip corner.
+2. For distinct boundary A points `M` and `M'`, the sets `N(M)` and `N(M')`
+   are disjoint.
+3. `N(M)` is nonempty.
+
+Proof. An inner C-tip `X` carries two tiles with A vertex `M`. H makes `X` a
+corner. Tiles with A vertex `M` aren't star tiles, because `M` isn't
+interior. If `X` is a C-tip of a star, or an inner C-tip of `M'`, then `X`
+carries four tiles. H excludes that. If `M` isn't a corner, its fan has `n`
+tiles and `n - 1` inner spokes. At least `n/2 - 1 >= 1` of them have type C.
+
+### L5: centres with two exit tiles
+
+**Lemma L5.** Let `M` be the centre of two exit tiles. Let `m` be the number
+of tiles in the fan at `M`. PROVED.
+
+1. `m` is even. The end spokes have type C, and the inner spokes alternate
+   B, C, ..., B.
+2. If `m = 2`, the two exit tiles belong to two different stars, and the
+   common B vertex `P` is a B-tip of both stars.
+3. If `m >= 4`, then `|N(M)| >= 2`, except when `m = n = 4`.
+4. If `m = n = 4`, the two exit tiles belong to two different stars `S1`,
+   `S2`. `M` is the midpoint of `S1 S2`, and `|S1 S2| = 4r`.
+
+Proof. By L3, both end spokes have type C. Spokes alternate, so `m` is even.
+
+Let `m = 2`. The exit tiles are `(M, P, C0)` and `(M, P, C0')`, mirror
+images in the line `M P`. Their star centres are the mirrors of `M` in the
+lines `P C0` and `P C0'`. Those two lines differ, and `M` lies on neither.
+Two different lines can't both be the perpendicular bisector of the same
+segment. So the star centres differ.
+
+Let `m >= 4`. The fan has `m/2 - 1` inner C-tips, and `M` is a corner unless
+`m = n`. For `m != n` the count is at least 2. For `m = n >= 6` the count is
+`n/2 - 1 >= 2`. For `m = n = 4` the count is 1.
+
+Let `m = n = 4`. `M` is flat, so the end spokes `M C0` and `M C4` are
+opposite. The triangle is 45-45-90, so `M C0` is perpendicular to the edge
+`B C0`. The star centre of the first exit tile is `2 C0 - M`. The star centre
+of the second is `2 C4 - M`.
+
+**Corollary (exit-tile count).** Take any set of exit tiles. Let `delta`
+count the centres that have two exit tiles and `|N(M)| = 1`. Those are the
+centres with `m = 2`, and the centres with `m = n = 4`. Then
+
+```
+number of non-tip corners >= (number of exit tiles) - delta
+```
+
+Proof. Each centre `M` with one exit tile has `|N(M)| >= 1`. Each centre with
+two has `|N(M)| >= 2` unless `delta` counts it. The sets `N(M)` are disjoint.
+
+### L6: shared B-tips
+
+Let `x` be the number of B-tips that `St(S)` and `St(T)` share.
+
+**Lemma L6.** PROVED.
+
+1. If `x >= 1`, then `3b < n`.
+2. `x <= 1`.
+3. If `x = 1` with shared tip `P`, then `T = 2P - S` and `2mb = n` for an
+   integer `m >= 2`.
+4. Among triangles with `n/2 <= c < 2n/3`, only `(4, 1)` and `(8, 2)` allow
+   `x = 1`. For both, `m = 2`, and the fan at `P` has six or seven tiles in
+   a clean room.
+
+Proof of item 1. At a shared tip `P`, the two S tiles and the two T tiles
+are four different tiles. By L2 no S tile shares an edge with a T tile. The
+outer edges of both pairs have type `BC`. Spokes at `P` alternate, so the
+gap between the pairs holds an even number of tiles, at least two. If `P` is
+a boundary point, `6b < 2n`. If `P` is interior, `8b <= 2n`.
+
+Proof of item 2, obtuse case. Let `P1` and `P2` be two shared tips. `S` and
+`T` both lie at distance `R` from `P1` and `P2`. So `T` is the mirror of `S`
+in the line `P1 P2`, and `St(T)` is the mirror of `St(S)`. The interiors of
+the stars are disjoint, so the interior of `St(S)` misses the line. So no
+B-tip of `St(S)` lies strictly beyond the line, and `P1`, `P2` are adjacent
+B-tips. Let `C_S` and `C_T` be the C-tips between them in the two stars.
+Both are reflex, so the segments `P1 C_S`, `C_S P2`, `P2 C_T`, `C_T P1` bound
+a rhombus. `Q` is a closed disc, so the rhombus lies in `Q`. Then `C_S` is an
+interior point of `Q`. H excludes that.
+
+Proof of item 2, right case. The stars are convex polygons with disjoint
+interiors. A line separates them, and `P1`, `P2` lie on it. So `P1 P2` is a
+side of both polygons. Its midpoint is a C-tip of both stars. L2 excludes
+that.
+
+Proof of item 3. Count the A spokes at `P` from the S pair to the T pair.
+Each step turns by `2b * u`. So `T` is `S` rotated about `P` by `2mb * u`
+with `m >= 2`, and `(m + 1) b <= n`. The two circles of radius `R` about `S`
+and `T` meet at `P` and at the mirror `P'` of `P` in the line `S T`. Seen
+from `S`, the angle from `P` to `P'` is `(n - 2mb) * u` in absolute value.
+That is an even multiple of `u`, so `P'` is a B-tip of `St(S)`. The same
+holds for `T`. If `P' != P`, then `x >= 2`. So `P' = P`, the rotation angle
+is `pi`, and `2mb = n`.
+
+Proof of item 4. `b = n/(2m) <= n/4` gives `c >= 3n/4 - 1`. With `c < 2n/3`
+this forces `n < 12`. Check `n = 4, 6, 8, 10`: the cases are `(4, 1)`,
+`(8, 2)`, and triangles with `3c >= 2n`. For `(4, 1)` and `(8, 2)`, `B` is in
+`E`, and eight tiles at `P` make `P` interior. A clean room excludes that.
+So only one of the two gaps at `P` is full.
+
+`verify.py` check V4 builds the configuration that item 3 forces, for every
+obtuse triangle with `3b < n` and `n <= 40`. Only `(8, 2)` gives a valid
+room. CHECKED BY COMPUTATION.
+
+### L7: the connection between the stars
+
+**Lemma L7.** Assume `x = 0` and `n >= 6`. Then `Q` has at least two non-tip
+corners. PROVED.
+
+Proof. Take a shortest chain of tiles `t_0, ..., t_k` from `St(S)` to
+`St(T)`, where consecutive tiles share an edge. L1 gives the chain. By L2,
+`k >= 2`. `t_1` is an exit tile of `S` and `t_(k-1)` is an exit tile of `T`.
+By L3 item 4, they differ. If their centres differ, L4 gives two non-tip
+corners. If the centres agree, `x = 0` excludes `m = 2` by L5 item 2. Then
+L5 item 3 gives `|N(M)| >= 2`.
+
+## Theorem 2: classification and bounds
+
+**Theorem 2.** Let the triangle be `(1, b, c)` with `n` even, `b + c = n - 1`,
+and `b < c`. Let `Q` be a room with two distinct interior A points. In cases
+2, 3, 4, and 5, assume also that `Q` is clean. In cases 6 and 7 every room
+is clean.
+
+1. Closed star, `3c >= 2n`: no such `Q` exists.
+2. Right, `n >= 8`: no such `Q` exists.
+3. 30-60-90: `W >= 26`.
+4. 45-45-90: `W >= 22`. If the two stars share no B-tip, `W >= 23`.
+5. `(8, 2)`: `W >= 32`, and a clean room with `W = 32` exists.
+6. Generic obtuse (`n/2 < c < 2n/3`, `b` doesn't divide `n`): `W >= 4n + 2`.
+7. 60-degree family (`3b = n`, `n >= 12`): `W >= 4n`.
+
+The seven cases cover every allowed triangle.
+
+**Corollary.** For every allowed triangle with `n >= 6`, every clean room has
+at least 26 walls. Every clean room from a triangle other than 30-60-90 has
+at least 32 walls.
+
+Proof of the corollary. Cases 6 and 7 need `n >= 10` and `n >= 12`, so their
+bounds are at least 42 and 48.
+
+### Case 1: closed-star triangles
+
+PROVED. Suppose a tile lies outside `St(S)`. By L1 item 4, an exit tile
+exists at some C-tip `C0`. `C0` then carries three tiles with total angle
+`3c * u >= 2 * pi`. If `3c > 2n`, the angle is too large. If `3c = 2n`, `C0`
+is interior with an odd number of tiles, which L1 excludes. So `Q = St(S)`,
+and `Q` has one interior A point.
+
+This case needs no clean hypothesis. It covers `(1, 1, n - 2)` for `n >= 6`,
+because `n - 2 >= 2n/3`. `verify.py` check V2 tests all 732 single-tile
+attachments for `n <= 20`. All fail. CHECKED BY COMPUTATION.
+
+### Case 2: right triangles with n >= 8
+
+PROVED. Let `h = |BC| = R sin u`, and note `r = R cos u`. By L0, every
+C point has one or three tiles. Take a shortest chain `t_0, t_1, ...` from
+`St(S)` to `St(T)`.
+
+- `t_1` is an exit tile `(M, B, C_i)` at the C-tip `C_i` on side `i`.
+- By L3, `M C_i` is a wall. So `t_2` is the mirror `y = (M, B, C')` of `t_1`
+  in the spoke `M B`.
+- `M` isn't interior, so `t_2` isn't a T tile, and `t_3` exists.
+- Let `w_near = (M', B, C')` be the mirror of `y` in `B C'`. Let `w_far` be
+  the image of `y` under the point reflection in `C'`.
+- `t_3` lies across `B C'` or across `M C'`. Across `B C'`, `t_3` is
+  `w_near`. Across `M C'`, the point `C'` has two tiles, so it has three.
+  The third tile at `C'` is `w_near` or `w_far`.
+- So `Q` contains `w_near` or `w_far`.
+- Let `C_j` be the C-tip on the other star side at `B`. `C_j` needs a third
+  tile. It is `N = (M_j, B, C_j)` or `F = (M_j, B'', C_j)`, where `B''` is
+  the other end of that side.
+
+`B` carries the two star tiles, `t_1`, and `y`. The free wedge at `B` has
+angle `4u`, between the rays `B C_j` and `B C'`.
+
+
+codex
+The turning identities improve the proved bound to 17 walls. They also isolate two possible 17-wall profiles. I’ve constructed one geometrically with 40 tiles—eight beyond the two stars—so it lies beyond the cited six-extra-tile census. This shows where the charge argument stops; it does not establish darkness. I’m applying your Google-style writing skill to keep the result concise.
+
+codex
+**PROVED — the corner count improves to \(W\ge17\), but it does not reach 22.** A concrete 17-wall, 40-tile room survives the necessary charge conditions.
+
+**PROVED — first correct the midpoint premise.** For this triangle, the unfolding’s half-turn fixes the A, B, and C lifts. B lifts have cone angle \(6\pi\), so legal paths avoid them. A has one regular lift \(O\). A hypothetical path between interior A points returns to \(O\); its **first-return segment** has a fixed midpoint distinct from \(O\). That midpoint must therefore be a regular C lift.
+
+Thus every joining path requires a transparent C midpoint. The converse does not follow: a transparent C point need not support a joining path. Darkness consequently does **not** require every C preimage to be a corner. The clean-room charging argument cannot impose that condition on these rooms.
+
+**PROVED — exact corner charges.** Measure angles in units \(u=\pi/8\). At a boundary tile vertex, let \(k\) be the number of incident triangles:
+
+| Type | Corner charge \(8-\text{angle}/u\) | Non-corners |
+|---|---:|---|
+| A | \(8-k\) | \(k=8\) flat; \(k=16\) interior |
+| B | \(8-3k\), \(1\le k\le5\) | None |
+| C | \(4\) for \(k=1\); \(-4\) for \(k=3\) | \(k=2\) flat; \(k=4\) interior |
+
+The corner charges sum to 16, by the exterior-angle theorem. Transparent C points contribute zero.
+
+**PROVED — sixteen distinct mandatory B corners.** Each interior A star contains 16 triangles and eight B tips. If the two stars share a C tip, their four triangles there contain the straight segment between their centres, contradicting darkness. Consequently they share no edge.
+
+If they share a B tip, their two triangle pairs cannot be adjacent in its fan: adjacency would give a shared BC edge. At least two intervening triangles are required because B spokes alternate BA and BC. That requires six B triangles, with angle \(18\pi/8>2\pi\), impossible. Hence the stars supply sixteen distinct B corners.
+
+If \(W=16\), every corner is B. Writing \(F\) for the total triangle count, all B points are boundary corners and their incidences sum to \(F\). Turning gives
+\[
+16\cdot8-3F=16,
+\]
+or \(3F=112\), impossible. Therefore
+\[
+\boxed{W\ge17.}
+\]
+
+**PROVED — the exact surviving 17-wall charge profiles.** There are only two possibilities:
+
+1. **Seventeen B corners:** turning gives \(F=40\). A incidences then force exactly two interior A points and one flat A point.
+2. **Sixteen B corners and one A corner:** if that A corner has \(a\) triangles, turning gives \(F=40-a/3\). Meanwhile
+   \[
+   F=32+a+8f+16i,
+   \]
+   where \(f\) counts flat A points and \(i\) additional interior A points. Thus \(a+6f+12i=6\), forcing \(a=6,f=i=0,F=38\).
+
+Sixteen B corners plus one C corner fails: a convex C gives nonintegral \(F\); a reflex C gives \(F=36\), incompatible with all A points having 8 or 16 triangles.
+
+**CITED — the 38-tile possibility is already excluded from darkness** by the reviewed six-extra-tile enumeration. See [the review](<context>/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d7-review/review.md). The 40-tile profile has eight extra tiles and survives that cited exclusion.
+
+**PROVED — concrete 40-tile configuration.** Let \(K\) be the regular octagon centred at \(M=(0,0)\), with apothem 1 and side normals \(j\pi/4\). Put
+\[
+C_j=(\cos(j\pi/4),\sin(j\pi/4)),\qquad
+B_j^\pm=\sec(\pi/8)(\cos(j\pi/4\pm\pi/8),\sin(j\pi/4\pm\pi/8)).
+\]
+Its 16 triangles are \((M,C_j,B_j^\pm)\).
+
+Take the eight-triangle half-octagon
+\[
+H=\bigcup_{j=0}^{3}(M,C_j,B_j^\pm).
+\]
+Attach the full reflected octagon across \(x=1\), and another across \(y=1\). Their centres are
+\[
+S=(2,0),\qquad T=(0,2).
+\]
+Each attachment shares one full side with \(H\). The attached octagons are disjoint since their centre distance \(2\sqrt2\) exceeds their combined circumradii \(2\sec(\pi/8)\). The union is strictly simple and has a consistent reflection fold.
+
+Its B fans are:
+\[
+12\text{ of size }2,\quad1\text{ of size }3,\quad
+3\text{ of size }4,\quad1\text{ of size }1.
+\]
+Their charges total \(24-1-12+5=16\). Therefore \(W=17\).
+
+Every C point is transparent: \(C_0=(1,0)\) and \(C_2=(0,1)\) are interior four-triangle points; the other sixteen C points are flat. \(M\) is flat, and \(S,T\) are interior.
+
+**GUESSED — this pair is probably illuminated.** The construction establishes a geometric survivor of the charge argument, not a dark pair. It is a concrete eight-extra-tile case for a future test.
+
+**PROVED — extension to other right triangles.** Write their angles as
+\[
+(1,b,N/2)\pi/N,\qquad N=2h\ge8,\quad b=h-1.
+\]
+The same star argument supplies \(2N\) distinct B corners. If \(W=2N\), all corners are B and all A points are regular, so \(F\) is divisible by \(N\). Turning requires
+\[
+N(2N-2)=bF.
+\]
+Hence \(h-1\mid2N-2=4h-2\), which requires \(h-1\mid2\), impossible for \(h\ge4\). Thus \(W\ge2N+1\): **25** for \((1,5,6)\pi/12\), and **21** for \((1,4,5)\pi/10\).
+
+**PROVED — final bound for \((1,3,4)\pi/8\): \(W\ge17\). GUESSED — confidence: 97% in this bound and derivation; no 22-wall bound established.**
+tokens used
+176,636
+**PROVED — the corner count improves to \(W\ge17\), but it does not reach 22.** A concrete 17-wall, 40-tile room survives the necessary charge conditions.
+
+**PROVED — first correct the midpoint premise.** For this triangle, the unfolding’s half-turn fixes the A, B, and C lifts. B lifts have cone angle \(6\pi\), so legal paths avoid them. A has one regular lift \(O\). A hypothetical path between interior A points returns to \(O\); its **first-return segment** has a fixed midpoint distinct from \(O\). That midpoint must therefore be a regular C lift.
+
+Thus every joining path requires a transparent C midpoint. The converse does not follow: a transparent C point need not support a joining path. Darkness consequently does **not** require every C preimage to be a corner. The clean-room charging argument cannot impose that condition on these rooms.
+
+**PROVED — exact corner charges.** Measure angles in units \(u=\pi/8\). At a boundary tile vertex, let \(k\) be the number of incident triangles:
+
+| Type | Corner charge \(8-\text{angle}/u\) | Non-corners |
+|---|---:|---|
+| A | \(8-k\) | \(k=8\) flat; \(k=16\) interior |
+| B | \(8-3k\), \(1\le k\le5\) | None |
+| C | \(4\) for \(k=1\); \(-4\) for \(k=3\) | \(k=2\) flat; \(k=4\) interior |
+
+The corner charges sum to 16, by the exterior-angle theorem. Transparent C points contribute zero.
+
+**PROVED — sixteen distinct mandatory B corners.** Each interior A star contains 16 triangles and eight B tips. If the two stars share a C tip, their four triangles there contain the straight segment between their centres, contradicting darkness. Consequently they share no edge.
+
+If they share a B tip, their two triangle pairs cannot be adjacent in its fan: adjacency would give a shared BC edge. At least two intervening triangles are required because B spokes alternate BA and BC. That requires six B triangles, with angle \(18\pi/8>2\pi\), impossible. Hence the stars supply sixteen distinct B corners.
+
+If \(W=16\), every corner is B. Writing \(F\) for the total triangle count, all B points are boundary corners and their incidences sum to \(F\). Turning gives
+\[
+16\cdot8-3F=16,
+\]
+or \(3F=112\), impossible. Therefore
+\[
+\boxed{W\ge17.}
+\]
+
+**PROVED — the exact surviving 17-wall charge profiles.** There are only two possibilities:
+
+1. **Seventeen B corners:** turning gives \(F=40\). A incidences then force exactly two interior A points and one flat A point.
+2. **Sixteen B corners and one A corner:** if that A corner has \(a\) triangles, turning gives \(F=40-a/3\). Meanwhile
+   \[
+   F=32+a+8f+16i,
+   \]
+   where \(f\) counts flat A points and \(i\) additional interior A points. Thus \(a+6f+12i=6\), forcing \(a=6,f=i=0,F=38\).
+
+Sixteen B corners plus one C corner fails: a convex C gives nonintegral \(F\); a reflex C gives \(F=36\), incompatible with all A points having 8 or 16 triangles.
+
+**CITED — the 38-tile possibility is already excluded from darkness** by the reviewed six-extra-tile enumeration. See [the review](<context>/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d7-review/review.md). The 40-tile profile has eight extra tiles and survives that cited exclusion.
+
+**PROVED — concrete 40-tile configuration.** Let \(K\) be the regular octagon centred at \(M=(0,0)\), with apothem 1 and side normals \(j\pi/4\). Put
+\[
+C_j=(\cos(j\pi/4),\sin(j\pi/4)),\qquad
+B_j^\pm=\sec(\pi/8)(\cos(j\pi/4\pm\pi/8),\sin(j\pi/4\pm\pi/8)).
+\]
+Its 16 triangles are \((M,C_j,B_j^\pm)\).
+
+Take the eight-triangle half-octagon
+\[
+H=\bigcup_{j=0}^{3}(M,C_j,B_j^\pm).
+\]
+Attach the full reflected octagon across \(x=1\), and another across \(y=1\). Their centres are
+\[
+S=(2,0),\qquad T=(0,2).
+\]
+Each attachment shares one full side with \(H\). The attached octagons are disjoint since their centre distance \(2\sqrt2\) exceeds their combined circumradii \(2\sec(\pi/8)\). The union is strictly simple and has a consistent reflection fold.
+
+Its B fans are:
+\[
+12\text{ of size }2,\quad1\text{ of size }3,\quad
+3\text{ of size }4,\quad1\text{ of size }1.
+\]
+Their charges total \(24-1-12+5=16\). Therefore \(W=17\).
+
+Every C point is transparent: \(C_0=(1,0)\) and \(C_2=(0,1)\) are interior four-triangle points; the other sixteen C points are flat. \(M\) is flat, and \(S,T\) are interior.
+
+**GUESSED — this pair is probably illuminated.** The construction establishes a geometric survivor of the charge argument, not a dark pair. It is a concrete eight-extra-tile case for a future test.
+
+**PROVED — extension to other right triangles.** Write their angles as
+\[
+(1,b,N/2)\pi/N,\qquad N=2h\ge8,\quad b=h-1.
+\]
+The same star argument supplies \(2N\) distinct B corners. If \(W=2N\), all corners are B and all A points are regular, so \(F\) is divisible by \(N\). Turning requires
+\[
+N(2N-2)=bF.
+\]
+Hence \(h-1\mid2N-2=4h-2\), which requires \(h-1\mid2\), impossible for \(h\ge4\). Thus \(W\ge2N+1\): **25** for \((1,5,6)\pi/12\), and **21** for \((1,4,5)\pi/10\).
+
+**PROVED — final bound for \((1,3,4)\pi/8\): \(W\ge17\). GUESSED — confidence: 97% in this bound and derivation; no 22-wall bound established.**

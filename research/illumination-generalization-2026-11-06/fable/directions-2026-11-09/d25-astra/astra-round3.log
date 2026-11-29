@@ -1,0 +1,250 @@
+OpenAI Codex v0.167.0
+--------
+workdir: .
+model: gpt-6.1-sol
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a1c80d-00da-7870-bdf0-e2166f95e3f3
+--------
+user
+# Round 3: attack a new idea
+
+Same rules: read-only, no searches, no file edits, under 900 words, mark
+each claim proved, cited, or guessed. Do mathematics: try to prove or kill.
+
+Read `.context/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d28-band-stabilization/idea.md`
+(band lemma and stabilization conjecture, about 80 lines).
+
+1. Check the band lemma. Is the proof complete (flat wall points, paths
+   through lattice points in the band, S or T on the line, direction after
+   exit)? Give a counterexample if it fails.
+2. Stabilization. Either prove a version (any threshold and period, even
+   astronomically large, as long as explicit in the skeleton), or give a
+   skeleton and a gap sequence where the lit/dark status provably is not
+   eventually periodic, or where the needed crossing numerators p are
+   unbounded. Natural tools: the horizontal multi-twist of the band's
+   cylinders (moduli D / (2 w_i)), Lemma H's resonance condition
+   L h / (w D) in Z from `d17-r3/r3.md`, cusp behaviour as D -> infinity.
+3. If stabilization fails as stated, what is the weakest statement that
+   still turns 20-wall minimality into a finite computation, and is it
+   plausible?
+
+End with one line: probability that a stabilization-type reduction is
+provable for W <= 20.
+
+codex
+I’ll read the band argument, check the path correspondence at the inserted strip, and separate any bound on path witnesses from eventual periodicity of lit/dark status.
+exec
+/bin/zsh -lc 'cat .context/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d28-band-stabilization/idea.md' in .
+ succeeded in 0ms:
+# Band stabilization: a route from "infinitely many rooms" to a finite check
+
+Coordinator's idea, 2026-11-10. Unreviewed.
+
+## Band lemma (elementary; proof sketch)
+
+Let P be an orthogonal lattice room, (S, T) a pair of lattice points, and
+y = c a horizontal lattice line that contains no vertex of P and is not the
+row of S or T. The line meets P in chords of widths w_1, ..., w_m. Let
+P[c, D] be P with a horizontal band of height D (D even) inserted at y = c:
+the part above the line moves up by D, the chords become D-tall rectangles.
+W, r, and parity classes are unchanged.
+
+Claim: if (S, T) is lit in P by a path pi whose segments cross y = c with
+primitive directions (q_j, p_j), p_j != 0, then (S, T) is lit in P[c, D] for
+every D divisible by M(pi) = 2 lcm(w_i) lcm(p_j).
+
+Reason: inside a chord rectangle of width w a segment of direction (q, p)
+reflects off the two vertical walls; unfolded, its horizontal displacement
+across the band is D q / p, which is a multiple of 2w, so it leaves the
+band at the same point and in the same direction as it entered. The band's
+vertical walls are straight continuations, so no corner lies in the band;
+reflections there are at flat wall points, which the lit definition allows.
+Above the band everything is translated by D. Vertical crossings (q = 0)
+survive for every D. The same holds for vertical bands.
+
+## Why it matters
+
+The lemma relates darkness on *different* closed SL(2,Z) orbits (different
+square-tiled surfaces), which no earlier step does. A room with W <= 20 has
+at most r + 2 distinct horizontal wall levels and r + 2 vertical ones. Add
+the rows and columns of S and T. A "skeleton" is the combinatorial type
+together with these levels; a room with its pair is a skeleton plus a
+vector of gap heights g and gap widths w. Finitely many skeletons exist for
+W <= 20. So:
+
+  Stabilization conjecture. For each skeleton there are an explicit
+  threshold G and period Q such that the lit/dark status of (P, S, T) is
+  unchanged when one gap above G changes by Q.
+
+Stabilization plus a finite computation on rooms with all gaps <= G + Q
+would prove the 20-wall statement. Dead end 5 ("no size bound reduces the
+conjecture to a finite check") assumed area as the size measure; gap
+vectors are a different one.
+
+## Where it can break
+
+- The lemma gives "lit at g => lit at g + k M(pi)". M(pi) depends on the
+  witness through lcm(p_j). Stabilization needs witnesses whose crossing
+  slopes have bounded numerators p, uniformly in the gap, or a different
+  argument.
+- Pairs with S or T inside a tall gap: choose the sub-band to remove so it
+  avoids their rows (a gap of height >= 3D contains a free sub-band of
+  height D). Shrinking needs lit-at-the-smaller-room witnesses with period
+  dividing D: same issue.
+- Changing a horizontal gap changes nothing about chord widths, but
+  changing a vertical gap changes chord widths, so the periods couple.
+- Dark side: the dark locus meets the real line {P[c, D] : D in R} in a
+  closed set; finiteness (EMM) holds on compact segments, but D -> infinity
+  is a cusp, where mass can escape.
+
+codex
+The band insertion preserves the path, including crossings at flat wall points. I also found a limitation of a fixed-period proof: a family of four-wall rectangles forces the primitive vertical component \(p\) of every joining path to grow without bound. All pairs in that family are still lit, so this defeats a uniform witness-period argument, not eventual periodicity of lit/dark status itself.
+codex
+**[Proved] The band lemma works within its stated scope. A uniform bound on the crossing numerators does not—even for rectangles. This does not refute periodicity of lit/dark status.**
+
+**1. Band lemma.**
+
+**[Proved]** Develop each chord of width \(w\) as the folded quotient of a horizontal line with period \(2w\). A crossing with primitive direction \((q,p)\) gains horizontal displacement
+\[
+\frac{Dq}{|p|}.
+\]
+For the proposed \(D\), this is divisible by \(2w\). Consequently, both the exit position and horizontal direction agree with the original crossing. The vertical direction also agrees. Repeating this replacement at every crossing reconstructs the original trajectory outside the band, with its upper portions translated.
+
+**[Proved]** A crossing at a chord endpoint requires comparing unfolded directional germs. The inserted traversal returns to the same phase modulo \(2w\), so the original vertical-wall reflection is preserved. The seam points are flat wall points: the hypothesis excluding vertices on \(y=c\) ensures that the extended walls remain straight there.
+
+**[Proved]** Intermediate lattice points in the inserted band cause no obstruction. None is a room vertex; boundary hits there are ordinary reflections.
+
+**[Proved]** The statement excludes \(S\) or \(T\) on the line, so their placement is not a gap in its proof. An extension works if points on the cut remain on the lower seam: insert a full traversal at an endpoint whenever its original path enters or leaves the translated upper portion.
+
+**[Proved]** In an orthogonal room, all segments have the same absolute primitive components \((|q|,|p|)\). Thus \(\operatorname{lcm}(|p_j|)=|p|\); different crossing numerators are unnecessary.
+
+**2. Unbounded necessary numerators.**
+
+**[Proved]** Consider the fixed skeleton
+\[
+P_D=[0,6]\times[0,3D],\qquad
+S_D=(2,D),\quad T_D=(4,2D),
+\]
+with \(D=2^j,\ j\ge2\). Its horizontal gaps are \(2,2,2\); its vertical gaps are \(D,D,D\). Both endpoints belong to class A.
+
+Every billiard path unfolds to a segment whose displacement is
+\[
+(a,b)=\bigl(\pm4-2+12m,\;D(\pm2-1+6n)\bigr).
+\]
+Here \(v_2(a)=1\) and \(v_2(b)=j\). Writing \((a,b)=g(q,p)\) primitively therefore gives
+\[
+2^{j-1}\mid p,\qquad |p|\ge D/2.
+\]
+Every path crosses any horizontal line strictly between the endpoint rows. Thus its crossing numerator is necessarily unbounded.
+
+**[Proved]** The direct segment has primitive direction \((1,D/2)\), so the bound is attained. Every room-pair is lit.
+
+**[Proved]** This disproves a skeleton-uniform numerator bound, even with fixed chord width. It also prevents obtaining one fixed period \(Q\) solely by selecting band-compatible witnesses: compatibility requires \(p\mid Q\), impossible eventually here.
+
+**[Proved]** Three gaps vary together in this example. It does not disprove a numerator bound depending on the other fixed gaps, nor eventual periodicity itself.
+
+**3. A restricted stabilization theorem.**
+
+**[Proved, using d17’s unfolding construction]** For Lemma H’s channel-and-door configuration, fix \(L,w,h>0\) and vary the channel distance \(D\). Every pair is lit once
+\[
+D>Lh/w.
+\]
+
+Indeed, write \(Lh/(wD)=m/n\) in lowest terms. Above that threshold, \(n\ge2\). The candidate door-crossing numerators form a coset with spacing
+\[
+2wD/n\le wD,
+\]
+while the valid open window has length \(w(D+h)>wD\). Therefore a candidate lies strictly inside the door. This gives explicit eventual constancy with
+\[
+G=\lfloor Lh/w\rfloor+1,\qquad Q=2
+\]
+when preserving parity.
+
+**[Proved]** This threshold depends on other metric parameters. It supplies no skeleton-uniform \(G\) when those parameters also vary.
+
+**[Proved]** The band propagation property alone cannot imply eventual periodicity. Abstractly, let “lit” mean “composite”: each lit integer \(n\) remains lit along \(n+kn\). Nevertheless, this status is not eventually periodic. For any proposed period \(Q\), choose a sufficiently large prime \(p\); then \(p\) and \(p(1+Q)\) have different status and the same residue modulo \(Q\). This is a logical counterexample, not a geometric one.
+
+**4. Weakest useful replacement.**
+
+**[Guessed]** Seek an explicit bound \(B\) such that every minimal-area dark room-pair with \(W\le20\) has every skeleton gap at most \(B\). This requires neither periodicity nor bounded witness slopes. A sufficient compression theorem would turn any larger-gap dark counterexample into a smaller-area dark counterexample.
+
+**[Proved]** Gap bounds are still area bounds. For \(r\le8\), adding endpoint rows and columns leaves at most \(r+3\le11\) gaps per axis. Hence a bound \(B\) gives area at most \(121B^2\). Changing the size parameter does not remove the original finiteness obstacle.
+
+**[Guessed] Probability that a stabilization-type reduction is provable for \(W\le20\): 5%.**
+tokens used
+241,507
+**[Proved] The band lemma works within its stated scope. A uniform bound on the crossing numerators does not—even for rectangles. This does not refute periodicity of lit/dark status.**
+
+**1. Band lemma.**
+
+**[Proved]** Develop each chord of width \(w\) as the folded quotient of a horizontal line with period \(2w\). A crossing with primitive direction \((q,p)\) gains horizontal displacement
+\[
+\frac{Dq}{|p|}.
+\]
+For the proposed \(D\), this is divisible by \(2w\). Consequently, both the exit position and horizontal direction agree with the original crossing. The vertical direction also agrees. Repeating this replacement at every crossing reconstructs the original trajectory outside the band, with its upper portions translated.
+
+**[Proved]** A crossing at a chord endpoint requires comparing unfolded directional germs. The inserted traversal returns to the same phase modulo \(2w\), so the original vertical-wall reflection is preserved. The seam points are flat wall points: the hypothesis excluding vertices on \(y=c\) ensures that the extended walls remain straight there.
+
+**[Proved]** Intermediate lattice points in the inserted band cause no obstruction. None is a room vertex; boundary hits there are ordinary reflections.
+
+**[Proved]** The statement excludes \(S\) or \(T\) on the line, so their placement is not a gap in its proof. An extension works if points on the cut remain on the lower seam: insert a full traversal at an endpoint whenever its original path enters or leaves the translated upper portion.
+
+**[Proved]** In an orthogonal room, all segments have the same absolute primitive components \((|q|,|p|)\). Thus \(\operatorname{lcm}(|p_j|)=|p|\); different crossing numerators are unnecessary.
+
+**2. Unbounded necessary numerators.**
+
+**[Proved]** Consider the fixed skeleton
+\[
+P_D=[0,6]\times[0,3D],\qquad
+S_D=(2,D),\quad T_D=(4,2D),
+\]
+with \(D=2^j,\ j\ge2\). Its horizontal gaps are \(2,2,2\); its vertical gaps are \(D,D,D\). Both endpoints belong to class A.
+
+Every billiard path unfolds to a segment whose displacement is
+\[
+(a,b)=\bigl(\pm4-2+12m,\;D(\pm2-1+6n)\bigr).
+\]
+Here \(v_2(a)=1\) and \(v_2(b)=j\). Writing \((a,b)=g(q,p)\) primitively therefore gives
+\[
+2^{j-1}\mid p,\qquad |p|\ge D/2.
+\]
+Every path crosses any horizontal line strictly between the endpoint rows. Thus its crossing numerator is necessarily unbounded.
+
+**[Proved]** The direct segment has primitive direction \((1,D/2)\), so the bound is attained. Every room-pair is lit.
+
+**[Proved]** This disproves a skeleton-uniform numerator bound, even with fixed chord width. It also prevents obtaining one fixed period \(Q\) solely by selecting band-compatible witnesses: compatibility requires \(p\mid Q\), impossible eventually here.
+
+**[Proved]** Three gaps vary together in this example. It does not disprove a numerator bound depending on the other fixed gaps, nor eventual periodicity itself.
+
+**3. A restricted stabilization theorem.**
+
+**[Proved, using d17’s unfolding construction]** For Lemma H’s channel-and-door configuration, fix \(L,w,h>0\) and vary the channel distance \(D\). Every pair is lit once
+\[
+D>Lh/w.
+\]
+
+Indeed, write \(Lh/(wD)=m/n\) in lowest terms. Above that threshold, \(n\ge2\). The candidate door-crossing numerators form a coset with spacing
+\[
+2wD/n\le wD,
+\]
+while the valid open window has length \(w(D+h)>wD\). Therefore a candidate lies strictly inside the door. This gives explicit eventual constancy with
+\[
+G=\lfloor Lh/w\rfloor+1,\qquad Q=2
+\]
+when preserving parity.
+
+**[Proved]** This threshold depends on other metric parameters. It supplies no skeleton-uniform \(G\) when those parameters also vary.
+
+**[Proved]** The band propagation property alone cannot imply eventual periodicity. Abstractly, let “lit” mean “composite”: each lit integer \(n\) remains lit along \(n+kn\). Nevertheless, this status is not eventually periodic. For any proposed period \(Q\), choose a sufficiently large prime \(p\); then \(p\) and \(p(1+Q)\) have different status and the same residue modulo \(Q\). This is a logical counterexample, not a geometric one.
+
+**4. Weakest useful replacement.**
+
+**[Guessed]** Seek an explicit bound \(B\) such that every minimal-area dark room-pair with \(W\le20\) has every skeleton gap at most \(B\). This requires neither periodicity nor bounded witness slopes. A sufficient compression theorem would turn any larger-gap dark counterexample into a smaller-area dark counterexample.
+
+**[Proved]** Gap bounds are still area bounds. For \(r\le8\), adding endpoint rows and columns leaves at most \(r+3\le11\) gaps per axis. Hence a bound \(B\) gives area at most \(121B^2\). Changing the size parameter does not remove the original finiteness obstacle.
+
+**[Guessed] Probability that a stabilization-type reduction is provable for \(W\le20\): 5%.**

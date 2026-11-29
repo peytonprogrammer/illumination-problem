@@ -1,0 +1,2239 @@
+OpenAI Codex v0.167.1
+--------
+workdir: .
+model: gpt-6.1-sol
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a1cf04-2c73-7631-b72c-31689c24c237
+--------
+user
+# d37 brief: visibility-to-certificate (follow-up to d35 and d36)
+
+Daniel approved one round, budget about 100k tokens. Theory only: no room,
+ray, direction, or reflection-word discovery searches. Read-only checks on
+the 22-wall room and P6 are allowed (cap: under 5 CPU minutes total).
+
+## Task
+
+Attack the step you named in d36 section 4, the one that decides the
+target:
+
+For an orthogonal lattice room with r <= 8 (W <= 20) and interior marks
+S, T: if T is not illuminated from S, then some certificate exists, i.e.
+a separating parity factor (common or per-class) or a rigid factor that
+separates the pair.
+
+Equivalently, the lit side: no separating certificate implies a legal
+trajectory from S to T.
+
+Your d35 reduction applies: the SL(2,Z) orbit of the marked square-tiled
+surface is finite, and illumination becomes finitely many horizontal
+visibility tests. The obstacle you named: partition closure combines
+different monodromy words, but a trajectory keeps one direction.
+
+## Ideas worth testing (pick, combine, or discard)
+
+- Work direction by direction: for one primitive direction, the
+  horizontal cylinder decomposition of the sheared surface decides
+  visibility exactly. Characterize "no cylinder through both lifts" and
+  ask whether, over all directions in one class, that forces a quotient.
+- Use r <= 8: the bound on cone points limits how many cylinders can be
+  blocked in each direction. The d25 counting lemma (path components
+  p_d <= 4r + 4) may combine with the orbit's finiteness here.
+- Use the d36 area bound (area <= 5r for a one-class separating quotient)
+  and Theorem R (`d30-rigidity-proof/rigidity.md`) to restrict shape.
+- If the full statement is out of reach, prove a named special case
+  (for example, rooms whose SL(2,Z) orbit has one cusp, or r <= 5), or
+  produce a concrete obstruction: an abstract configuration consistent
+  with r <= 8 where visibility fails with no certificate.
+
+## Deliverables
+
+1. Proof, conditional proof with one named hypothesis, special case, or
+   obstruction. Tag every claim PROVED / CITED / GUESSED.
+2. Check on the 22-wall room and P6: the argument must produce their
+   staircase certificates, and must not "prove" them lit.
+3. Updated probability for the whole programme and the single next step.
+
+State: `STATE.md`. Your replies: `d35-aw-torus/astra.md`,
+`d36-amalgamation/astra.md`. Write to the -o file.
+
+codex
+I’ll formulate the direction-by-direction visibility test precisely, then look for a condition that turns failure of visibility into a quotient. I’ll also check that the argument recovers the staircase certificates for both named dark rooms.
+
+exec
+/bin/zsh -lc 'ls -la .context/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d37*' in .
+ succeeded in 0ms:
+total 16
+drwxr-xr-x@  4 ddwang  staff   128 Nov 12 14:08 .
+drwxr-xr-x@ 49 ddwang  staff  1568 Nov 12 14:08 ..
+-rw-r--r--@  1 ddwang  staff  2943 Nov 12 14:08 astra.log
+-rw-r--r--@  1 ddwang  staff  2387 Nov 12 14:08 brief.md
+
+exec
+/bin/zsh -lc 'cat .context/illumination-generalization-2026-11-06/fable/directions-2026-11-09/STATE.md' in .
+ succeeded in 0ms:
+# State of the problem: 22-wall minimality
+
+Last updated: 2026-11-12. Start here. Details and every decision are in
+`coordinator-log.md` in this directory. Research led by Peyton; this
+directory holds the coordinator's 2026-11-09 to 2026-11-11 programme.
+
+## Target
+
+The minimum wall count of a strictly simple room on the square lattice
+(axis-parallel and 45-degree walls) with a dark pair of interior points is
+22. A 22-wall orthogonal room with exactly one dark pair is known. Daniel
+set this scope on 2026-11-09; general polygons are out of scope.
+
+Status: **conjecture**. The orthogonal case (W <= 20, so r <= 8 reflex
+corners) is the core.
+
+## Proved (AI-reviewed, not refereed)
+
+| Result | Where |
+| --- | --- |
+| Every pair is lit in rooms with at most 8 walls, any real side lengths. | `d15-small-r/`, `d15-review/` |
+| In a lattice room, all rational pairs lit implies all real pairs lit. | `d16-real-to-rational/`, `d16-review/` |
+| Rooms with k <= 6 transparent points and W <= 21 are lit (computer-assisted). | `preprints/restricted-minimum-k6/` |
+| No common parity factor separates interior pairs at r <= 8. Per-class and rigid factors stay open. | `d2-review/` |
+| Triangle bounds: (1,2,5) exact 32; 30-60-90 exact 27; 45-45-90 at least 22. | `d7-review/` |
+| Full families over a whole base stratum contain no dark room pair. | `d19-23-review/` |
+
+## Proved, not yet reviewed
+
+- Band lemma: inserting a row of height a multiple of 2 L p / gcd(q, 2L)
+  preserves a lighting path (`d28-band-stabilization/`; Astra confirmed).
+- Covering certificates prove whole one-row families lit (`d28`).
+- Theorem R: a run 3 or more rows tall admits no parity factor (`d30`).
+- One-parameter families satisfy the integrality constraints of Theorem X
+  (`d24-one-parameter/`).
+- Wall formula for glued rooms: W(P) = d (W(R) - 4) + 4 + 2 n3 (`d31`).
+
+## Computed
+
+- Census: no dark pair at W <= 21 among all rooms of area <= 20
+  (945 million rooms); W <= 24 at area <= 19 has only the known room (`d9`,
+  `d29`). Diagonal census to 32 half-tiles (`d11`).
+- Adversarial search: about 892,000 rooms to area 900, no dark room at
+  W <= 20 (`d26`).
+- Smallest dark room with a run, glued-copy class: W = 28, unique (`d30`,
+  `d31`).
+
+## General polygons (2026-11-12)
+
+- Wall formula for any rational fold base: n = 2 + d (k - 2) minus the
+  regular points over vertices with p_i = 1 (Astra, `d32-fold-minimum/`).
+- Apisa-Wright Thm 3.6 (read at source): off torus covers, dark pairs fold
+  to one point of Q_min or are periodic points. Lattice rooms are torus
+  covers, so the square-lattice core is untouched.
+- Weak spots below 22: (1,3,4) pi/8 triangle, proved W >= 17; finite (F <= 50); no dark room at W <= 19 (`d34`), W = 20, 21 open; earlier: no dark room
+  to k = 8 extra tiles; (1,4,5) pi/10, proved W >= 21, no dark room to
+  k = 10 (`d33-134-rooms/`).
+
+## The open core
+
+Plain statement: on the square grid, the d2 audit excludes one fold type at
+W <= 20: a common parity factor that separates the pair. It doesn't exclude
+per-class factors (a different factor in each direction class) or general
+rigid factors (`d2-review/review.md`, lines 57-84; corrected 2026-11-12).
+Every dark room ever found comes from a fold. Off the lattices,
+Apisa-Wright Thm 3.6 proves "dark implies fold"; it excludes torus covers,
+which is exactly our case.
+
+Why AW fails here (Astra, `d35-aw-torus/`): its proof needs a finite set
+of periodic points and shortest saddle connections. On a torus cover,
+rational points are dense, so that input is empty. The finite replacement
+is the SL(2,Z) orbit of the marked square-tiled surface, which turns
+illumination into finitely many horizontal visibility tests. The missing
+step is compatibility across directions. First lemma to try,
+**per-class amalgamation**: if each class partition B_b, B_c, B_d
+separates the pair, so does B_* = B_b v B_c v B_d. Pure combinatorics
+can't prove it (12|34 against 13|24 is a counterexample), so it needs the
+geometry. Astra's estimate: 35% that this programme yields "dark implies
+a separating parity factor" at r <= 8.
+
+d36 (`d36-amalgamation/`, unreviewed): amalgamation is proved when the
+class quotients are Galois (not the case for the known dark rooms). A
+one-class separating quotient forces area <= 5r, so any amalgamation
+counterexample at r <= 8 has area 21 to 40: a finite check, not yet run.
+The hard step is still open: turning "B_x identifies a lift pair" into an
+actual ray in class x.
+
+Every route reduces to the **lit side of the same-fibre conjecture**: a
+pair with no separating factor cover is lit. Equivalently, an
+SL(2,Z)-orbit classification of square-tiled surfaces with two marked
+points. No published theorem covers it (`d27-free-group-lit/`).
+
+The most concrete reduction: **rigidity** (a pair is lit whenever two
+identical adjacent rows or columns avoid it) at W <= 20 would confine
+counterexamples to an 11 x 11 box. It holds for every known dark room below
+28 walls and fails at 28.
+
+## Dead ends (don't repeat without a new idea)
+
+Bounded reflections; Lemma H via monodromy groups; finite-blocking theorems
+(lattice rooms are torus covers); EMM finiteness (ineffective); enumeration
+by area; twisting one-parameter families; band stabilization with bounded
+periods; rigidity without the wall bound; counting and rank bounds from the
+Astra exchange (`d25-astra/`).
+
+## If you resume
+
+Bring a new idea for the lit side, then test it first against P6 (`d30`)
+and the 22-wall room. Searches need Daniel's approval and caps.
+
+exec
+/bin/zsh -lc "ls -la .context/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d25-astra; sed -n '1,270p' .context/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d6-hurwitz-census/hurwitz.py" in .
+exec
+/bin/zsh -lc 'cat .context/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d36-amalgamation/astra.md' in .
+ succeeded in 0ms:
+**PROVED — conditional result.** Amalgamation holds under the extra hypothesis **Galois canonical class covers**: every map
+\[
+\phi_x:DP\longrightarrow N_x=DP/B_x,\qquad x=b,c,d,
+\]
+is Galois, allowing the identity map. This holds for every \(r\), not only \(r\le8\).
+
+**PROVED — additional finite reduction.** If the room’s corners occupy at least three parity classes, any one-class separating quotient forces
+\[
+\boxed{\operatorname{area}(P)\le5r.}
+\]
+This includes normalized presentations. Thus a normalized counterexample to amalgamation at \(r\le8\) has at most 40 cells.
+
+**1. PROVED — the conditional theorem.**
+
+Let \(\iota\) be the seam reflection of \(DP\), and \(C=\operatorname{Fix}(\iota)\). All cone points lie on \(C\).
+
+Every deck transformation \(j\) of \(DP\to PC\) preserves the metric and permutes the cone points. Uniformize \(DP\) as a Riemann sphere. Both \(C\) and \(j(C)\) are generalized circles containing all cone points, of which there are at least four. Distinct generalized circles intersect in at most two points, so \(j(C)=C\). Hence
+\[
+j\iota j^{-1}=\iota.
+\]
+Therefore every deck transformation descends to a Euclidean symmetry of \(P\).
+
+Because it lies over the identity of
+\[
+PC=\mathbb R^2/\langle2\mathbb Z^2,-I\rangle,
+\]
+the descended symmetry has form
+\[
+z\mapsto\pm z+2v
+\quad\text{or}\quad
+z\mapsto\pm\bar z+2v,\qquad v\in\mathbb Z[i].
+\]
+Boundedness excludes translations and glide reflections. The remaining possibilities are a half-turn about an integer point, horizontal reflection in an integer line, and vertical reflection in an integer line. Distinct parallel axes or distinct half-turn centres would generate a translation. Consequently
+\[
+\boxed{\operatorname{Deck}(DP/PC)\le V_4.}
+\]
+
+**PROVED — different canonical double covers cannot occur for two different classes when there are two interior lattice marks.** This supplies a detailed proof of the exclusion stated in d10, Proposition R6.
+
+Suppose two distinct classes \(x,y\) have different canonical double covers. Their involutions generate \(V_4\). Thus \(P\) has horizontal and vertical symmetry axes meeting at an integer point \(O\), together with the half-turn about \(O\).
+
+The half-turn acting on the closed disc has a fixed point, necessarily \(O\). Strict simplicity prevents \(O\) from lying on an invariant boundary sector, so \(O\) is interior. The four unit cells around \(O\) are present. Write \(o=O\bmod2\).
+
+Every transparent class-\(x\) point must be fixed by the corresponding deck involution: its local degree is two because the quotient has no regular point over \(x\). The same holds for \(y\).
+
+The half-turn fixes only the two lifts of \(O\). A deck involution descending to horizontal reflection exchanges front and back, so its fixed points lie on the boundary along the horizontal axis. The vertical case is analogous. Thus no involution fixes a lattice point diagonal to \(o\).
+
+There are only three possible class assignments:
+
+- Class \(o\) must use the half-turn, since \(O\) is regular.
+- Class \(o+(1,0)\) must use horizontal reflection. The east and west central midpoints have fan size two or four by symmetry. They must be fixed, hence boundary points and flat.
+- Class \(o+(0,1)\) similarly forces the north and south midpoints to be flat.
+
+If both adjacent classes occur, all four midpoints are flat.
+
+If class \(o\) and the horizontally adjacent class occur, the east and west midpoints are flat. Were the north midpoint interior, symmetry would make \(O+(0,2)\) regular. It has class \(o\), but the half-turn does not fix it—a contradiction. Thus the north and south midpoints are also flat. The vertical case is identical.
+
+All eight outer edges of the central \(2\times2\) block are therefore walls. Connectivity forces \(P\) to equal that block, which has only one interior lattice point. Contradiction.
+
+**PROVED — conclude amalgamation.** Under the Galois hypothesis, each \(B_x\) is the orbit partition of a subgroup \(H_x\le\operatorname{Deck}(DP/PC)\). Incomparable subgroups of \(V_4\) must be different order-two subgroups. The preceding exclusion rules that out for different canonical classes.
+
+Therefore \(B_b,B_c,B_d\) form a chain. Their join is one of them, and hence separates whenever all three separate. No reflex bound was used. \(\square\)
+
+**2. PROVED — the finite area bound.**
+
+Let \(N=DP/B_x\) be a separating class quotient, with
+\[
+\delta=\deg(DP\to N),\qquad d=\deg(N\to PC),\qquad n=\delta d.
+\]
+The target is a sphere by Riemann–Hurwitz. Its cone angles are \(\pi,2\pi,3\pi\). If it has \(z\) zeros and \(p\) poles, Gauss–Bonnet gives \(p=z+4\).
+
+For each base class \(j\), put
+\[
+w_j=p_j+3z_j.
+\]
+The remaining cycles have length two, so
+\[
+w_j\equiv d\pmod2,\qquad \sum_jw_j=4z+4.
+\]
+At the certified class, \(w_x=d\).
+
+Suppose source corners occupy at least three parity classes. Their images are singular: neither \(\pi\) nor \(3\pi\) can cover a regular \(2\pi\) point with integer degree. Thus target singularities occupy at least three classes.
+
+If \(d\) is odd, all three off-\(x\) weights are positive odd integers. If \(d\) is even, at least two off-\(x\) weights are positive even integers. Consequently
+\[
+d\le
+\begin{cases}
+4z+1,&d\text{ odd},\\
+4z,&d\text{ even}.
+\end{cases}
+\]
+If \(z=0\), this forces \(d=1\), the unit pillowcase, which cannot separate same-class marks. Hence \(z\ge1\).
+
+Each target zero has \(\delta\) unramified zero preimages, giving \(\delta z\le r\) and \(\delta\le r\). Therefore
+\[
+\boxed{n\le\delta(4z+1)\le4r+\delta\le5r.}
+\]
+
+**PROVED — normalization suffices for the corner-class hypothesis.** Gcd-one horizontal lengths supply an odd horizontal wall, hence a horizontally adjacent pair of corner classes. Gcd-one vertical lengths supply a vertically adjacent pair. One two-element set cannot contain both pairs.
+
+**CITED — computational consequence.** d9 reports no dark pair at \(r\le8\) through area 20. Since three per-class certificates imply darkness, this and the new bound exclude normalized amalgamation counterexamples at \(r\le4\). At \(5\le r\le8\), a normalized counterexample must have
+\[
+21\le n\le5r\le40.
+\]
+The census was not replayed. This does not bound arbitrary dark rooms lacking per-class certificates.
+
+**3. PROVED — checks on the two named rooms.**
+
+Use class offsets \(b=(1,0),c=(1,1),d=(0,1)\) relative to the marks.
+
+| Room | \(B_b\) | \(B_c\) | \(B_d\) | \(B_*\) |
+|---|---|---|---|---|
+| 22-wall room | Staircase quotient, degree 3 | Identity | Same staircase quotient | Same staircase quotient |
+| P6 | Staircase quotient, degree 4 | Same | Same | Same |
+
+For both rooms, every listed partition separates **all four endpoint lift pairs**.
+
+The common five-sheet target has monodromy types
+\[
+a:(2,2,1),\qquad b,c,d:(3,1,1).
+\]
+Both source lifts map to one regular A point of the staircase double; both target lifts map to the other.
+
+For the 22-wall room, indexing its cells lexicographically, the nonidentity blocks are
+\[
+\{0,1,14\},\{2,5,13\},\{3,4,12\},\{6,9,11\},\{7,8,10\}.
+\]
+For P6, indexing lexicographically after subtracting \(S=(1,0)\), they are
+\[
+\{0,1,2,19\},\{3,6,7,17\},\{4,5,8,18\},
+\{9,12,13,15\},\{10,11,14,16\}.
+\]
+
+The degree-three cover has a pole fibre with local degrees \((2,1)\); P6 has one with \((2,1,1)\). Thus both staircase covers are **non-Galois**. They satisfy amalgamation outside the conditional hypothesis.
+
+Two implementations reproduced these partitions: the existing canonical-closure code and an independent construction from cell-edge involutions. The latter also verified invariance under room involutions and found trivial deck groups for both full pillowcase covers. Timed check sections totalled approximately 0.0024 CPU seconds, excluding imports. No optical discovery search was run.
+
+**4. PROVED — what remains.**
+
+Unrestricted amalgamation would establish only
+\[
+\text{three separating class quotients}
+\Longrightarrow
+\text{one separating parity quotient}.
+\]
+The separate visibility-to-certificate implication remains unproved:
+\[
+B_x\text{ identifies an endpoint lift pair}
+\Longrightarrow
+\text{a legal trajectory of direction class }x.
+\]
+General rigid-factor certificates must also be excluded or incorporated. The difficulty remains that partition closure combines different monodromy words, while a trajectory must retain one direction.
+
+**GUESSED — verdict.** The unrestricted \(r\le8\) lemma remains unresolved. The Galois case is settled, and the normalized per-class obstruction is now confined to area at most 40. These are concrete reductions, but they do not supply directional coherence. My probability for the whole programme remains **35%**.
+ succeeded in 28ms:
+total 2368
+drwxr-xr-x@ 11 ddwang  staff      352 Nov 10 22:54 .
+drwxr-xr-x@ 49 ddwang  staff     1568 Nov 12 14:08 ..
+-rw-r--r--@  1 ddwang  staff  1120977 Nov 10 16:44 astra-round1.log
+-rw-r--r--@  1 ddwang  staff     6152 Nov 10 16:44 astra-round1.md
+-rw-r--r--@  1 ddwang  staff    31008 Nov 10 16:53 astra-round2.log
+-rw-r--r--@  1 ddwang  staff     4544 Nov 10 16:53 astra-round2.md
+-rw-r--r--@  1 ddwang  staff    15160 Nov 10 22:54 astra-round3.log
+-rw-r--r--@  1 ddwang  staff     4829 Nov 10 22:54 astra-round3.md
+-rw-r--r--@  1 ddwang  staff     6155 Nov 10 16:40 brief-round1.md
+-rw-r--r--@  1 ddwang  staff     3790 Nov 10 16:46 brief-round2.md
+-rw-r--r--@  1 ddwang  staff     1294 Nov 10 22:44 brief-round3.md
+"""Exact Hurwitz-orbit light decider for pillowcase covers given by permutation 4-tuples.
+
+Conventions (all exact integer arithmetic)
+------------------------------------------
+* A permutation is a tuple p with p[i] = image of sheet i.
+* Products act on the RIGHT: mul(p, q) applies p first, then q.  This is the same
+  convention as d4_monodromy.mul.  Loops are concatenated left to right, and the
+  monodromy of a loop product is the product of monodromies in the same order.
+* A cover is a tuple t = (t0, t1, t2, t3) of corner monodromies of a GEOMETRIC basis
+  (disjoint tails from a base point, in cyclic order) with t0 t1 t2 t3 = 1.
+  Corner names are carried in `labels`; corner 'a' starts at position 0.
+* Cycles of t_x are the points of Q over corner x; cycle length 1, 2, 3 = cone angle
+  pi, 2 pi, 3 pi (pole, regular point, simple zero).
+* Points of Q over 'a' carry fixed integer IDs.  `pt[i]` is the ID of the point over
+  'a' whose cycle contains sheet i in the current basis.
+
+Hurwitz moves (Artin action on the free group, base point fixed)
+-----------------------------------------------------------------
+  s_i      : (t_i, t_{i+1}) -> (t_i t_{i+1} t_i^-1, t_i)
+  s_i^-1   : (t_i, t_{i+1}) -> (t_{i+1}, t_{i+1}^-1 t_i t_{i+1})
+The new loop around a moved puncture is w * (old loop) * w^-1 for an explicit word w.
+If the old loop's point P has cycle C, the new cycle of P is C^(m(w)^-1): the sheet x
+is in the new cycle iff the lift of w from x ends in C.  Writing the new monodromy as
+k^-1 g k (apply k^-1, g, k), the cycle map is C -> k(C), so pt' = pt o k^-1.
+
+Pure mapping classes of the 4-punctured sphere are generated (up to the simultaneous
+conjugation that the sphere relation and the full twist induce) by s_0^2 and s_1^2;
+s_2^2 is the same mapping class as s_0^2 on the sphere and is used only as a check.
+
+Arcs
+----
+In a geometric basis, the tails to 'a' (position 0) and to the corner x at position j
+form a simple arc a -> x.  The lift through sheet i joins the 'a'-point pt[i] and the
+x-point = cycle of t_j containing i.  Every isotopy class of simple arcs from 'a' to
+another corner is the tail arc of some basis in the pure-braid orbit (PMod(S_{0,4})
+= level-2 group acts transitively on each of the three slope parity classes).
+
+Light rule
+----------
+A straight path may pass through a vertex only if it is a 2-cycle.  The marked 2-cycle
+points sigma, tau over 'a' are connected along an arc iff they lie in one component of
+the subgraph induced on the 2-cycle vertices (that component is a path or a cycle).
+LIT iff connected for some basis in the orbit and some of the three arcs.
+"""
+from collections import deque
+
+
+# ---------------------------------------------------------------- permutations
+
+def mul(p, q):
+    return tuple(q[i] for i in p)
+
+
+def inv(p):
+    r = [0] * len(p)
+    for i, j in enumerate(p):
+        r[j] = i
+    return tuple(r)
+
+
+def ident(n):
+    return tuple(range(n))
+
+
+def cycles(p):
+    seen = [False] * len(p)
+    out = []
+    for i in range(len(p)):
+        if seen[i]:
+            continue
+        c, j = [], i
+        while not seen[j]:
+            seen[j] = True
+            c.append(j)
+            j = p[j]
+        out.append(c)
+    return out
+
+
+def cycle_type(p):
+    return sorted((len(c) for c in cycles(p)), reverse=True)
+
+
+def cycle_index(p):
+    """cid[i] = index of the cycle containing i; also the list of cycle lengths."""
+    cid = [-1] * len(p)
+    lens = []
+    for k, c in enumerate(cycles(p)):
+        for x in c:
+            cid[x] = k
+        lens.append(len(c))
+    return cid, lens
+
+
+def conj_by(g, k):
+    """k^-1 g k with right-action products, i.e. the permutation k o g o k^-1."""
+    r = [0] * len(g)
+    for i in range(len(g)):
+        r[k[i]] = k[g[i]]
+    return tuple(r)
+
+
+def index_of(p):
+    return len(p) - len(cycles(p))
+
+
+def is_transitive(gens, n):
+    seen = {0}
+    q = [0]
+    for x in q:
+        for g in gens:
+            y = g[x]
+            if y not in seen:
+                seen.add(y)
+                q.append(y)
+    return len(seen) == n
+
+
+# ---------------------------------------------------------------- Hurwitz moves
+
+def move(t, labels, pt, i, sign):
+    """Apply s_i (sign=+1) or s_i^-1 (sign=-1). Returns (t', labels', pt')."""
+    t = list(t)
+    labels = list(labels)
+    a, b = t[i], t[i + 1]
+    if sign > 0:
+        k = inv(a)                      # new_i = k^-1 b k = a b a^-1
+        t[i], t[i + 1] = conj_by(b, k), a
+        moved = labels[i + 1]           # puncture moving from i+1 to i gets conjugated
+        labels[i], labels[i + 1] = labels[i + 1], labels[i]
+    else:
+        k = b                           # new_{i+1} = k^-1 a k = b^-1 a b
+        t[i], t[i + 1] = b, conj_by(a, k)
+        moved = labels[i]
+        labels[i], labels[i + 1] = labels[i + 1], labels[i]
+    if moved == 'a' and pt is not None:
+        kinv = inv(k)
+        pt = tuple(pt[kinv[x]] for x in range(len(pt)))   # pt' = pt o k^-1
+    return tuple(t), tuple(labels), pt
+
+
+def pure_move(t, labels, pt, i, sign):
+    """s_i^2 or s_i^-2."""
+    t, labels, pt = move(t, labels, pt, i, sign)
+    return move(t, labels, pt, i, sign)
+
+
+PURE_GENS = [(0, 1), (0, -1), (1, 1), (1, -1)]
+PURE_GENS_WITH_S2 = PURE_GENS + [(2, 1), (2, -1)]
+
+
+# ---------------------------------------------------------------- canonical forms
+
+def _relabel(t, root):
+    """BFS labelling from root using t0, t1, t2 (t3 = (t0 t1 t2)^-1 is implied)."""
+    n = len(t[0])
+    lab = [-1] * n
+    order = [root]
+    lab[root] = 0
+    for x in order:
+        for g in t[:3]:
+            y = g[x]
+            if lab[y] < 0:
+                lab[y] = len(order)
+                order.append(y)
+    if len(order) != n:
+        return None, None
+    return lab, order
+
+
+def _encode(t, lab, order, pt):
+    enc = []
+    for s in order:
+        enc.append(lab[t[0][s]])
+        enc.append(lab[t[1][s]])
+        enc.append(lab[t[2][s]])
+        if pt is not None:
+            enc.append(pt[s])
+    return tuple(enc)
+
+
+def canon_plain(t, want_map=False):
+    """Canonical form of a transitive tuple under simultaneous conjugation."""
+    best, best_lab = None, None
+    for r in range(len(t[0])):
+        lab, order = _relabel(t, r)
+        e = _encode(t, lab, order, None)
+        if best is None or e < best:
+            best, best_lab = e, [lab]
+        elif e == best:
+            best_lab.append(lab)
+    return (best, best_lab) if want_map else best
+
+
+def canon_marked(t, pt, roots):
+    """Canonical form of (tuple, point IDs over 'a'); roots = the sheets of point ID 0."""
+    best = None
+    for r in roots:
+        lab, order = _relabel(t, r)
+        e = _encode(t, lab, order, pt)
+        if best is None or e < best:
+            best = e
+    return best
+
+
+def decode(enc, n, marked):
+    w = 4 if marked else 3
+    t0 = tuple(enc[w * i] for i in range(n))
+    t1 = tuple(enc[w * i + 1] for i in range(n))
+    t2 = tuple(enc[w * i + 2] for i in range(n))
+    t3 = inv(mul(mul(t0, t1), t2))
+    pt = tuple(enc[w * i + 3] for i in range(n)) if marked else None
+    return (t0, t1, t2, t3), pt
+
+
+# ---------------------------------------------------------------- light
+
+def arc_components(ta, pt, plen, tx):
+    """For the tail arc a -> x: connected pairs of 2-cycle 'a'-points in the subgraph
+    induced on 2-cycle vertices. Returns a list of frozensets of point IDs (size >= 2)."""
+    cid, lens = cycle_index(tx)
+    parent = {}
+
+    def find(u):
+        while parent.setdefault(u, u) != u:
+            parent[u] = parent[parent[u]]
+            u = parent[u]
+        return u
+
+    for i in range(len(ta)):
+        P = pt[i]
+        if P < 0 or plen[P] != 2:
+            continue
+        find(('a', P))
+        if lens[cid[i]] == 2:
+            ru, rv = find(('a', P)), find(('x', cid[i]))
+            if ru != rv:
+                parent[ru] = rv
+    comp = {}
+    for u in list(parent):
+        if u[0] == 'a':
+            comp.setdefault(find(u), set()).add(u[1])
+    return [frozenset(c) for c in comp.values() if len(c) > 1]
+
+
+def initial_pt(ta):
+    """Point IDs over 'a' = index of the cycle of ta (in cycles() order)."""
+    cid, lens = cycle_index(ta)
+    return tuple(cid), lens
+
+
+def marked_orbit(t, gens=PURE_GENS, max_states=None, want_witness=False, targets=None):
+    """BFS over the pure-braid orbit of (t, every 2-cycle point over 'a' labelled).
+
+    Points over 'a' of cone angle pi or 3 pi all carry the common label -1: they stop
+    light and are never marks, so distinguishing them would only enlarge the orbit.
+
+    Returns dict with: states (orbit size), plain tuple canonical forms seen,
+    lit (set of frozenset({P, Q}) of 2-cycle point IDs connected along some arc),
+    witness[pair] = (word, arc position) if want_witness.
+    If `targets` (a set of frozenset pairs) is given, stop as soon as one of them is lit
+    (complete=False, stopped_lit=True).
+    """
+    labels = ('a', 'b', 'c', 'd')
+    cid, plen = initial_pt(t[0])
+    pt = tuple(c if plen[c] == 2 else -1 for c in cid)
+    n = len(t[0])
+    root_id = min((c for c in cid if plen[c] == 2), default=-1)
+
+    def roots_of(pt_):
+
+exec
+/bin/zsh -lc 'cat .context/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d25-astra/astra-round1.md .context/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d25-astra/astra-round2.md .context/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d25-astra/astra-round3.md' in .
+ succeeded in 0ms:
+**[Guessed] Best bet: A, expanded to several independent winding parameters and exact arithmetic failure conditions.** I would pursue a complete \(r=3\) theorem first. My subjective probability that this develops into the full orthogonal result is **10%**.
+
+Labels: **[Proved]** means an elementary deduction given below; **[Cited]** means supported by the supplied notes, without independent verification; **[Guessed]** includes proposals and judgments.
+
+**[Cited] One correction:** d16 states a complete real-to-rational reduction. Its surviving one-parameter families contain rational dark pairs. Thus excluding these families separately is unnecessary if illumination of *all rational pairs* is established.
+
+1. **A — salvageable; strongest candidate.**
+
+   **[Proved]** Openness alone does not give the proposed finite cover: normalized strictly simple rooms form a nonclosed parameter domain, and thin corridors, corner collisions, and endpoint degenerations occur at its boundary.
+
+   **[Guessed]** A single repeated core \(w_0c^nw_1\) is too restrictive. Use templates
+   \[
+   w_0c_1^{n_1}w_1\cdots c_m^{n_m}w_m,
+   \]
+   with independent integer winding parameters. The useful output is an exact description of each template’s failure set, followed by incompatibility of *simultaneous* failures.
+
+   **[Cited]** d17’s door lemma already supplies precisely this kind of arithmetic obstruction. **[Guessed]** Start with the two-width U-shaped chains; proving incompatible resonance conditions there would be more informative than adding many isolated word certificates.
+
+2. **B — dead for the stated generators and principal target.**
+
+   **[Cited]** d16 explicitly constructs horizontal and vertical multi-twists fixing every lattice lift pointwise. Consequently, their action on lattice lift pairs has singleton orbits.
+
+   **[Proved]** A singleton orbit cannot expand into a visibility region it initially misses. Moreover, darkness of a room pair is not preserved as one room pair under these twists: reflection classes separate.
+
+   **[Guessed]** Using the full affine group might revive an orbit-hitting question, but first one needs a theorem guaranteeing useful motion of the marked pair. Expansion cannot substitute for that missing hypothesis.
+
+3. **C — dead as stated; salvageable only with sheet-sensitive counting.**
+
+   **[Cited]** d24 identifies an obstruction independent of vertex interception: a projected segment can avoid every vertex and terminate on the wrong lift.
+
+   **[Proved]** Counting all planar target images therefore counts candidates that need not realize the desired endpoint upstairs.
+
+   **[Guessed]** A viable replacement would estimate the number of *correct-sheet* primitive segments from below, then subtract corner interceptions. That lower bound is the difficult theorem, not a routine density estimate. Surface-averaged counting would not automatically control every exceptional lattice room.
+
+4. **D — salvageable as a boundary transfer method, not ordinary induction.**
+
+   **[Proved]** Cutting introduces artificial reflecting walls. A billiard path proved inside a piece may reflect at the cut and fail to be a path in the original room.
+
+   **[Guessed]** The inductive object must record door position **and direction**, with transmission through the door. Seek a class of transfer relations closed under gluing, retaining winding numbers. Endpoint illumination alone discards the compatibility information needed for induction.
+
+Two additional ideas:
+
+**I. Low-rank commutator obstruction with reflection symmetry.**
+
+- **Key statement — [Guessed]:** On an orthogonal room unfolding, darkness between entire Klein-group endpoint orbits forces at least nine independent reflex-corner contributions to the failure of horizontal and vertical transport to commute.
+- **Why plausible — [Proved]:** For the square-tiled unfolding, the commutator of horizontal and vertical square permutations has one 3-cycle per reflex corner. On the permutation vector space,
+  \[
+  \operatorname{rank}(HVH^{-1}V^{-1}-I)=2r.
+  \]
+  Thus area increases the representation dimension but not this defect rank. Convex corner blockers must be retained separately.
+- **First lemma — [Guessed]:** Express primitive-segment transport through Christoffel cutting words, including endpoint sectors and corner absorption, then derive a rank obstruction from vanishing transport to all four target lifts. Arbitrary permutation words are inadmissible substitutes.
+- **Cheap kill — [Guessed]:** Check the proposed linear-algebra lemma against the saved 22-wall example and elementary rectangle/L-room permutation descriptions. Kill it if it assumes that group reachability implies straight-segment reachability.
+
+**[Guessed]** This is a different monodromy attack: exploit small commutator rank and the planar reflection structure, without proving same-fibre classification or classifying braid orbits.
+
+**II. Intersection obstruction for the four dark correspondences.**
+
+- **Key statement — [Guessed]:** A room’s four homogeneous dark correspondences cannot share the required real arc when \(r\le8\).
+- **Why plausible — [Cited]:** d24 permits each correspondence separately but leaves their simultaneous compatibility with the disc quotient unresolved. Abstract dark correspondences are real phenomena; [LMW](https://msp.org/gt/2016/20-3/gt-v20-n3-p11-s.pdf) supplies examples.
+- **First lemma — [Guessed]:** Handle \(|a|=|b|=1\) when the components are graphs of translation automorphisms. Translate common-arc compatibility into relations with the two reflections, then constrain their fixed loci.
+- **Cheap kill — [Guessed]:** Test those relations symbolically on d24’s finite-group examples. If the proposed obstruction ignores whether the reflection quotient is a disc, discard it.
+- **Scope — [Guessed]:** Useful structural progress, but unlikely by itself to settle isolated rational dark pairs.
+
+**Next move — [Guessed]:** Derive one exact, two-door transfer relation for d17’s two-width U-chain and determine whether its winding families have a nonempty simultaneous failure set.**[Proved] The commutator rank controls directional losses, but does not control the missing midpoint pairs.** A bound on those missing pairs depending only on \(r\) is false already for rectangles. I have no surviving inequality that forces coverage at \(r\le8\).
+
+**[Cited]** Your correction about maximal-cylinder twists is right. My earlier objection applied to the particular twists fixing unit-row boundaries, not all cylinder twists.
+
+**1. Rectangle and L-room tests.**
+
+**[Proved]** Primitive \(R_X\) need not equal the full central-symmetry relation, even in a rectangle. Take
+\[
+P=[0,6]^2,\quad X=(1,1),\quad S=(2,2),\quad T=(4,4).
+\]
+The lifts \(-S,T\) have midpoint \(X\). However, folding \(X-d\) to \(S\) and \(X+d\) to \(T\) requires, in each coordinate,
+\[
+d_i\equiv3\pmod {12}.
+\]
+Thus \(d\) cannot be primitive, and \((S,T)\notin R_X\).
+
+**[Proved]** This produces unboundedly many missing central-compatible pairs at rank zero. In \([0,6m]^2\), retain \(X=(1,1)\) and take
+\[
+S=(6i+2,6j+2),\qquad T=S+(2,2),\quad 0\le i,j<m.
+\]
+The required displacement satisfies \(d_\ell\equiv S_\ell+1\pmod{12m}\), so both coordinates are divisible by three. Hence no bound on these holes by a function of \(r\) alone can hold.
+
+**[Proved]** Even the union of all midpoint relations can miss an interior pair with \(r=1\) and large \(k\). Let
+\[
+P=([0,8]\times[0,4])\cup([0,4]\times[0,8]),
+\quad S=(2,2),\quad T=(6,2).
+\]
+Every wall coordinate is divisible by four. Every reflected image of \(T\) is therefore congruent to \(S\pmod4\). A two-step displacement \(2d\) would force both coordinates of \(d\) even. Thus every \(R_X\) misses this pair. Nevertheless, the horizontal four-step chain joins them. Counting lattice points gives \(65\) total, \(21\) of class A, hence \(k=44\).
+
+**[Proved]** Consequently, any useful rank lemma must include arbitrarily long chains and distinguish arithmetic obstructions from corner losses.
+
+**2. A uniform counting lemma that does survive.**
+
+**[Proved]** Write \(N=\operatorname{area}(P)\). For parity \(\alpha\), let
+\[
+b_\alpha=c_\alpha+3r_\alpha,\qquad a_\alpha=N-b_\alpha,
+\]
+where \(c_\alpha,r_\alpha\) count convex and reflex vertices. Here \(a_\alpha\) counts nonvertex lifts: weight four for an interior point, two for a flat boundary point.
+
+**[Proved]** These formulas follow from the degree-\(N\) cover
+\(M\to\mathbb R^2/(2\mathbb Z)^2\): a reflex vertex contributes three directional prongs; a convex vertex contributes one. Therefore
+\[
+b:=\sum_\alpha b_\alpha=4r+4
+=2\operatorname{rank}([H,V]-I)+4.
+\]
+
+**[Proved]** Fix primitive \(d\) of nonzero parity \(\delta\). On the \(a_0\) regular A-lifts, draw an edge for continuation by \(2d\), provided the intermediate \(\delta\)-lift and endpoint are nonvertices. This graph has indegree and outdegree at most one. If \(e_d\) is its edge count and \(p_d\) its number of path components, including isolated vertices, then
+\[
+e_d=a_0-p_d,\qquad
+p_d\le b_0+b_\delta\le4r+4.
+\]
+
+**[Proved: proof]** An outgoing edge can fail only by hitting a corner at the intermediate step or endpoint. Reverse transport injects these failures into the \(b_\delta\) and \(b_0\) incoming corner prongs. A finite partial-permutation graph consists of paths and cycles, giving the identity.
+
+**[Proved]** Choose one primitive direction for each nonzero parity. With
+\(\widetilde k=\sum_{\delta\ne0}a_\delta\), where \(2k\le\widetilde k\le4k\),
+\[
+\sum_{\delta\ne0}e_{d_\delta}
+\ge3a_0-b-2b_0
+=\widetilde k-6b_0.
+\]
+This is a genuine uniform incidence bound. In the L example, \(N=48\), \(b_0=8\), \(b_\delta=0\), so each direction contributes at least \(32\) edges—despite the specified pair missing every \(R_X\).
+
+**3. Where the averaging proof breaks.**
+
+**[Proved]** If a directional graph has component sizes \(n_i\) and \(z_d\) cycle components, its chain relation contains
+\[
+\sum_i n_i^2\ge
+\frac{a_0^2}{4r+4+z_d}
+\]
+ordered lift pairs, including diagonal pairs.
+
+**[Proved]** The uncontrolled term is \(z_d\). Rectangles of increasing height have arbitrarily many horizontal regular cycles while \(r=0\). Moreover, incidences from different directions can repeat the same pairs. Neither bound controls these overlaps.
+
+**[Cited/Proved]** The known \(r=9,\ k\le6\) dark example is compatible with these inequalities: they bound aggregate transport losses and allow individual missing pairs.
+
+**[Guessed] Funding decision: only a capped attempt at a cross-direction component-intersection inequality; 3% probability of closing the orthogonal case.****[Proved] The band lemma works within its stated scope. A uniform bound on the crossing numerators does not—even for rectangles. This does not refute periodicity of lit/dark status.**
+
+**1. Band lemma.**
+
+**[Proved]** Develop each chord of width \(w\) as the folded quotient of a horizontal line with period \(2w\). A crossing with primitive direction \((q,p)\) gains horizontal displacement
+\[
+\frac{Dq}{|p|}.
+\]
+For the proposed \(D\), this is divisible by \(2w\). Consequently, both the exit position and horizontal direction agree with the original crossing. The vertical direction also agrees. Repeating this replacement at every crossing reconstructs the original trajectory outside the band, with its upper portions translated.
+
+**[Proved]** A crossing at a chord endpoint requires comparing unfolded directional germs. The inserted traversal returns to the same phase modulo \(2w\), so the original vertical-wall reflection is preserved. The seam points are flat wall points: the hypothesis excluding vertices on \(y=c\) ensures that the extended walls remain straight there.
+
+**[Proved]** Intermediate lattice points in the inserted band cause no obstruction. None is a room vertex; boundary hits there are ordinary reflections.
+
+**[Proved]** The statement excludes \(S\) or \(T\) on the line, so their placement is not a gap in its proof. An extension works if points on the cut remain on the lower seam: insert a full traversal at an endpoint whenever its original path enters or leaves the translated upper portion.
+
+**[Proved]** In an orthogonal room, all segments have the same absolute primitive components \((|q|,|p|)\). Thus \(\operatorname{lcm}(|p_j|)=|p|\); different crossing numerators are unnecessary.
+
+**2. Unbounded necessary numerators.**
+
+**[Proved]** Consider the fixed skeleton
+\[
+P_D=[0,6]\times[0,3D],\qquad
+S_D=(2,D),\quad T_D=(4,2D),
+\]
+with \(D=2^j,\ j\ge2\). Its horizontal gaps are \(2,2,2\); its vertical gaps are \(D,D,D\). Both endpoints belong to class A.
+
+Every billiard path unfolds to a segment whose displacement is
+\[
+(a,b)=\bigl(\pm4-2+12m,\;D(\pm2-1+6n)\bigr).
+\]
+Here \(v_2(a)=1\) and \(v_2(b)=j\). Writing \((a,b)=g(q,p)\) primitively therefore gives
+\[
+2^{j-1}\mid p,\qquad |p|\ge D/2.
+\]
+Every path crosses any horizontal line strictly between the endpoint rows. Thus its crossing numerator is necessarily unbounded.
+
+**[Proved]** The direct segment has primitive direction \((1,D/2)\), so the bound is attained. Every room-pair is lit.
+
+**[Proved]** This disproves a skeleton-uniform numerator bound, even with fixed chord width. It also prevents obtaining one fixed period \(Q\) solely by selecting band-compatible witnesses: compatibility requires \(p\mid Q\), impossible eventually here.
+
+**[Proved]** Three gaps vary together in this example. It does not disprove a numerator bound depending on the other fixed gaps, nor eventual periodicity itself.
+
+**3. A restricted stabilization theorem.**
+
+**[Proved, using d17’s unfolding construction]** For Lemma H’s channel-and-door configuration, fix \(L,w,h>0\) and vary the channel distance \(D\). Every pair is lit once
+\[
+D>Lh/w.
+\]
+
+Indeed, write \(Lh/(wD)=m/n\) in lowest terms. Above that threshold, \(n\ge2\). The candidate door-crossing numerators form a coset with spacing
+\[
+2wD/n\le wD,
+\]
+while the valid open window has length \(w(D+h)>wD\). Therefore a candidate lies strictly inside the door. This gives explicit eventual constancy with
+\[
+G=\lfloor Lh/w\rfloor+1,\qquad Q=2
+\]
+when preserving parity.
+
+**[Proved]** This threshold depends on other metric parameters. It supplies no skeleton-uniform \(G\) when those parameters also vary.
+
+**[Proved]** The band propagation property alone cannot imply eventual periodicity. Abstractly, let “lit” mean “composite”: each lit integer \(n\) remains lit along \(n+kn\). Nevertheless, this status is not eventually periodic. For any proposed period \(Q\), choose a sufficiently large prime \(p\); then \(p\) and \(p(1+Q)\) have different status and the same residue modulo \(Q\). This is a logical counterexample, not a geometric one.
+
+**4. Weakest useful replacement.**
+
+**[Guessed]** Seek an explicit bound \(B\) such that every minimal-area dark room-pair with \(W\le20\) has every skeleton gap at most \(B\). This requires neither periodicity nor bounded witness slopes. A sufficient compression theorem would turn any larger-gap dark counterexample into a smaller-area dark counterexample.
+
+**[Proved]** Gap bounds are still area bounds. For \(r\le8\), adding endpoint rows and columns leaves at most \(r+3\le11\) gaps per axis. Hence a bound \(B\) gives area at most \(121B^2\). Changing the size parameter does not remove the original finiteness obstacle.
+
+**[Guessed] Probability that a stabilization-type reduction is provable for \(W\le20\): 5%.**
+exec
+/bin/zsh -lc 'cat .context/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d37-visibility/brief.md' in .
+exec
+/bin/zsh -lc "sed -n '1,320p' .context/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d10-mechanisms/unified_test.py" in .
+ succeeded in 0ms:
+"""Test the static certificates of Theorem U (theory.md, section 2) on the saved census.
+
+Reads ../d6-hurwitz-census/census_n*.json (n <= 10).  Enumerates nothing new: every pair
+and its LIT/DARK verdict comes from the saved files.  For each pair (sigma, tau) the script
+looks for a certificate tower Q -> N -> P' -> B and reports
+
+  soundness : number of LIT pairs that get a full certificate (must be 0);
+  coverage  : number of DARK pairs without a full certificate (the "only if" conjecture
+              says 0).
+
+Certificates, all checked in the single basis stored in the census file:
+
+  base B, per corner x in {b, c, d}; N = Q / Pi for a block system Pi with >= 2 blocks:
+    Par(x)  phi(sigma) != phi(tau); N has no regular point over x.
+    Rig(x)  N has identity monodromy at a corner y not in {a, x}; phi(tau) is outside the
+            live component of phi(sigma) in the graph of the tail arc a -> x in N.
+            A vertex is live if some regular point of Q lies over it.
+    Cut(x)  phi(sigma) == phi(tau); every regular point of Q over a and x maps to a
+            regular point of N; the monodromy of N at a corner y not in {a, x} is one cycle.
+  base P' (a block system whose quotient is a pillowcase other than B):
+    ParRel  sigma, tau over one P'-corner c0; for each other P'-corner x' some N between
+            Q and P' separates sigma, tau and has no regular point over x'.
+    RigRel  sigma, tau over different P'-corners c_s, c_t; some N between Q and P' has
+            only poles over a third P'-corner; a tail arc of the basis lifts to a P'-arc
+            c_s -> c_t; phi(tau) is outside the live component of phi(sigma) along it.
+
+The script also compares Rig with the edge rule coded in d6 rigid_factor.g6_dark (an edge
+needs a sheet of Q whose two end points are regular in the given basis).
+
+Run: python3 -B unified_test.py        (writes unified_test.json)
+"""
+import json
+import sys
+from collections import Counter
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+D6 = HERE.parent / 'd6-hurwitz-census'
+sys.path.insert(0, str(D6))
+import d4_monodromy as d4            # noqa: E402
+from hurwitz import cycles           # noqa: E402
+
+
+class Factor:
+    """Q -> N = Q / part, with the data the certificates need."""
+
+    def __init__(self, t, part):
+        n = len(t[0])
+        self.part = part
+        self.m = len(part)
+        self.where = [0] * n
+        for b, blk in enumerate(part):
+            for s in blk:
+                self.where[s] = b
+        self.ig = [d4.induced(g, part) for g in t]
+        self.ncid, self.nlen, self.live = [], [], []
+        for y in range(4):
+            cid = [0] * self.m
+            lens = []
+            for k, cy in enumerate(cycles(self.ig[y])):
+                lens.append(len(cy))
+                for b in cy:
+                    cid[b] = k
+            live = [False] * len(lens)
+            for c in cycles(t[y]):
+                if len(c) == 2:
+                    live[cid[self.where[c[0]]]] = True
+            self.ncid.append(cid)
+            self.nlen.append(lens)
+            self.live.append(live)
+
+    def a_point(self, sheet):
+        return self.ncid[0][self.where[sheet]]
+
+    def live_component(self, x, start):
+        """N-points over a in the live component of `start` along the tail arc a -> x."""
+        if not self.live[0][start]:
+            return {start}
+        adj = {}
+        for b in range(self.m):
+            u, v = ('a', self.ncid[0][b]), ('x', self.ncid[x][b])
+            if self.live[0][u[1]] and self.live[x][v[1]]:
+                adj.setdefault(u, set()).add(v)
+                adj.setdefault(v, set()).add(u)
+        seen = {('a', start)}
+        stack = [('a', start)]
+        while stack:
+            u = stack.pop()
+            for v in adj.get(u, ()):
+                if v not in seen:
+                    seen.add(v)
+                    stack.append(v)
+        return {u[1] for u in seen if u[0] == 'a'}
+
+
+def par(F, x, s, q):
+    return F.a_point(s) != F.a_point(q) and 2 not in F.nlen[x]
+
+
+def rig(F, x, s, q):
+    if not any(all(l == 1 for l in F.nlen[y]) for y in (1, 2, 3) if y != x):
+        return False
+    return F.a_point(q) not in F.live_component(x, F.a_point(s))
+
+
+def cut(F, t, x, s, q):
+    if F.a_point(s) != F.a_point(q):
+        return False
+    for y in (0, x):
+        for c in cycles(t[y]):
+            if len(c) == 2 and F.nlen[y][F.ncid[y][F.where[c[0]]]] != 2:
+                return False
+    return any(len(F.nlen[y]) == 1 for y in (1, 2, 3) if y != x)
+
+
+def g6_coded_edges(F, t, x, s, q):
+    """Rig with the d6 edge rule (both Q-end points of a sheet regular in this basis)."""
+    if not any(all(l == 1 for l in F.nlen[y]) for y in (1, 2, 3) if y != x):
+        return False
+    n = len(t[0])
+    qlen = []
+    for y in (0, x):
+        L = [0] * n
+        for c in cycles(t[y]):
+            for i in c:
+                L[i] = len(c)
+        qlen.append(L)
+    parent = {}
+
+    def find(u):
+        while parent.setdefault(u, u) != u:
+            parent[u] = parent[parent[u]]
+            u = parent[u]
+        return u
+
+    for i in range(n):
+        if qlen[0][i] == 2 and qlen[1][i] == 2:
+            b = F.where[i]
+            ru, rv = find(('a', F.ncid[0][b])), find(('x', F.ncid[x][b]))
+            if ru != rv:
+                parent[ru] = rv
+    return find(('a', F.a_point(s))) != find(('a', F.a_point(q)))
+
+
+def is_pillowcase(F):
+    lens = [l for y in range(4) for l in F.nlen[y]]
+    return max(lens) <= 2 and lens.count(1) == 4
+
+
+def refines(small, big):
+    return all(len({big.where[s] for s in blk}) == 1 for blk in small.part)
+
+
+def corners_of(Pp):
+    """P'-corners as (B-corner index y, block of P' fixed by the induced g_y)."""
+    return [(y, b) for y in range(4) for b in range(Pp.m) if Pp.ig[y][b] == b]
+
+
+def n_points_over(N, Pp, corner):
+    """Indices of N-points at B-corner y lying over the P'-corner (y, beta)."""
+    y, beta = corner
+    return {N.ncid[y][sb] for sb in range(N.m) if Pp.where[N.part[sb][0]] == beta}
+
+
+def tail_end(Pp, j, beta):
+    """End corner of the P'-arc that lifts the tail arc a -> x_j, starting at (0, beta)."""
+    side, cur = j, beta
+    while True:
+        nxt = Pp.ig[side][cur]
+        if nxt == cur:
+            return (side, cur)
+        cur = nxt
+        side = 0 if side == j else j
+
+
+def analyse_pair(t, factors, s, q):
+    """Return (certificate description or None, flags)."""
+    flags = Counter()
+    proper = [F for F in factors if F.m > 1]
+    perx = {}
+    for x in (1, 2, 3):
+        kinds = set()
+        for F in proper:
+            if par(F, x, s, q):
+                kinds.add('Par')
+            if rig(F, x, s, q):
+                kinds.add('Rig')
+            if cut(F, t, x, s, q):
+                kinds.add('Cut')
+            a, b = rig(F, x, s, q), g6_coded_edges(F, t, x, s, q)
+            if b and not a:
+                flags['coded G6 edge rule separates, live rule does not'] += 1
+        perx[x] = kinds
+    base_b = all(perx[x] for x in (1, 2, 3))
+    one_parity = any(all(par(F, x, s, q) for x in (1, 2, 3)) for F in proper)
+
+    rel = None
+    for Pp in factors:
+        if Pp.m == 1 or Pp.m == len(t[0]) or not is_pillowcase(Pp):
+            continue
+        bs, bq = Pp.where[s], Pp.where[q]
+        if Pp.ig[0][bs] != bs or Pp.ig[0][bq] != bq:
+            continue                       # a mark over a non-corner of P'
+        mids = [N for N in factors if N.m >= Pp.m and refines(N, Pp)]
+        cs, ct = (0, bs), (0, bq)
+        if cs == ct:
+            others = [c for c in corners_of(Pp) if c != cs]
+            ok = True
+            for c in others:
+                if not any(N.a_point(s) != N.a_point(q)
+                           and all(N.nlen[c[0]][k] != 2 for k in n_points_over(N, Pp, c))
+                           for N in mids):
+                    ok = False
+                    break
+            if ok:
+                rel = ('ParRel', len(t[0]) // Pp.m)
+                break
+        else:
+            arcs = [j for j in (1, 2, 3) if tail_end(Pp, j, bs) == ct]
+            if not arcs:
+                flags['RigRel: no tail arc of the basis joins c_s to c_t'] += 1
+                continue
+            j = arcs[0]
+            for N in mids:
+                third = [c for c in corners_of(Pp) if c not in (cs, ct)]
+                if not any(all(N.nlen[c[0]][k] == 1 for k in n_points_over(N, Pp, c)) for c in third):
+                    continue
+                if N.a_point(q) not in N.live_component(j, N.a_point(s)):
+                    rel = ('RigRel', len(t[0]) // Pp.m)
+                    break
+            if rel:
+                break
+
+    if one_parity:
+        desc = 'one parity factor'
+    elif base_b:
+        desc = 'B: ' + ' / '.join('+'.join(sorted(perx[x])) for x in (1, 2, 3))
+    elif rel:
+        desc = '%s over a pillowcase of degree %d' % (rel[0], len(t[0]) // rel[1])
+    else:
+        desc = None
+    return desc, flags, perx, rel
+
+
+def canonical_kind(desc):
+    """Collapse the corner order: sort the three per-corner certificate sets."""
+    if desc and desc.startswith('B: '):
+        return 'B: ' + ' / '.join(sorted(desc[3:].split(' / ')))
+    return desc
+
+
+def main():
+    out = {}
+    for f in sorted(D6.glob('census_n*.json'), key=lambda p: int(p.stem[8:])):
+        d = json.loads(f.read_text())
+        n = d['n']
+        S = Counter()
+        kinds = Counter()
+        flags = Counter()
+        uncovered = []
+        for cl in d['classes']:
+            for o in cl['orbits']:
+                if o['n_two_cycles_a'] < 2:
+                    continue
+                t = tuple(tuple(g) for g in o['rep'])
+                factors = [Factor(t, part) for part in d4.all_block_systems(list(t), n)]
+                for p in o['pairs']:
+                    desc, fl, perx, rel = analyse_pair(t, factors, p['sheets_P'][0], p['sheets_Q'][0])
+                    flags.update(fl)
+                    lit = p['lit']
+                    S['pairs'] += 1
+                    blocked = sum(1 for x in (1, 2, 3) if perx[x])
+                    if lit:
+                        S['LIT pairs'] += 1
+                        S['LIT pairs with %d of 3 corners certified over B' % blocked] += 1
+                        if desc:
+                            S['LIT pairs with a certificate (unsound)'] += 1
+                    else:
+                        S['DARK pairs'] += 1
+                        for drop in ('Par', 'Rig', 'Cut'):
+                            if not rel and not all(perx[x] - {drop} for x in (1, 2, 3)):
+                                S['DARK pairs that need ' + drop] += 1
+                        if rel and not all(perx[x] for x in (1, 2, 3)):
+                            S['DARK pairs that need a relative certificate'] += 1
+                        if desc:
+                            S['DARK pairs with a certificate'] += 1
+                            kinds[canonical_kind(desc)] += 1
+                        else:
+                            S['DARK pairs without a certificate'] += 1
+                            uncovered.append(dict(cts=cl['cts'], rep=o['rep'], sigma=p['sheets_P'],
+                                                  tau=p['sheets_Q']))
+        out[str(n)] = dict(counts=dict(S), certificate_kinds=dict(kinds), flags=dict(flags),
+                           uncovered=uncovered)
+        print(n, dict(S))
+        for k, v in sorted(kinds.items()):
+            print('     ', v, k)
+        if flags:
+            print('      flags', dict(flags))
+    (HERE / 'unified_test.json').write_text(json.dumps(out, indent=1) + '\n')
+
+
+if __name__ == '__main__':
+    main()
+
+ succeeded in 2ms:
+# d37 brief: visibility-to-certificate (follow-up to d35 and d36)
+
+Daniel approved one round, budget about 100k tokens. Theory only: no room,
+ray, direction, or reflection-word discovery searches. Read-only checks on
+the 22-wall room and P6 are allowed (cap: under 5 CPU minutes total).
+
+## Task
+
+Attack the step you named in d36 section 4, the one that decides the
+target:
+
+For an orthogonal lattice room with r <= 8 (W <= 20) and interior marks
+S, T: if T is not illuminated from S, then some certificate exists, i.e.
+a separating parity factor (common or per-class) or a rigid factor that
+separates the pair.
+
+Equivalently, the lit side: no separating certificate implies a legal
+trajectory from S to T.
+
+Your d35 reduction applies: the SL(2,Z) orbit of the marked square-tiled
+surface is finite, and illumination becomes finitely many horizontal
+visibility tests. The obstacle you named: partition closure combines
+different monodromy words, but a trajectory keeps one direction.
+
+## Ideas worth testing (pick, combine, or discard)
+
+- Work direction by direction: for one primitive direction, the
+  horizontal cylinder decomposition of the sheared surface decides
+  visibility exactly. Characterize "no cylinder through both lifts" and
+  ask whether, over all directions in one class, that forces a quotient.
+- Use r <= 8: the bound on cone points limits how many cylinders can be
+  blocked in each direction. The d25 counting lemma (path components
+  p_d <= 4r + 4) may combine with the orbit's finiteness here.
+- Use the d36 area bound (area <= 5r for a one-class separating quotient)
+  and Theorem R (`d30-rigidity-proof/rigidity.md`) to restrict shape.
+- If the full statement is out of reach, prove a named special case
+  (for example, rooms whose SL(2,Z) orbit has one cusp, or r <= 5), or
+  produce a concrete obstruction: an abstract configuration consistent
+  with r <= 8 where visibility fails with no certificate.
+
+## Deliverables
+
+1. Proof, conditional proof with one named hypothesis, special case, or
+   obstruction. Tag every claim PROVED / CITED / GUESSED.
+2. Check on the 22-wall room and P6: the argument must produce their
+   staircase certificates, and must not "prove" them lit.
+3. Updated probability for the whole programme and the single next step.
+
+State: `STATE.md`. Your replies: `d35-aw-torus/astra.md`,
+`d36-amalgamation/astra.md`. Write to the -o file.
+
+exec
+/bin/zsh -lc 'ls -la .context/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d14-lemma-h; cat .context/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d14-lemma-h/README.md' in .
+ exited 1 in 0ms:
+total 6096
+drwxr-xr-x@ 26 ddwang  staff      832 Nov  9 22:30 .
+drwxr-xr-x@ 49 ddwang  staff     1568 Nov 12 14:08 ..
+-rw-r--r--@  1 ddwang  staff     4231 Nov  9 21:56 blocks2.py
+-rw-r--r--@  1 ddwang  staff     3009 Nov  9 21:42 check_cusp_trivial.py
+-rw-r--r--@  1 ddwang  staff     8136 Nov  9 21:38 cusp.py
+-rw-r--r--@  1 ddwang  staff  1707197 Nov  9 21:51 cusp_n10.json
+-rw-r--r--@  1 ddwang  staff      205 Nov  9 21:51 cusp_n10.log
+-rw-r--r--@  1 ddwang  staff     6201 Nov  9 21:38 cusp_n4.json
+-rw-r--r--@  1 ddwang  staff    12057 Nov  9 21:38 cusp_n5.json
+-rw-r--r--@  1 ddwang  staff    64090 Nov  9 21:38 cusp_n6.json
+-rw-r--r--@  1 ddwang  staff   122530 Nov  9 21:38 cusp_n7.json
+-rw-r--r--@  1 ddwang  staff   345036 Nov  9 21:39 cusp_n8.json
+-rw-r--r--@  1 ddwang  staff   665455 Nov  9 21:40 cusp_n9.json
+-rw-r--r--@  1 ddwang  staff       85 Nov  9 21:40 cusp_n9.log
+-rw-r--r--@  1 ddwang  staff     1784 Nov  9 22:22 cyl_e.py
+-rw-r--r--@  1 ddwang  staff     2130 Nov  9 21:58 double.log
+-rw-r--r--@  1 ddwang  staff     7474 Nov  9 21:58 double.py
+-rw-r--r--@  1 ddwang  staff     4020 Nov  9 21:56 ind.log
+-rw-r--r--@  1 ddwang  staff     6584 Nov  9 21:56 ind.py
+-rw-r--r--@  1 ddwang  staff     2597 Nov  9 22:19 pinwheel.py
+-rw-r--r--@  1 ddwang  staff    47024 Nov  9 21:55 post.log
+-rw-r--r--@  1 ddwang  staff     6436 Nov  9 21:55 post.py
+-rw-r--r--@  1 ddwang  staff     1879 Nov  9 22:04 post_q3.py
+-rw-r--r--@  1 ddwang  staff    47131 Nov  9 22:33 proof.md
+-rw-r--r--@  1 ddwang  staff     6515 Nov  9 22:20 roomlink.py
+-rw-r--r--@  1 ddwang  staff     7016 Nov  9 22:20 twistcheck.py
+cat: .context/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d14-lemma-h/README.md: No such file or directory
+
+exec
+/bin/zsh -lc "sed -n '560,710p' .context/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d10-mechanisms/theory.md" in .
+ succeeded in 0ms:
+   `B_x = B_x'` and D3 for the parity route. The 22-wall room and the chain
+   design in section 3.5 both behave this way: a transparent `x'`-point sits
+   opposite a wall corner in the mirror copy, which forces the fold.
+3. Then treat Rig: show `R_y` is the one-block system whenever `P` has an
+   interior point and is not the cross. R5 covers embedded targets.
+4. D2 is the dynamical half. The one-cylinder method of the d3 audit (Lemma A
+   and Theorem B) is the available tool. Apply it per class: a class that
+   isn't certified should have a one-cylinder direction of that class.
+
+## 5. Weakest point
+
+D3 is undecided, and the evidence for it is thin.
+
+- The proved exclusions cover G1, G7, A, Cut, and Rig with an embedded target.
+  They don't cover two different fold factors for two classes, or Rig with a
+  target that overlaps or has interior cone points.
+- The bounds for those two cases are `n >= 9`, `r >= 3`. They don't reach the
+  22-wall threshold. A room of the second kind below 22 walls is excluded only
+  by the record's `W <= 21`, `k <= 6` theorem, and only when `k <= 6`.
+- The computed support is 1,464 pairs from perturbations of two rooms, with 3
+  dark pairs. The abstract analogue of D3 is false.
+- The interlock lemma is a guess from two examples.
+
+Other caveats:
+
+- All proofs here are from one session and have no second reader. R4 step 2
+  and the case check in R6 are the least routine.
+- Theorem U assumes cycle lengths at most 3 (Fact L) and genus 0 (Cut).
+- U\* is tested through degree 10 only, and the relative certificates are
+  implemented for the two shapes the census needs.
+- `check_saved_rooms.py` trusts d8's verdicts and witnesses. It doesn't rerun
+  the decider.
+
+Cheapest decisive experiment: add the D3 test to a room census. For each room
+and each same-class interior pair, compute `B_b`, `B_c`, `B_d`, the six Rig
+checks, and `B_min`, and flag certified pairs that `B_min` doesn't separate.
+`room_certs.room_report` does this for one room. A census is a room search, so
+it needs Daniel's approval.
+
+exec
+/bin/zsh -lc "sed -n '1,245p' .context/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d14-lemma-h/proof.md" in .
+ succeeded in 0ms:
+# D14: Lemma H, one LIT pair, the group reduction, and the conditional theorem for rooms
+
+Date: 2026-11-09. Scope: the 3,882 saved census orbits with q >= 2, degrees 4 to 10.
+This direction enumerates no cover beyond n = 10 and searches no rooms.
+
+## Result in one paragraph
+
+**Lemma H is not proved, and the planned proof cannot work.** Step (i) of the plan
+is false. In 72 orbits under the PRIM hypotheses with G containing A_n, every cusp
+loop of the Hurwitz curve acts trivially on the regular a-points. Six of them have
+q >= 3 (first: n = 7, G = S_7, q = 3, M_t = S_3). There, no state satisfies the
+pinch corollary T1, and every twist element is trivial. H is then a statement
+about the handles of the Hurwitz curve, and no local tool reaches it. This file proves the tools that do exist.
+Lemma H1 is a general twist lemma. Proposition H2 relates M_t, the cusp group,
+and the genus of the Hurwitz curve. Lemmas L1 and L3 prove E for rooms in two
+ranges. The companion reduction holds with **N_0 = max(6z, z^2) <= 64**. Its
+source is a fixed-point-ratio theorem of Burness and Guralnick, read in this
+session. For imprimitive covers the file proves projection, lifting, and
+double-cover lemmas. The assembled theorem for rooms is conditional on H and on
+dictionary D0. **The weakest link is H.** All evidence is at n <= 10 and q <= 5.
+The theorem applies at every n > N_0, and N_0 = 64 in the worst case.
+
+## Status tags
+
+- `[PROVED]`: the argument is in this file.
+- `[PROVED given D0]`: the argument is in this file and uses dictionary D0.
+- `[PROVED elsewhere, reviewed]`: proved in d10 or d12 and confirmed in
+  `d10-d12-review/review.md`.
+- `[CITED, verified]`: published statement, read from the source in this session.
+- `[CITED, from memory]`: published statement, not re-read in this session.
+- `[CHECKED n <= N]`: exact computation on every saved orbit up to degree N.
+- `[CONJECTURAL]`: open.
+
+## Conventions
+
+This file uses the conventions of `d12-lit-side/notes.md`. The points that matter:
+
+- A state is t = (g_a, g_b, g_c, g_d) with product 1. Products apply the left
+  factor first. Cycle lengths are 1 (pole), 2 (regular point), and 3 (zero).
+- q is the number of 2-cycles of g_a. A pair is two distinct regular a-points.
+- A pair is x-lit when some state of the pure-braid orbit has a chain at x that
+  joins the two marks. A pair is LIT when it is x-lit for some x in {b, c, d}.
+- A **link** at x is a 2-cycle of g_x whose two sheets lie in two distinct 2-cycles
+  of g_a. A link is a chain with one mirror.
+- h_x is the product of the arc-adapted pair. The Gamma-components, T-components,
+  and annuli of a state are those of d12 Lemma 1.
+- The PRIM hypotheses: G is primitive, no corner other than a has identity
+  monodromy, and some g_x with x != a has a 2-cycle.
+- Families of orbits: **AN** (PRIM and G contains A_n), **PRIM**, and **ALL**.
+- Dictionary D0 (rooms to tuples) is the project's standing model. Nobody has
+  checked it. Every statement about rooms in this file depends on it.
+
+### Review notes applied
+
+The coordinator's review (`d10-d12-review/review.md`) changes five things here.
+
+1. **Definition of M_t.** This file uses the reviewer's definition throughout: M_t
+   is the set of permutations pi of the point IDs such that (t, pi L) lies in the
+   marked pure-braid orbit of (t, L). M_t is a group and doesn't depend on the
+   state. `cusp.py` builds M_t from Schreier generators with deck maps and asserts
+   that its order equals the order saved by `d12-lit-side/mine.py`.
+2. **q = 2 is vacuous for H.** Of the 2,885 AN orbits, 1,242 have q = 2 and 1,643
+   have q >= 3. Every count for H in this file is split that way.
+3. **At q = 2, E is the whole content of PRIM.** The section "Task 2" treats q = 2
+   separately.
+4. **Normalized** means gcd 1 of the horizontal edge lengths and gcd 1 of the
+   vertical edge lengths. The assembled theorem doesn't need the word (Remark R0').
+   The imprimitive lemmas of "Task 4" don't assume that a fold target is planar.
+5. **D0 is listed as an unchecked dependency** of the assembled theorem.
+
+### Deck maps under the PRIM hypotheses `[PROVED]`
+
+If G is primitive and n >= 4, the deck group C(G) is trivial.
+
+Proof. The centraliser C of a transitive group is semiregular. Its orbits are
+blocks of G. If C != 1 and G is primitive, C is transitive, so C is regular. Then
+G lies in the centraliser of a regular group, which is regular. So G is regular
+and primitive, hence cyclic of prime order n. Its elements are n-cycles, and cycle
+lengths are at most 3. So n <= 3.
+
+## Task 1: Lemma H
+
+**Lemma H `[CONJECTURAL]` `[CHECKED n <= 10]`.** Under the PRIM hypotheses with G
+containing A_n, M_t is 2-homogeneous on the regular a-points.
+
+### 1.1 Test of every intermediate claim
+
+Source: `cusp.py`, `post.py`, `post_q3.py`. The cusp group **Nbar** is the normal
+closure in M_t of all cusp elements. A cusp element is the label permutation of
+T_x^w at a state u, where w is the first return time of the plain state u.
+
+Counts for the family AN, n = 4 to 10:
+
+| Claim | q = 2 (1,242 orbits) | q >= 3 (1,643 orbits) |
+| --- | --- | --- |
+| C1 some cusp element is nontrivial | 1,176 | 1,637 |
+| C2 one cusp loop is a transposition or a 3-cycle | 1,176 | 1,637 |
+| C4 M_t contains a transposition or a 3-cycle | 1,242 | 1,643 |
+| C5 M_t is transitive | 1,242 | 1,643 |
+| C6 M_t is primitive | 1,242 | 1,643 |
+| C7 M_t is 2-homogeneous (Lemma H) | vacuous | 1,643 |
+| C8 M_t = S_q | 1,242 | 1,640 |
+| C9 Nbar is transitive | 1,176 | 1,637 |
+| C10 Nbar is 2-homogeneous | vacuous | 1,637 |
+| C11 Nbar = M_t | 1,176 | 1,622 |
+| C12 the transpositions of Nbar connect all points | 1,176 | 1,619 |
+| Hurwitz genus 0 | 93 | 114 |
+
+AN orbits with q >= 3 per degree: 21, 71, 165, 508, and 878 for n = 6 to 10. The
+values of q are 3 (988 orbits), 4 (451), and 5 (204). So H has 655 tested orbits
+with q >= 4, and M_t = S_q in all 655.
+
+First failure of each claim (smallest n, then smallest plain orbit):
+
+| Claim | Family | First failure |
+| --- | --- | --- |
+| C1, C2, C9, C11, C12 | AN | n = 5, [2,2,1], [2,2,1], [3,1,1], [3,1,1], plain 9, G = A_5, q = 2, M = S_2, Nbar = 1, genus 1 |
+| C1, C2, C9, C10, C11 | AN, q >= 3 | n = 7, [2,2,2,1], [2,2,2,1], [3,2,1,1], [3,2,1,1], plain 36, G = S_7, q = 3, M = S_3, Nbar = 1, genus 7 |
+| C8, C12 | AN, q >= 3 | n = 6, [2,2,2], [3,1,1,1], [3,1,1,1], [3,2,1], plain 8, G = S_6, q = 3, M = Nbar = C_3, genus 0 |
+| C4, C5, C6, C7 | AN | no failure for n <= 10 |
+| C5 | PRIM | n = 10, [2^4,1,1] three times and [3,3,3,1], plain 9, G of order 60, q = 4, M of order 4 |
+| C6, C7 | PRIM | n = 8, [2^4], [2,2,2,1,1], [2,2,2,1,1], [3,3,1,1], plain 15, G of order 336, q = 4, M of order 8 |
+| C7 | ALL | n = 6, [2,2,2], [2,1^4], [2,2,1,1], [3,3], plain 3, G of order 48, q = 3, M of order 2 |
+
+For the family PRIM with q >= 3: 1,680 orbits, M_t 2-homogeneous in 1,671.
+
+### 1.2 Step (i) of the plan is false
+
+The plan's step (i) says that every orbit has a pinch state, or another state
+that gives a transposition or a 3-cycle in M_t.
+
+**Fact `[CHECKED n <= 10]`.** 72 AN orbits are **cusp-trivial**: Nbar = 1. The
+counts per degree are 0, 3, 3, 24, 18, 14, and 10 for n = 4 to 10. Of these, 66
+have q = 2 and 6 have q >= 3:
+
+- n = 7: [2,2,2,1], [2,2,2,1], [3,2,1,1], [3,2,1,1] in any order at b, c, d. Three
+  orbits, plain 36, G = S_7, q = 3, M_t = S_3, Hurwitz genus 7.
+- n = 9: [2^4,1], [2^4,1], [3,3,1,1,1], [3,3,1,1,1] in any order. Three orbits,
+  plain 36, |G| = 181,440, q = 4, M_t = S_4, Hurwitz genus 10.
+
+`check_cusp_trivial.py` confirms the first n = 5 and n = 7 cases with a separate
+method. It compares cycle lengths of T_b, T_d, and T_b T_d on marked and plain
+states. It also shows
+that cusp-triviality belongs to the orbit and not to the Nielsen class. The n = 7
+class has a second orbit, plain 84, with Nbar = M_t = S_3.
+
+**Consequence `[PROVED]`.** In a cusp-trivial orbit no state satisfies d12
+Corollary T1, and every twist element of d12 Lemma T is trivial. Proof: the set
+of m with T_x^m u = u (plain) is w Z. So a Lemma T element at u is a power of the
+cusp element at u. Deck maps are trivial under the PRIM hypotheses.
+
+So the "weaker route to H" of d12 (M_t primitive plus one T1 state) fails in
+these orbits. This isn't an error in d12 Corollary T2, which is conditional. It
+is a limit on its reach.
+
+For q >= 3 the data supports a dichotomy: **Nbar = 1 or Nbar is 2-homogeneous**
+(1,643 of 1,643 AN orbits). `[CHECKED n <= 10]` `[CONJECTURAL]`
+
+### 1.3 Lemma H1 (general twist lemma) `[PROVED]` `[CHECKED n <= 8]`
+
+Fix a state t and take x = b. Write h = g_a g_b, Gamma = <g_a, g_b>, and
+T = <g_c, g_d>. Let C_Gamma and C_T be their centralisers in S_n. Then h lies in
+both Gamma and T. For a permutation k, write k . g for k o g o k^-1.
+
+1. m full twists T_b give (h^-m . g_a, h^-m . g_b, g_c, g_d). The label on sheet s
+   moves to sheet h^-m(s). This is the convention of `hurwitz.py`.
+2. The plain state returns after m twists if and only if h^m lies in C_Gamma C_T.
+3. At a return, write k = c o h^-m with c in C_T and k in C_Gamma. The element of
+   M_t is the permutation that k induces on the 2-cycles of g_a. The element c is
+   unique up to the deck group, which is the intersection of C_Gamma and C_T.
+4. k permutes the Gamma-components and c permutes the T-components. Both map
+   annuli to annuli, and k(A) = c(A) for every annulus A. So the pair (k, c) is an
+   automorphism of the tree of d12 Lemma 1, and it fixes a vertex.
+5. Suppose c = 1 (the tuple itself returns). Then k maps every Gamma-component Y
+   to itself. On Y it is trivial or it moves every sheet. If it is nontrivial, Y
+   has at most two annuli. With one annulus, k has order 2 on Y and fixes one
+   regular point of Y, or order 3 and fixes one zero. With two annuli, k fixes no
+   a-point and no b-point of Y.
+
+Proof.
+
+- Part 2. The tuple after m twists is conjugate to t by some sigma. Then sigma
+  fixes g_c and g_d, so sigma lies in C_T. And sigma o h^-m fixes g_a and g_b, so
+  it lies in C_Gamma. So h^-m lies in C_T C_Gamma. The converse reads the same
+  lines backwards.
+- Part 3. The label of the a-point through s sits on sheet h^-m(s) after the
+  twists. The conjugation c carries that sheet to c(h^-m(s)) = k(s). Two choices
+  of c differ by an element that centralises both groups, hence G.
+- Part 4. k commutes with h because h is in Gamma. So k maps cycles of h to
+  cycles of h. The same holds for c. For s in an annulus A, k(s) = c(h^-m(s)) and
+  h^-m(s) is in A. So k(A) meets c(A), and k(A) = c(A). Incidence is preserved.
+  An automorphism of a finite tree fixes a vertex or an edge. This one preserves
+  the two colours of vertices, so a fixed edge has two fixed ends.
+- Part 5. k = h^-m is a power of h, so it fixes every annulus and every
+  Gamma-component Y. On Y it commutes with the transitive group Gamma, so it is a
+  deck map of the three-point cover Y. Deck maps act freely on sheets. By d12
+  Lemma 1 the capped component is a sphere. A nontrivial deck map of finite order
+  on a sphere is a rotation with exactly two fixed points. It fixes the centre of
+  every capped annulus. So Y has at most two annuli. A fixed point other than a
+  centre is a ramified a-point or b-point, and the order of k divides its cycle
+  length.
+
+For x = c and x = d, apply the lemma to the arc-adapted tuple, as in d12 Lemma T.
+
+Check (`twistcheck.py`, arc a-b, every state of every saved orbit, n = 4 to 8):
+
+| n | twist steps | returns | literal returns | k trivial on regular a-points | nontrivial components, 1 annulus | 2 annuli |
+| --- | --- | --- | --- | --- | --- | --- |
+| 4 | 35 | 21 | 19 | 10 | 14 | 3 |
+| 5 | 519 | 153 | 130 | 137 | 28 | 4 |
+| 6 | 4,114 | 1,128 | 952 | 897 | 306 | 22 |
+| 7 | 47,797 | 9,407 | 7,921 | 8,633 | 1,940 | 84 |
+| 8 | 532,691 | 84,987 | 74,343 | 79,659 | 12,864 | 507 |
+
+The script asserts parts 1, 2 (both directions, by brute force over C_T), 3, and
+5 at every step. No assertion fails. Part 4 follows from parts 2 and 3 and has no
+separate check.
+
+What H1 gives: one state decides every cusp element at that state. A literal
+twist element is a product of involutions, 3-cycles, and free rotations on the
+components with at most two annuli. The pinch of d12 Corollary T1 is the
+one-annulus case of order 2 about the mirror.
+
+### 1.4 Proposition H2 (M_t, the cusp group, and the Hurwitz curve) `[PROVED]` `[CHECKED n <= 10]`
+
+Let O be the plain orbit and N = |O|. The pure mapping class group of the sphere
+with four marked points is free on T_b and T_d. The classes T_b, T_c, and T_d
+are its three peripheral classes. `[CITED, from memory: Farb and Margalit, A
+Primer on Mapping Class Groups, Section 4.2]` Let X be the cover of the thrice-punctured sphere with
+fibre O. Its punctures are the cycles of T_b, T_c, and T_d on O. Its closure has
+genus g with 2g = 2 + N - (number of cusps). Let D be the image of the deck group
+in M_t.
+
+**Statement.** Nbar D is normal in M_t, and M_t / (Nbar D) is a quotient of the
+fundamental group of the closed surface of genus g. So 2g elements generate M_t
+modulo Nbar D.
+
+Proof. The stabiliser S of t is the fundamental group of the punctured curve X.
+The label action is a surjective homomorphism rho from S to M_t / D. The kernel K
+of the map from S to the fundamental group of the closed curve is the normal
+closure of the peripheral elements. Those are the conjugates of the loops T_x^w
+based at the states u. The image of a normal closure under a surjection is the
+normal closure of the image. So rho(K) = Nbar D / D, and rho induces a surjection
+from S / K to M_t / (Nbar D).
+
+
+codex
+A cylinder test needs one correction: ordinary cylinders may contain removable corner blockers. I’m using the regular lift graph, which stops at every physical corner. A group-action argument then gives a useful sufficient condition: a visibility component containing more than half of a transitive finite orbit makes every pair in that orbit visible.
+
+exec
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 python3 - <<'PY'
+import sys,time,resource
+resource.setrlimit(resource.RLIMIT_CPU,(240,240))
+sys.path.insert(0,'.context/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d10-mechanisms')
+from roomtools import *
+from hurwitz import arc_components
+st=time.process_time()
+V=[(-1,-1),(-1,1),(0,1),(0,2),(1,2),(1,3),(3,3),(3,2),(4,2),(4,1),(5,1),(5,0),(3,0),(3,1),(1,1),(1,-1),(2,-1),(2,-3),(1,-3),(1,-2),(0,-2),(0,-1)]
+Q={(0,0),(1,0),(1,1),(2,1),(2,2)}
+P6=Q|{(i,-j-1) for i,j in Q}|{(5-i,-j-1) for i,j in Q}|{(i,5-j) for i,j in Q}
+for label,P,S,T in [('Q22',cells_from_vertices(V),(0,0),(2,2)),('P6',P6,(1,0),(3,-2))]:
+ R,t=room_tuple(P,S);pt,L=initial_pt(t[0]);part=class_congruence(t,[1,2,3])
+ fibers={}
+ for cyc in cycles(t[0]):
+  if len(cyc)==2:fibers.setdefault(a_image(t,part,cyc[0])[0],[]).append(pt[cyc[0]])
+ print(label,'q',sum(z==2 for z in L),'fibres',fibers)
+ for x in [1,2,3]:
+  cs=[sorted(c) for c in arc_components(t[0],pt,L,t[x])]
+  cs+= [[p] for p,l in enumerate(L) if l==2 and not any(p in C for C in cs)]
+  print('class','abcd'[x],'components',cs,'majorities',{f:max((len(set(cs0)&set(F)) for cs0 in cs),default=0) for f,F in fibers.items()})
+print('CPU_seconds',time.process_time()-st)
+PY" in .
+ succeeded in 33ms:
+Q22 q 6 fibres {0: [0, 1, 7], 2: [4, 5, 6]}
+class b components [[0, 1], [4], [5], [6], [7]] majorities {0: 2, 2: 1}
+class c components [[0], [1], [4], [5], [6], [7]] majorities {0: 1, 2: 1}
+class d components [[5, 6], [0], [1], [4], [7]] majorities {0: 1, 2: 2}
+P6 q 8 fibres {0: [0, 1, 2, 11], 2: [6, 7, 8, 9]}
+class b components [[0, 1], [2], [6], [7], [8], [9], [11]] majorities {0: 2, 2: 1}
+class c components [[8, 9], [0], [1], [2], [6], [7], [11]] majorities {0: 1, 2: 2}
+class d components [[6, 7], [8, 9], [0], [1], [2], [11]] majorities {0: 1, 2: 2}
+CPU_seconds 0.0009210000000000051
+
+exec
+/bin/zsh -lc "ls -la .context/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d3-two-mechanisms; sed -n '1,230p' .context/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d3-two-mechanisms/audit.md" in .
+ succeeded in 0ms:
+total 152
+drwxr-xr-x@ 14 ddwang  staff    448 Nov  9 18:27 .
+drwxr-xr-x@ 49 ddwang  staff   1568 Nov 12 14:08 ..
+drwxr-xr-x@  5 ddwang  staff    160 Nov  9 18:15 __pycache__
+-rw-r--r--@  1 ddwang  staff  28719 Nov  9 18:43 audit.md
+-rw-r--r--@  1 ddwang  staff   3958 Nov  9 18:04 crosscheck.py
+-rw-r--r--@  1 ddwang  staff   2918 Nov  9 18:12 cylcount.py
+-rw-r--r--@  1 ddwang  staff    696 Nov  9 18:43 deepen-q22-large.log
+-rw-r--r--@  1 ddwang  staff   1764 Nov  9 18:02 deepen.py
+-rw-r--r--@  1 ddwang  staff   1914 Nov  9 18:15 exceptional.log
+-rw-r--r--@  1 ddwang  staff   2131 Nov  9 18:15 exceptional.py
+-rw-r--r--@  1 ddwang  staff   7197 Nov  9 18:06 leafcheck.py
+-rw-r--r--@  1 ddwang  staff   3510 Nov  9 18:17 lemma1_check.py
+-rw-r--r--@  1 ddwang  staff   2849 Nov  9 18:14 onecyl_verify.py
+-rw-r--r--@  1 ddwang  staff   1988 Nov  9 18:06 textbook-rooms.log
+# Audit of direction 3: two mechanisms of darkness
+
+Independent audit, 2026-11-09. Scope: Claim 1, Claim 2, and Target 3 of
+direction 3 in `fable/research-directions-2026-11-09.md`.
+
+Every statement carries one of four labels:
+
+- **PROVED**: the argument is in this file.
+- **CITED**: an outside theorem, with source and theorem number.
+- **CHECKED BY COMPUTATION**: exact integer computation, with the command.
+- **CONJECTURAL**: not proved here or elsewhere.
+
+This audit ran no search for rooms. All computations use the 22-wall room of
+the record and four textbook shapes. Nothing here is independently reviewed.
+
+## Verdicts
+
+1. **Claim 1 is false as stated and true after one correction.** The "only if"
+   half holds. The "if" half fails for the 12-wall cross. The correct statement
+   is Lemma 1. The sieve sketch does not prove either half.
+2. **Claim 2 is a classification by fold class, not by mechanism.** Torus-level
+   blocking alone never proves darkness when the room has a transparent lattice
+   point. "Sheet-arrival failure" is the whole illumination problem for
+   non-corner pairs, renamed.
+3. **The record has a real gap for non-A pairs.** The `W <= 21`, `k <= 6`
+   theorem covers interior A pairs only. Outside the family theorems, rational
+   non-A pairs are unproved for `9 <= W <= 21`. The record states this limit
+   itself.
+4. **Target 3 is proved for the 22-wall room and open in general.** The
+   22-wall room has one dark pair among all real interior pairs: `(0,0)`,
+   `(2,2)` (Theorem Q22). The proof uses a one-cylinder lemma (Lemma A) that
+   needs no outside theorem.
+5. **The cylinder method has a proved limit.** The cross has no one-cylinder
+   direction (Proposition X). Symmetric rooms need a different lemma.
+
+## Setting and notation
+
+- `P` is a simple orthogonal polygon with vertices in `Z^2`. The vertex
+  x-coordinates have gcd 1 after translation, and so do the y-coordinates.
+- `K = (Z/2)^2` acts by sign changes. `M` is the unfolding: four copies
+  `(P, eps)`, `eps` in `K`, glued along walls.
+- The map `(x, eps) -> eps x` sends `M` to the torus `E = R^2 / 2Z^2`. It is a
+  translation cover. Lattice points of `P` map to `E[2] = Z^2 / 2Z^2`.
+- `F : P -> [0,1]^2` is the fold. `F(S) = F(T)` holds exactly when `T` lies in
+  `gamma S + 2Z^2` for some `gamma` in `K`.
+- `tau` is the element `-1` of `K` acting on `M`. Its fixed points are exactly
+  the corner lifts. `DP = M / tau` is the double of `P`, a sphere.
+- `Sigma` is the set of corner lifts in `M`. A geodesic of `M` that avoids
+  `Sigma` projects to a legal billiard path.
+- `C` is the set of **corner classes**: the classes in `E[2]` of the corners of
+  `P`.
+- A **candidate** for `(S, T)` is a segment from `s = S` to a point `t'` in
+  `gamma T + 2Z^2`, with `t' != s`. A candidate is **C-blocked** when its open
+  segment contains a lattice point whose class is in `C`. A candidate is
+  **clean** when its open segment contains no lattice point.
+- A pair is **dark** when no legal billiard path joins `S` to `T`.
+
+**Fact 0 (PROVED).** `C` has at least three elements.
+
+Proof. Walk around the boundary. Each wall changes one coordinate. The vertex
+classes form a closed walk in `E[2]` whose steps change at most one coordinate
+parity. Both x-parities occur, because the x-coordinates have gcd 1. Both
+y-parities occur for the same reason. A connected walk that sees both x-values
+and both y-values visits at least three classes.
+
+Both cases occur. The cross has `|C| = 3`. The 22-wall room has `|C| = 4`.
+
+## Claim 1: the torus-level lemma
+
+### Lemma 1 (PROVED)
+
+Fix a point `s` in `R^2` and one image class `u + 2Z^2`, where `u = gamma t`.
+
+- **(a) Generic class.** Suppose `u + s` is not in `2Z^2`. Suppose also that
+  `s` is not a lattice point or `u - s` is not in `2Z^2`. Then the class
+  contains a clean candidate.
+- **(b) Antipodal class.** Suppose `u + s` is in `2Z^2` and `s` is not a
+  lattice point. Then every candidate in the class has a lattice midpoint.
+  Every candidate in the class is C-blocked if and only if `C = E[2]`.
+- **(c) Lattice class.** Suppose `s` is a lattice point and `u - s` is in
+  `2Z^2`. Then every candidate in the class is C-blocked if and only if `C`
+  contains the three classes other than the class of `s`.
+
+**Corollary 1 (PROVED).** Every candidate over all four image classes is
+C-blocked if and only if both conditions hold:
+
+1. `S` and `T` are lattice points with `S = T` mod 2. Equivalently,
+   `F(S) = F(T)` is a pillow corner.
+2. `C` contains the three classes other than the class of `S`.
+
+By Fact 0, condition 2 fails exactly when `|C| = 3` and the class of `S` is a
+corner class.
+
+### Proof of Corollary 1
+
+This short proof does not need parts (a) and (b).
+
+The four image classes of `T` form one orbit of the reflection group of the
+unit-square tiling. Let `Q` be a closed unit square that contains `S`. Exactly
+one image `T*` of `T` lies in `Q`.
+
+- If `T* != S`, the segment from `S` to `T*` lies in `Q`. The lattice points of
+  `Q` are its four vertices. A vertex of a convex set is not interior to a
+  segment of that set. The candidate is clean.
+- If `T* = S` and `S` has a non-integer coordinate, say `s2`, reflect `S`
+  across a vertical side of `Q` that does not contain `S`. The segment from `S`
+  to its mirror image is horizontal at a non-integer height. The candidate is
+  clean. The case of a non-integer `s1` is the same with a horizontal side.
+- If `T* = S` and `S` is a lattice point, the candidates are `t' = s + 2m`,
+  `m != 0`. Write `m = g m0` with `m0` primitive. The lattice points of the
+  open segment are `s + k m0`, `0 < k < 2g`. For `g = 1` the only lattice point
+  is `s + m0`. Its class is the class of `s` plus the class of `m0`. Primitive
+  vectors realize all three nonzero classes. So all candidates are C-blocked
+  exactly when `C` contains the three other classes. Conversely, when `C`
+  contains them, the point `s + m0` blocks every candidate.
+
+### Proof of Lemma 1 (a) and (b)
+
+**(b).** Each candidate is `t' = -s + 2m`, with midpoint `m` in `Z^2`. Fix a
+class `e`. Let `m` be the vertex of class `e` of a unit square that contains
+`s`. The half segment from `s` to `m` lies in that square, so it has no lattice
+point before `m`. The other half is the point reflection through `m`, which
+preserves `Z^2`. So this candidate meets `Z^2` only at `m`. If `C` omits `e`,
+this candidate is not C-blocked. If `C = E[2]`, the midpoint blocks every
+candidate.
+
+**(a), first case.** If `u - s` is in `2Z^2`, then `s` is not a lattice point.
+Use `s + (2,0)` when `s2` is not an integer, and `s + (0,2)` otherwise.
+
+**(a), second case.** Suppose `u - s` is not in `2Z^2`. Choose `t'` in the
+class with `|t'_i - s_i| <= 1` for both coordinates. If the candidate is clean,
+stop. Otherwise a lattice point `z` lies on the open segment. Translation by
+`z` preserves all hypotheses, so take `z = 0`. Reflect so that
+`s = (-a, -b)` with `a, b >= 0`. Then `t' = (mu a, mu b)` with `mu > 0`,
+`(1 + mu) a <= 1`, and `(1 + mu) b <= 1`. The antipodal condition is
+`mu = 1`, which the hypothesis excludes.
+
+- If `b > 0`, use `t'' = t' - (2, 0)`. The open segment meets a vertical
+  integer line only at `x = -1`. There
+  `y = b (mu - 1) / (2 - (1 + mu) a)`. The denominator is at least 1, so
+  `|y| <= b |mu - 1| < b (1 + mu) <= 1`. Also `y != 0`. So `y` is not an
+  integer and the candidate is clean.
+- If `b = 0`, use `t'' = t' + (0, 2)`. The open segment meets a vertical
+  integer line only at `x = 0`, where `y = 2 / (1 + mu)`. This value lies in
+  `(0, 2)` and equals 1 only for `mu = 1`. The candidate is clean.
+
+**(c)** is the third case of the proof of Corollary 1.
+
+**CHECKED BY COMPUTATION.** `lemma1_check.py` compares Lemma 1 with brute force
+for all `s` in `(1/N) Z^2`, all image classes, and all admissible `C`, for
+`N <= 6`. Output: `45500 (s, image class, C) cases agree`.
+
+### Counterexample to the "if" half
+
+**PROVED and CHECKED BY COMPUTATION.** Take the cross: the union of
+`[0,4] x [1,3]` and `[1,3] x [0,4]`. Its 12 corners have classes `(1,0)`,
+`(0,1)`, and `(1,1)`. Take `S = (1,2)` and `T = (3,2)`. Both are interior
+lattice points of class `(1,0)`, so `F(S) = F(T)` is a pillow corner.
+
+The straight segment from `S` to `T` meets `Z^2` only at `(2,2)`. That point is
+interior and its class `(0,0)` is not a corner class. The pair is lit by the
+direct segment. `leafcheck.py cross 1 20` reports 5 interior lattice points and
+0 unjoined pairs.
+
+So "`F(S) = F(T)` is a pillow corner" does not imply torus-level blocking.
+
+### The sieve sketch does not work
+
+The sketch equates "blocked" with "not primitive in `L = Z^2 + Z s + Z beta`".
+That equivalence is false.
+
+**PROVED.** Take `s = (sqrt 2, 0)` and `t' = (3, 0)`. Then
+`L = Z^2 + Z (sqrt 2, 0)` has rank 3, and `d = t' - s` is primitive in `L`.
+The segment from `s` to `t'` passes through `(2, 0)`.
+
+A lattice point on the segment means `z - s = lambda d` for a real `lambda`.
+That is a statement about a real multiple of `d`, not about `d / p` in `L`.
+The sketch also ignores which lattice classes are corner classes.
+
+## Claim 2: the two mechanisms
+
+**Verdict.** Keep the fold-class split. Drop the claim that the two classes
+are two mechanisms.
+
+- **PROVED (Corollary 1).** If `F(S) = F(T)` is not a pillow corner, a clean
+  candidate exists. So torus-level blocking never explains darkness there.
+  This holds for every pair, rational or not. The phrase "generic rational
+  position" in the memo is too narrow.
+- **PROVED (Corollary 1).** If `S` and `T` are lattice points of different
+  classes, a clean candidate also exists.
+- **Torus-level blocking is not a darkness proof.** A C-blocked candidate can
+  pass through a transparent lattice point on `M` and miss every corner. The
+  22-wall room has `k = 4` transparent lattice points. Its darkness proof in
+  `illumination-k4-codex/restricted-theorem-note/` uses the fold onto the
+  five-square staircase, which is sheet data.
+- So every dark pair needs a sheet-level argument. "Sheet-arrival failure" for
+  non-corner pairs has no extra content: it restates "dark although clean
+  candidates exist".
+
+**Heuristic, not a proof.** A deck involution `iota` with derivative `-1`
+blocks the pair `(x, iota x)` when all its fixed points are singular. On a
+room unfolding the only such involution is `tau`. For a non-corner point,
+`tau` removes only the antipodal lift class, which is Lemma 1 (b). Three other
+classes keep clean candidates. A non-corner dark pair therefore needs an
+obstruction that is not an involution. The Heisenberg control has that kind of
+obstruction. This paragraph explains why no planar example is known. It does
+not exclude one.
+
+## Literature and record coverage for non-A pairs
+
+### Literature (CITED)
+
+Theorem numbers follow the arXiv versions read during this audit.
+
+- **Lelièvre, Monteil, and Weiss, arXiv 1407.2975, Theorem 2.** On any
+  translation surface, each point fails to illuminate at most finitely many
+  points.
+- **Same paper, Theorem 11 (journal Theorem 10).** On a square-tiled surface
+  the non-illuminating pairs form a finite set plus finitely many embedded
+  translation surfaces. The record uses this theorem for rationality.
+- **Wolecki, arXiv 1905.09358v3, Theorem 1.2 (i) and Lemma 2.1.** A rational
+  polygon has finitely many dark pairs.
+- **Hubert, Schmoll, and Troubetzkoy, arXiv math/0602394, Theorem 1 and
+  Theorem 2.** The dark pairs are countable on a prelattice surface and finite
+  on a Veech surface.
+- **Same paper, Theorem 8.** Non-illuminable configurations are the involution
+  pairs and "some pairs of periodic points". The paper states that those pairs
+  need a case-by-case check.
+- **Same paper, Lemma 30.** Non-periodic points illuminate themselves.
+- **Same paper, Lemma 32.** On staircase covers of `R^2 / 2Z^2` branched over
+
+codex
+The remaining gap is substantial: the component bound controls paths, but leaves arbitrarily many cycle components. I also found a stronger consequence of d36: with at least three corner classes, area \(>5r\) forces every canonical class quotient to be the unit pillowcase. Large rooms therefore become certificate-free; the area bound does not eliminate them.
+
+exec
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 python3 - <<'PY'
+import sys,time,resource
+resource.setrlimit(resource.RLIMIT_CPU,(200,200))
+sys.path.insert(0,'.context/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d10-mechanisms')
+from roomtools import *
+st=time.process_time()
+V=[(-1,-1),(-1,1),(0,1),(0,2),(1,2),(1,3),(3,3),(3,2),(4,2),(4,1),(5,1),(5,0),(3,0),(3,1),(1,1),(1,-1),(2,-1),(2,-3),(1,-3),(1,-2),(0,-2),(0,-1)]
+Q={(0,0),(1,0),(1,1),(2,1),(2,2)}
+P6=Q|{(i,-j-1) for i,j in Q}|{(5-i,-j-1) for i,j in Q}|{(i,5-j) for i,j in Q}
+for label,P,S,T in [('Q22',cells_from_vertices(V),(0,0),(2,2)),('P6',P6,(1,0),(3,-2))]:
+ R,t=room_tuple(P,S);LS=lifts(R,t,S,S);LT=lifts(R,t,T,S)
+ print(label,'area',len(P),'r',ledger(P,S)['r'])
+ for x,cl in [('b',[1]),('c',[2]),('d',[3]),('*',[1,2,3])]:
+  B=class_congruence(t,cl);si={a_image(t,B,s[0])[0] for s in LS};ti={a_image(t,B,q[0])[0] for q in LT}
+  print(x,'blocks',B,'S_images',sorted(si),'T_images',sorted(ti),'all_pairs_separated',si.isdisjoint(ti),'quotient_types',[cycle_type(induced(g,B)) for g in t])
+ print('R_y_block_counts',[len(closure_partition(len(P),t,[(c[0],s) for c in cycles(t[y]) for s in c[1:]])) for y in (1,2,3)])
+print('CPU_seconds',time.process_time()-st)
+PY" in .
+ succeeded in 61ms:
+Q22 area 15 r 9
+b blocks [[0, 1, 14], [2, 5, 13], [3, 4, 12], [6, 9, 11], [7, 8, 10]] S_images [0] T_images [2] all_pairs_separated True quotient_types [[2, 2, 1], [3, 1, 1], [3, 1, 1], [3, 1, 1]]
+c blocks [[0], [1], [2], [3], [4], [5], [6], [7], [8], [9], [10], [11], [12], [13], [14]] S_images [0, 1] T_images [5, 6] all_pairs_separated True quotient_types [[2, 2, 2, 2, 2, 2, 1, 1, 1], [3, 3, 3, 2, 2, 1, 1], [3, 3, 3, 1, 1, 1, 1, 1, 1], [3, 3, 3, 2, 2, 1, 1]]
+d blocks [[0, 1, 14], [2, 5, 13], [3, 4, 12], [6, 9, 11], [7, 8, 10]] S_images [0] T_images [2] all_pairs_separated True quotient_types [[2, 2, 1], [3, 1, 1], [3, 1, 1], [3, 1, 1]]
+* blocks [[0, 1, 14], [2, 5, 13], [3, 4, 12], [6, 9, 11], [7, 8, 10]] S_images [0] T_images [2] all_pairs_separated True quotient_types [[2, 2, 1], [3, 1, 1], [3, 1, 1], [3, 1, 1]]
+R_y_block_counts [1, 1, 1]
+P6 area 20 r 12
+b blocks [[0, 1, 2, 19], [3, 6, 7, 17], [4, 5, 8, 18], [9, 12, 13, 15], [10, 11, 14, 16]] S_images [0] T_images [2] all_pairs_separated True quotient_types [[2, 2, 1], [3, 1, 1], [3, 1, 1], [3, 1, 1]]
+c blocks [[0, 1, 2, 19], [3, 6, 7, 17], [4, 5, 8, 18], [9, 12, 13, 15], [10, 11, 14, 16]] S_images [0] T_images [2] all_pairs_separated True quotient_types [[2, 2, 1], [3, 1, 1], [3, 1, 1], [3, 1, 1]]
+d blocks [[0, 1, 2, 19], [3, 6, 7, 17], [4, 5, 8, 18], [9, 12, 13, 15], [10, 11, 14, 16]] S_images [0] T_images [2] all_pairs_separated True quotient_types [[2, 2, 1], [3, 1, 1], [3, 1, 1], [3, 1, 1]]
+* blocks [[0, 1, 2, 19], [3, 6, 7, 17], [4, 5, 8, 18], [9, 12, 13, 15], [10, 11, 14, 16]] S_images [0] T_images [2] all_pairs_separated True quotient_types [[2, 2, 1], [3, 1, 1], [3, 1, 1], [3, 1, 1]]
+R_y_block_counts [1, 1, 1]
+CPU_seconds 0.0013159999999999977
+
+codex
+I have a conditional visibility-to-certificate theorem under a classwise joint-majority hypothesis. It uses affine return orbits and component sizes, without replacing straight paths by arbitrary monodromy words. A rescaled L-room from d25 shows the criterion is non-vacuous. I have not proved that \(r\le8\) forces the hypothesis. Both named dark rooms return their staircase certificates before this test is needed.
+
+codex
+**PROVED — conditional result.** The visibility-to-certificate implication holds under a named **classwise joint-majority hypothesis**, defined below. The proof uses affine return maps and genuine straight trajectories; it never substitutes arbitrary monodromy words for trajectories.
+
+**GUESSED — scope.** I have not proved that \(r\le8\) forces this hypothesis. The unrestricted visibility-to-certificate statement remains open.
+
+**1. PROVED — the exact directional object.**
+
+Work with the same-class interior lattice marks of d35–d36. Put \(Q=DP\), and let \(V\) be its regular points over the A pillowcase pole.
+
+For a primitive direction of class \(x\in\{b,c,d\}\), lift the corresponding pillowcase arc \(A\to x\). Delete every vertex of cone angle \(\pi\) or \(3\pi\), retaining only regular \(2\pi\) vertices. The remaining graph has degree at most two.
+
+Two regular A points are joined in that direction exactly when they belong to one component of this regular graph.
+
+*Proof.* Following consecutive edges is straight continuation through regular points. Poles and zeros are precisely physical corner lifts and stop the trajectory. A component is a path or cycle, along which any two A vertices connect.
+
+This also explains why “a cylinder through both points” needs care. On the unfolding, ordinary cylinders can contain removable corner blockers. Moreover, a valid segment can lie on a critical leaf between blockers. The regular lift graph handles both issues.
+
+**2. PROVED — the affine averaging lemma.**
+
+Let a finite group \(H\) act on a finite set of regular A points through affine return maps preserving physical corner lifts and direction class \(x\). Let \(O_i,O_j\) be two \(H\)-orbits.
+
+Suppose one regular directional component \(C\) satisfies
+\[
+\boxed{\frac{|C\cap O_i|}{|O_i|}
+      +\frac{|C\cap O_j|}{|O_j|}>1.}
+\]
+Then every distinct pair \(p\in O_i,q\in O_j\) is \(x\)-illuminated.
+
+*Proof.* For uniformly chosen \(h\in H\),
+\[
+\Pr(hp\in C)=\frac{|C\cap O_i|}{|O_i|},
+\qquad
+\Pr(hq\in C)=\frac{|C\cap O_j|}{|O_j|}.
+\]
+The strict inequality forces some \(h\) with both images in \(C\). They connect along one straight trajectory. Pulling it back by \(h^{-1}\) gives a straight, corner-avoiding trajectory from \(p\) to \(q\). The direction remains in class \(x\).
+
+Here \(H\) means the finite **point-permutation image of affine return maps**, not the sheet monodromy group.
+
+**PROVED — useful consequences.**
+
+- If \(H\) is transitive and \(|C|>|V|/2\), every pair in \(V\) illuminates.
+- In a transitive orbit of size two or three, one visible pair suffices.
+- For a specified dark pair in orbits \(O_i,O_j\), every directional component must satisfy the reverse inequality, with sum at most one.
+
+An exact refinement uses unordered-pair orbits: if a component contains one pair from an \(H\)-orbit of pairs, every pair in that orbit illuminates. Thus a dark pair-orbit makes every directional component an independent set in its orbital graph.
+
+**3. PROVED — conditional visibility-to-certificate theorem.**
+
+For each \(x\), form the canonical quotient
+\[
+\phi_x:Q\to N_x=Q/B_x.
+\]
+Partition \(V\) into fibres \(F\) of \(\phi_x\).
+
+Every regular \(x\)-directional component lies within one such fibre.
+
+*Proof.* Its odd checkpoints map to poles of \(N_x\): they cannot map to zeros because they are regular upstairs. At a pole the projected trajectory folds back. Consecutive even A checkpoints therefore have the same image. Repeat along the component.
+
+Define the **classwise joint-majority hypothesis**:
+
+> For every class \(x\) and every fibre \(F\), choose a subgroup of affine return maps preserving \(F\) and direction class \(x\). For each pair of its point-orbits \(O_i,O_j\), some regular component \(C\subset F\), in a direction of class \(x\), satisfies the boxed density inequality.
+
+This is a finite group-and-component condition. It asks for component sizes and orbit intersections, rather than a trajectory for every endpoint pair.
+
+Under this hypothesis,
+\[
+\phi_x(\sigma)=\phi_x(\tau)
+\quad\Longrightarrow\quad
+\sigma,\tau\text{ are }x\text{-illuminated}.
+\]
+This follows directly from the averaging lemma.
+
+Consequently, if the physical pair is dark, \(B_x\) separates every source/target lift pair for **each** \(x\). The three canonical quotients therefore supply per-class parity certificates.
+
+No amalgamation assumption is used. Under this hypothesis, rigid certificates are unnecessary.
+
+**4. PROVED — a non-vacuous geometric special case.**
+
+Consider the rescaled L-room already used in d25:
+\[
+P=([0,4]\times[0,2])\cup([0,2]\times[2,4]).
+\]
+Its odd-odd interior points are
+\[
+S=(1,1),\quad T=(3,1),\quad U=(1,3),
+\]
+with front/back lifts \(s_\pm,t_\pm,u_\pm\) in \(Q\).
+
+The horizontal decomposition has circumferences \(8,4\) and heights \(2,2\). A horizontal multitwist of shear four fixes the boundary saddle connections and acts on these six points as
+\[
+h=(s_+\ t_-)(s_-\ t_+).
+\]
+The analogous vertical multitwist acts as
+\[
+v=(s_+\ u_-)(s_-\ u_+).
+\]
+Both preserve direction parity classes.
+
+Their finite permutation image has two orbits:
+\[
+O_1=\{s_+,t_-,u_-\},\qquad
+O_2=\{s_-,t_+,u_+\}.
+\]
+One horizontal regular component contains
+\[
+C=\{s_+,s_-,t_+,t_-\}.
+\]
+It contains two-thirds of each orbit. Every orbit-pair density sum is therefore \(4/3\). The averaging lemma proves that all six regular A points pairwise illuminate, using directions of horizontal parity.
+
+This example uses a return subgroup with **two** point-orbits. It does not assume the abandoned pair-transitivity lemma. It is an analytical construction, not a computational search.
+
+**5. PROVED — why the cone count does not establish joint majority.**
+
+Let
+\[
+w_y=p_y+3z_y
+\]
+count corner prongs over class \(y\). Then \(\sum_yw_y=4r+4\).
+
+For one arc \(A\to x\), every path component of the regular graph has two missing edge incidences. Deleting corner vertices supplies at most \(w_A+w_x\) such incidences. Therefore
+\[
+p_x\le\frac{w_A+w_x}{2}\le2r+2
+\]
+for the number of regular path components in \(Q\), including isolated vertices. This is the doubled-polygon version of d25’s unfolding bound.
+
+But cycle components remain uncontrolled. Rectangles already have arbitrarily many discrete regular-leaf cycles as their dimensions increase. Thus this inequality does not force one component to occupy a majority of a return orbit.
+
+Likewise, one cusp controls direction orbits, not automatically the action on endpoint fibres. A separate point-action argument is still needed.
+
+**6. PROVED — strengthen the d36 area reduction, but keep its direction straight.**
+
+Assume the corners occupy at least three parity classes, as in normalized presentations.
+
+The d36 proof actually establishes:
+\[
+N_x\ne PC\quad\Longrightarrow\quad n\le5r,
+\]
+whether or not \(N_x\) separates the chosen pair. Separation was used only to exclude \(N_x=PC\).
+
+Indeed, writing \(\delta=\deg(Q\to N_x)\), \(d=\deg(N_x\to PC)\), and \(z=z_{N_x}\), that proof gives
+\[
+d\le4z+1,\qquad
+N_x\ne PC\Rightarrow z\ge1,\qquad
+\delta z\le r.
+\]
+Hence \(n=\delta d\le5r\).
+
+Therefore
+\[
+\boxed{n>5r\Longrightarrow B_b=B_c=B_d=\text{one-block partition}.}
+\]
+Each canonical rigid partition \(R_y\) is coarser than \(B_y\), since it merges all cycles over \(y\), not merely 2-cycles. Thus all \(R_y\) are also one-block partitions in this range.
+
+For normalized \(r\le8\), rooms of area greater than 40 are consequently **certificate-free for these canonical parity/rigid mechanisms**. The area bound does not eliminate them; the proposed theorem must prove them illuminated.
+
+Conversely, a proper one-class quotient has \(\delta\le r\le8\). Its regular A fibres have at most eight points; fibres over target poles have at most four regular preimages. This supplies a bounded fibre problem in the proper-quotient branch.
+
+**7. PROVED — the two named dark-room checks.**
+
+Using \(b=(1,0),c=(1,1),d=(0,1)\) relative to the marks, the fixed computations give:
+
+| Room | \(B_b\) | \(B_c\) | \(B_d\) | \(B_*\) |
+|---|---|---|---|---|
+| 22-wall room | Degree-three staircase quotient | Identity | Same staircase quotient | Same staircase quotient |
+| P6 | Degree-four staircase quotient | Same | Same | Same |
+
+Every listed partition separates all four endpoint lift pairs.
+
+The common target has types
+\[
+a:(2,2,1),\qquad b,c,d:(3,1,1),
+\]
+so it is the staircase double. Both source lifts map to one regular A point and both target lifts to the other. The canonical rigid partitions have one block in both rooms.
+
+Thus the certificate-producing procedure returns their staircase certificates immediately. It never invokes a majority argument between points in different fibres.
+
+The static visibility checks also show:
+
+- In the 22-wall room, the common regular A fibres have sizes \(3+3\). The original basis gives a two-point component in one fibre at \(b\), and in the other at \(d\).
+- In P6, the fibres have sizes \(4+4\). The checked original-basis components have size at most two in either fibre. Exactly half is insufficient for the strict majority argument.
+
+These figures are not a verification of the joint-majority hypothesis over their return actions. No such verification is needed for their already separating certificates.
+
+The checks used only the original three arc graphs and canonical partition closures. Their timed sections totalled under 0.003 CPU seconds, excluding imports. No modular-orbit, ray, direction, or reflection-word discovery search was run.
+
+**CITED — existing closed branch.** d2-review and the \(k\le6\) theorem already illuminate the \(r\le8\) case with a non-unit common parity factor. The unresolved cases therefore have \(N_{\min}=PC\). A proper *one-class* quotient may nevertheless remain; this is distinct from that closed common-factor branch.
+
+**GUESSED — verdict and next step.** The joint-majority theorem gives a genuine conditional solution, with a geometric example and no word-to-ray substitution. I have not derived its hypothesis from \(r\le8\), and it is only sufficient.
+
+The single next step is the **degree-three one-class fibre lemma**: prove that every affine-return pair-orbit in a three-point fibre meets a regular visibility component, or yields a rigid certificate. This isolates at most three pair-orbits and targets a proper one-class quotient rather than repeating the already closed common-factor case.
+
+My probability for the whole programme is **30%**.
+tokens used
+498,993
+**PROVED — conditional result.** The visibility-to-certificate implication holds under a named **classwise joint-majority hypothesis**, defined below. The proof uses affine return maps and genuine straight trajectories; it never substitutes arbitrary monodromy words for trajectories.
+
+**GUESSED — scope.** I have not proved that \(r\le8\) forces this hypothesis. The unrestricted visibility-to-certificate statement remains open.
+
+**1. PROVED — the exact directional object.**
+
+Work with the same-class interior lattice marks of d35–d36. Put \(Q=DP\), and let \(V\) be its regular points over the A pillowcase pole.
+
+For a primitive direction of class \(x\in\{b,c,d\}\), lift the corresponding pillowcase arc \(A\to x\). Delete every vertex of cone angle \(\pi\) or \(3\pi\), retaining only regular \(2\pi\) vertices. The remaining graph has degree at most two.
+
+Two regular A points are joined in that direction exactly when they belong to one component of this regular graph.
+
+*Proof.* Following consecutive edges is straight continuation through regular points. Poles and zeros are precisely physical corner lifts and stop the trajectory. A component is a path or cycle, along which any two A vertices connect.
+
+This also explains why “a cylinder through both points” needs care. On the unfolding, ordinary cylinders can contain removable corner blockers. Moreover, a valid segment can lie on a critical leaf between blockers. The regular lift graph handles both issues.
+
+**2. PROVED — the affine averaging lemma.**
+
+Let a finite group \(H\) act on a finite set of regular A points through affine return maps preserving physical corner lifts and direction class \(x\). Let \(O_i,O_j\) be two \(H\)-orbits.
+
+Suppose one regular directional component \(C\) satisfies
+\[
+\boxed{\frac{|C\cap O_i|}{|O_i|}
+      +\frac{|C\cap O_j|}{|O_j|}>1.}
+\]
+Then every distinct pair \(p\in O_i,q\in O_j\) is \(x\)-illuminated.
+
+*Proof.* For uniformly chosen \(h\in H\),
+\[
+\Pr(hp\in C)=\frac{|C\cap O_i|}{|O_i|},
+\qquad
+\Pr(hq\in C)=\frac{|C\cap O_j|}{|O_j|}.
+\]
+The strict inequality forces some \(h\) with both images in \(C\). They connect along one straight trajectory. Pulling it back by \(h^{-1}\) gives a straight, corner-avoiding trajectory from \(p\) to \(q\). The direction remains in class \(x\).
+
+Here \(H\) means the finite **point-permutation image of affine return maps**, not the sheet monodromy group.
+
+**PROVED — useful consequences.**
+
+- If \(H\) is transitive and \(|C|>|V|/2\), every pair in \(V\) illuminates.
+- In a transitive orbit of size two or three, one visible pair suffices.
+- For a specified dark pair in orbits \(O_i,O_j\), every directional component must satisfy the reverse inequality, with sum at most one.
+
+An exact refinement uses unordered-pair orbits: if a component contains one pair from an \(H\)-orbit of pairs, every pair in that orbit illuminates. Thus a dark pair-orbit makes every directional component an independent set in its orbital graph.
+
+**3. PROVED — conditional visibility-to-certificate theorem.**
+
+For each \(x\), form the canonical quotient
+\[
+\phi_x:Q\to N_x=Q/B_x.
+\]
+Partition \(V\) into fibres \(F\) of \(\phi_x\).
+
+Every regular \(x\)-directional component lies within one such fibre.
+
+*Proof.* Its odd checkpoints map to poles of \(N_x\): they cannot map to zeros because they are regular upstairs. At a pole the projected trajectory folds back. Consecutive even A checkpoints therefore have the same image. Repeat along the component.
+
+Define the **classwise joint-majority hypothesis**:
+
+> For every class \(x\) and every fibre \(F\), choose a subgroup of affine return maps preserving \(F\) and direction class \(x\). For each pair of its point-orbits \(O_i,O_j\), some regular component \(C\subset F\), in a direction of class \(x\), satisfies the boxed density inequality.
+
+This is a finite group-and-component condition. It asks for component sizes and orbit intersections, rather than a trajectory for every endpoint pair.
+
+Under this hypothesis,
+\[
+\phi_x(\sigma)=\phi_x(\tau)
+\quad\Longrightarrow\quad
+\sigma,\tau\text{ are }x\text{-illuminated}.
+\]
+This follows directly from the averaging lemma.
+
+Consequently, if the physical pair is dark, \(B_x\) separates every source/target lift pair for **each** \(x\). The three canonical quotients therefore supply per-class parity certificates.
+
+No amalgamation assumption is used. Under this hypothesis, rigid certificates are unnecessary.
+
+**4. PROVED — a non-vacuous geometric special case.**
+
+Consider the rescaled L-room already used in d25:
+\[
+P=([0,4]\times[0,2])\cup([0,2]\times[2,4]).
+\]
+Its odd-odd interior points are
+\[
+S=(1,1),\quad T=(3,1),\quad U=(1,3),
+\]
+with front/back lifts \(s_\pm,t_\pm,u_\pm\) in \(Q\).
+
+The horizontal decomposition has circumferences \(8,4\) and heights \(2,2\). A horizontal multitwist of shear four fixes the boundary saddle connections and acts on these six points as
+\[
+h=(s_+\ t_-)(s_-\ t_+).
+\]
+The analogous vertical multitwist acts as
+\[
+v=(s_+\ u_-)(s_-\ u_+).
+\]
+Both preserve direction parity classes.
+
+Their finite permutation image has two orbits:
+\[
+O_1=\{s_+,t_-,u_-\},\qquad
+O_2=\{s_-,t_+,u_+\}.
+\]
+One horizontal regular component contains
+\[
+C=\{s_+,s_-,t_+,t_-\}.
+\]
+It contains two-thirds of each orbit. Every orbit-pair density sum is therefore \(4/3\). The averaging lemma proves that all six regular A points pairwise illuminate, using directions of horizontal parity.
+
+This example uses a return subgroup with **two** point-orbits. It does not assume the abandoned pair-transitivity lemma. It is an analytical construction, not a computational search.
+
+**5. PROVED — why the cone count does not establish joint majority.**
+
+Let
+\[
+w_y=p_y+3z_y
+\]
+count corner prongs over class \(y\). Then \(\sum_yw_y=4r+4\).
+
+For one arc \(A\to x\), every path component of the regular graph has two missing edge incidences. Deleting corner vertices supplies at most \(w_A+w_x\) such incidences. Therefore
+\[
+p_x\le\frac{w_A+w_x}{2}\le2r+2
+\]
+for the number of regular path components in \(Q\), including isolated vertices. This is the doubled-polygon version of d25’s unfolding bound.
+
+But cycle components remain uncontrolled. Rectangles already have arbitrarily many discrete regular-leaf cycles as their dimensions increase. Thus this inequality does not force one component to occupy a majority of a return orbit.
+
+Likewise, one cusp controls direction orbits, not automatically the action on endpoint fibres. A separate point-action argument is still needed.
+
+**6. PROVED — strengthen the d36 area reduction, but keep its direction straight.**
+
+Assume the corners occupy at least three parity classes, as in normalized presentations.
+
+The d36 proof actually establishes:
+\[
+N_x\ne PC\quad\Longrightarrow\quad n\le5r,
+\]
+whether or not \(N_x\) separates the chosen pair. Separation was used only to exclude \(N_x=PC\).
+
+Indeed, writing \(\delta=\deg(Q\to N_x)\), \(d=\deg(N_x\to PC)\), and \(z=z_{N_x}\), that proof gives
+\[
+d\le4z+1,\qquad
+N_x\ne PC\Rightarrow z\ge1,\qquad
+\delta z\le r.
+\]
+Hence \(n=\delta d\le5r\).
+
+Therefore
+\[
+\boxed{n>5r\Longrightarrow B_b=B_c=B_d=\text{one-block partition}.}
+\]
+Each canonical rigid partition \(R_y\) is coarser than \(B_y\), since it merges all cycles over \(y\), not merely 2-cycles. Thus all \(R_y\) are also one-block partitions in this range.
+
+For normalized \(r\le8\), rooms of area greater than 40 are consequently **certificate-free for these canonical parity/rigid mechanisms**. The area bound does not eliminate them; the proposed theorem must prove them illuminated.
+
+Conversely, a proper one-class quotient has \(\delta\le r\le8\). Its regular A fibres have at most eight points; fibres over target poles have at most four regular preimages. This supplies a bounded fibre problem in the proper-quotient branch.
+
+**7. PROVED — the two named dark-room checks.**
+
+Using \(b=(1,0),c=(1,1),d=(0,1)\) relative to the marks, the fixed computations give:
+
+| Room | \(B_b\) | \(B_c\) | \(B_d\) | \(B_*\) |
+|---|---|---|---|---|
+| 22-wall room | Degree-three staircase quotient | Identity | Same staircase quotient | Same staircase quotient |
+| P6 | Degree-four staircase quotient | Same | Same | Same |
+
+Every listed partition separates all four endpoint lift pairs.
+
+The common target has types
+\[
+a:(2,2,1),\qquad b,c,d:(3,1,1),
+\]
+so it is the staircase double. Both source lifts map to one regular A point and both target lifts to the other. The canonical rigid partitions have one block in both rooms.
+
+Thus the certificate-producing procedure returns their staircase certificates immediately. It never invokes a majority argument between points in different fibres.
+
+The static visibility checks also show:
+
+- In the 22-wall room, the common regular A fibres have sizes \(3+3\). The original basis gives a two-point component in one fibre at \(b\), and in the other at \(d\).
+- In P6, the fibres have sizes \(4+4\). The checked original-basis components have size at most two in either fibre. Exactly half is insufficient for the strict majority argument.
+
+These figures are not a verification of the joint-majority hypothesis over their return actions. No such verification is needed for their already separating certificates.
+
+The checks used only the original three arc graphs and canonical partition closures. Their timed sections totalled under 0.003 CPU seconds, excluding imports. No modular-orbit, ray, direction, or reflection-word discovery search was run.
+
+**CITED — existing closed branch.** d2-review and the \(k\le6\) theorem already illuminate the \(r\le8\) case with a non-unit common parity factor. The unresolved cases therefore have \(N_{\min}=PC\). A proper *one-class* quotient may nevertheless remain; this is distinct from that closed common-factor branch.
+
+**GUESSED — verdict and next step.** The joint-majority theorem gives a genuine conditional solution, with a geometric example and no word-to-ray substitution. I have not derived its hypothesis from \(r\le8\), and it is only sufficient.
+
+The single next step is the **degree-three one-class fibre lemma**: prove that every affine-return pair-orbit in a three-point fibre meets a regular visibility component, or yields a rigid certificate. This isolates at most three pair-orbits and targets a proper one-class quotient rather than repeating the already closed common-factor case.
+
+My probability for the whole programme is **30%**.
