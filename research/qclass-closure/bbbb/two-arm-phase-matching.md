@@ -22,3 +22,19 @@ Use the [two-arm chart](l1-minimal-ray.md) with S=(0,2) and T=(0,8). The arms ex
 The remaining winding equation is (L+9)s−3 = 8k. For 0 < L ≤ 7, take k=0. For L > 7, the slopes (3+8k)/(L+9) have spacing strictly below 1/2, the width of the admissible open interval. Hence some integer k works. At the far wall the ray reaches physical height u+8s=5. Its return reaches the upper mouth at physical height 5+8s. All corridor bounces lie on smooth walls because both mouth hits are strict. This proves lighting for every real L > 0, including every lattice length.
 
 The previous direct chord covered L < 15. The added windings cover the entire tail for this pair. The proof leaves open general end placements where the alignment slope hits a corner or the only matched phases land at mouth endpoints. [Previous short-length bound](l1-flat-collapse.md)
+
+### Mirror partners with an arbitrary far chamber
+
+Suppose a horizontal reflection σ exchanges the arms and their near chambers. Cut the room on the symmetry axis and keep the half containing the interior lattice mark S. Assume this half consists of a fixed near chamber A, one straight horizontal arm of width w and length L, and a fixed far chamber D. Sealing the mouths must give strictly simple lattice chambers. Assume the cut has a lattice endpoint E in D on a smooth vertical wall of the full room. In the half-room E is a convex corner. Use coordinates on an adapted lattice grid for these hypotheses.
+
+Then S lights σS whenever
+
+    m = 4 max(area A, area D),    T = 1 + F_(3m−1),    L ≥ 4wT²,
+
+where F₀=0 and F₁=1. The bound works for every interior lattice S in A. The far chamber may have reflex corners.
+
+To see the endpoint extension of d124, launch its backward ray from E through the unique inward quadrant. Choose the corresponding copy on the four-copy unfolding. The launch begins at a lattice vertex of an incident square. D124's Fibonacci portal bound applies to every starting square. It counts only positive horizontal travel. The common slope interval through the first hit excludes all subsequent grid vertices on both end legs. The same phase sweep therefore joins S to E in the half-room, with a transverse arrival and no earlier corner contact. E is used only as an endpoint. [D124 portal proof and threshold](effective-chamber.md)
+
+Unfold each earlier contact with the artificial seam into the full room. The prefix still ends at E because σ fixes E. If its incoming velocity is v, the reflected reverse prefix starts with −Dσ(v). This equals specular reflection of v in the vertical wall at E. The two prefixes therefore form one legal billiard path from S to σS. [Seam-end continuation](l1-seam-parity.md)
+
+This deduction supplies the missing prefix for these mirror partners without prescribing a rational alignment slope. Its threshold depends on the fixed chambers. For two unrelated endpoint marks the reflected reverse prefix ends at σS, so that case remains open.

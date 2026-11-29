@@ -2246,3 +2246,8 @@ Added the L1-L4 proof architecture to PROGRAM.md. L1 (area bound / descent) is t
 ## 2026-11-28 23:06 HST d255 closed
 - Three stages, each predicted first. P1, P2, Q1, R1 held; Q2 failed without information.
 - Avoidable expense: a zsh word-splitting error, a guessed cap at L = 30, and a script missing the third cusp type.
+
+## 2026-11-28 23:14 HST idea round, no compute
+- Prior-work check by concept found d220 to d222: the A_n statement is their giant-monodromy open case. Same-blocker rule: stop adding evidence to it.
+- Strip-insertion monotonicity and "chord implies swap" both killed from recorded results. Entry added to RESULTS.md.
+- No route with a fillable payoff sentence remains inside the approved compute. Open decision with Daniel: pyramid search.

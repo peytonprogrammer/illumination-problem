@@ -1810,6 +1810,24 @@ by a real path. G2, different-parity pairs and 45-degree rooms remain open.
   of cusp parabolics by words of length at most 3. Evidence for the A_n
   statement: 23 rooms, 10 chosen against it; no proof step.
 
+- **Three ideas closed without compute** (coordinator, 2026-11-29; ARGUED
+  from recorded results, not reviewed).
+  Keywords: strip deletion, strip insertion, monotonicity, minimal rooms,
+  finite reduction, chord implies swap, two-step chord, transposition,
+  giant monodromy, single-state reachability, prior work.
+  (1) "Lit survives inserting a double strip" would reduce W ≤ 20 to
+  finitely many rooms with all gaps at most 2. It contradicts B′: scale R22
+  by 3 and delete one double strip. The result is a normalized 22-wall room
+  with n > 15, so it has no FP certificate (`fp-sharp-area.md`), and B′
+  makes the pair lit, while the scaled R22 pair is dark. Any reduction
+  lemma for W ≤ 20 has to count reflex corners.
+  (2) "Each two-step chord is a transposition in M" would make lighting
+  transitivity a corollary of chord connectivity. It is false: the 13-by-1
+  strip has chords and M = C6, which has no transposition (d252).
+  (3) "Cell group contains A_n implies M symmetric" (d252 to d255) is the
+  giant-monodromy open case of d220 to d222 (single-state reachability) in
+  exact form. The runs add evidence on 23 rooms; the blocker is the same.
+
 ### Open core
 
 - **Open lemma.** In a room with r ≤ 8 and d ≥ 2n/3, one of the

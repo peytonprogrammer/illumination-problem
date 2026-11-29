@@ -573,3 +573,6 @@ Wall budget (d145): R22's darkness costs a corner-only site plus all 6 axial ref
 - Clipped rectangles: M symmetric at h = 4, 6, 8, 10. The lost swap belongs to one cusp.
 - Two-ended strip room: M mixes the ends at L = 2, 4 and 30. Her orbit test passes in the full group at L = 30.
 - Evidence 23 rooms, no proof step. Estimate 2-4%, unchanged.
+
+## 2026-11-28 23:14 HST — idea round, no compute
+- Three ideas closed from recorded results (RESULTS.md, "Three ideas closed without compute"). Estimate 2-4%, unchanged.
