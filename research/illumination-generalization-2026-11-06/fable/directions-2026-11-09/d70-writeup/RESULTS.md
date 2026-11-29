@@ -1768,6 +1768,10 @@ by a real path. G2, different-parity pairs and 45-degree rooms remain open.
   30, 6. R22: order 72, pair orbits 9 (contains the dark pair's lifts) and
   6. 99.1% of the 12,802 `c3_le12` rooms are primitive. Base twists give
   single swaps of two lifts. Open: a proof that M is the symmetric group.
+  Correction (same day, Astra): false for primitive groups in general. The
+  13-by-1 strip has cell group D13 and M = C6 (pair orbits 6, 6, 3;
+  reproduced). Surviving form: cell group contains A_n. No proof route; the
+  missing step is d99's marked return.
 
 ### Open core
 

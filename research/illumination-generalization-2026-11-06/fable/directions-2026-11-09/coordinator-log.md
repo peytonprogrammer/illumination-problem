@@ -2230,3 +2230,7 @@ Added the L1-L4 proof architecture to PROGRAM.md. L1 (area bound / descent) is t
 - Controls first: 2-by-2, 3-by-3, 5-by-5 squares matched the torus predictions. An assertion caught a frame-labelling bug before any result was read.
 - Result: M is the full symmetric group in 12 of 12 primitive rooms; R22 matches d92; 99.1% of stored rooms primitive.
 - Sent Astra one theorem-level question with a payoff sentence and a stop rule.
+
+## 2026-11-28 21:49 HST d252 correction
+- Astra refuted "primitive implies M symmetric" with the 13-by-1 strip. Reproduced with marked.py. I had not tested a thin room.
+- Estimate back to 2-4%. Astra also applied the d251 repair to fp-22-uniqueness.md and states the verdict applies to the reviewed snapshot.

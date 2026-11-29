@@ -1,6 +1,6 @@
 # d252: the affine group acts on a primitive room's marks as the full symmetric group
 
-Closed 2026-11-28 21:31 HST as a test. Computed on named rooms, not reviewed. It hands one group statement to Astra. Estimate for the W ≤ 20 goal: 3–5% (was 2–4%).
+Closed 2026-11-28 21:31 HST as a test. Computed on named rooms, not reviewed. It hands one group statement to Astra. Estimate for the W ≤ 20 goal: back to 2–4% after Astra's counterexample (see the last section).
 
 ## Question
 
@@ -53,3 +53,13 @@ Limits: 12 rooms, q ≤ 7, areas ≤ 15. The 5-by-5 square shows pair transitivi
 - Avoidable expense: stage 1 reused rooms too small to test anything (q ≤ 4). Two script edits broke the run and were caught by an assertion and a crash.
 - Surprise: M is the full symmetric group, stronger than the pair transitivity I tested for. The primitive share is 99%, above my range.
 - Compute: under 1 CPU-minute in total.
+
+## Counterexample to the statement as posed (2026-11-28 21:49 HST)
+
+Astra answered the question: primitive cell group does not force M to be primitive or transitive on pairs. The 13-by-1 strip has cell group D13 (primitive, prime degree), six wall lifts per class, and M = C6. `marked.py` reproduces it: order 6, pair orbits 6, 6, 3.
+
+- The statement "primitive implies M symmetric" is false. The 12 test rooms all contain a single prime cycle (Jordan), so their cell groups contain A_n; the strip's group doesn't. The surviving form is "cell group contains A_n implies M symmetric", with the same 12 rooms as evidence and no coverage count.
+- The proof shape through "M primitive when G is primitive" is dead.
+- Astra's remaining structure: conjugates of the witnessed swaps generate the full symmetric group on each connected component of lifts. The missing step is a return joining components. That is d99's marked-return blocker, and she stopped there.
+- My error: I generalized from rooms that all had large cell groups and didn't test a thin room. A strip was a one-line control.
+- Estimate: back to 2–4%. The evidence stands, but the statement I raised it for was wrong and no proof route survives.

@@ -557,3 +557,4 @@ Wall budget (d145): R22's darkness costs a corner-only site plus all 6 axial ref
 - In 12 of 12 primitive rooms the pure affine group acts as the full symmetric group on each class's regular lifts. R22 splits into pair orbits 9 (dark) and 6. 99.1% of stored rooms are primitive.
 - Open statement: M is the symmetric group for every primitive room. With one visible pair of lifts it lights every same-class pair in primitive rooms.
 - Estimate 3-5%: the open half now has one exact group statement with evidence, and no proof.
+- Correction 2026-11-28 21:49 HST: Astra's 13-by-1 strip (cell group D13, M = C6) refutes the statement for primitive groups in general. Surviving form needs the cell group to contain A_n. Astra stopped at d99's marked-return blocker. Estimate back to 2-4%.
