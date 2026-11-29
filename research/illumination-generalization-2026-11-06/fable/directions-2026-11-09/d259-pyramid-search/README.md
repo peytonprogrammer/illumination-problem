@@ -22,3 +22,14 @@ Masks 763, 8051, 6131, 5111 need their own list checkers. Astra is writing `onep
 ## Review result (2026-11-29 07:35 HST)
 
 `review.md`: SOUND WITH GAPS. No mathematical error. The coordinator reran `review_checks.py` (needs the z3 and cvc5 Python packages): 27 PASS, 0 FAIL. Mask 761 is closed.
+
+## Four-mask search (2026-11-29 08:01 HST, `search_masks.py`, output `runmasks.txt`)
+
+Astra's `onepass_masks.py` self-test passes (one hand control per mask). Every integer placement of S and T in the residual cells was tested, including placements inside wb <= ud.
+- Gaps 1 to 5, all four masks: 0 both-miss among 29.4M placed rooms.
+- Mask 763, gaps 1 to 6: 0 among 10.9M.
+- Mixed scales, gaps in {1,2,5,13}, masks 763, 6131, 5111: 0 among 48.1M.
+- Cost: about 33 CPU-minutes. The d259 total is about 52 of the 60 budgeted, so the search stops here.
+- Predictions were 15% (763, 6131, 5111) and 3% (8051). No find.
+
+Conclusion: no room in the pyramid word with small or mixed-scale gaps defeats both one-pass lists. That points to proofs, not counterexamples, for the three open masks.

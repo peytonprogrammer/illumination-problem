@@ -2311,3 +2311,7 @@ Added the L1-L4 proof architecture to PROGRAM.md. L1 (area bound / descent) is t
 ## 2026-11-29 07:35 HST d259 review back
 - Verdict SOUND WITH GAPS. Reran review_checks.py with /tmp/illum-smt python: 27 PASS, 0 FAIL, same as the reviewer's log.
 - Recorded in RESULTS.md. Forwarded to Astra with the three gaps.
+
+## 2026-11-29 08:01 HST d259 four-mask search
+- onepass_masks.py self-test passed; search_masks.py found 0 both-miss in about 88M placed rooms. Prediction 15% for a find in the three open masks: did not happen.
+- Budget used 52 of 60 CPU-min; search stopped. Brief to Astra: 761 method on 763, 6131, 5111, then the 8051 transfer note.

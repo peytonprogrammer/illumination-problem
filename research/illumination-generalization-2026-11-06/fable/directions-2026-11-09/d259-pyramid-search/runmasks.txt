@@ -1,0 +1,16 @@
+mask 763 G 4 gap vectors 16384 placed rooms 82944 both-miss 0 wall s 0.2
+mask 8051 G 4 gap vectors 65536 placed rooms 884736 both-miss 0 wall s 1.0
+mask 6131 G 4 gap vectors 65536 placed rooms 331776 both-miss 0 wall s 0.5
+mask 5111 G 4 gap vectors 65536 placed rooms 331776 both-miss 0 wall s 0.6
+python3 -B search_masks.py $G 400  24.19s user 1.93s system 1117% cpu 2.338 total
+mask 763 G 5 gap vectors 78125 placed rooms 1250000 both-miss 0 wall s 1.4
+mask 8051 G 5 gap vectors 390625 placed rooms 15625000 both-miss 0 wall s 17.5
+mask 6131 G 5 gap vectors 390625 placed rooms 6250000 both-miss 0 wall s 9.7
+mask 5111 G 5 gap vectors 390625 placed rooms 6250000 both-miss 0 wall s 10.2
+python3 -B search_masks.py $G 400  434.48s user 9.19s system 1140% cpu 38.918 total
+mask 763 G 6 gap vectors 279936 placed rooms 10935000 both-miss 0 wall s 12.3
+python3 -B search_masks.py 6 200 763  146.85s user 2.39s system 1211% cpu 12.319 total
+mask 763 G 1,2,5,13 gap vectors 16384 placed rooms 5345344 both-miss 0 wall s 9.1
+mask 6131 G 1,2,5,13 gap vectors 65536 placed rooms 21381376 both-miss 0 wall s 45.5
+mask 5111 G 1,2,5,13 gap vectors 65536 placed rooms 21381376 both-miss 0 wall s 56.1
+python3 -B search_masks.py 1,2,5,13 300 763 6131 5111  1332.56s user 7.21s system 1210% cpu 1:50.67 total

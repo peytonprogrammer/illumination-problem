@@ -613,3 +613,6 @@ Found Astra's unrecorded mask761-proof.md (2026-11-28), a computer-assisted clos
 
 ## 2026-11-29 07:35 HST: mask 761 closed (reviewed)
 d259 review: Astra's mask761-proof.md is SOUND WITH GAPS (presentation gaps only; the review closes them). Coordinator reran review_checks.py: 27 PASS, 0 FAIL. First reviewed closure toward T10 since Theorem S. Pyramid word still open on masks 763, 8051, 6131, 5111; Astra is writing their checkers for the approved search. Estimates: T10 10% to 12%; W <= 20 stays 2 to 4%.
+
+## 2026-11-29 08:01 HST: pyramid search finished, no both-miss room
+Four-mask search (d259): 0 both-miss rooms among about 88M placed rooms over masks 763, 8051, 6131, 5111; budget used 52 of 60 CPU-min. Astra says the 761 proof transfers to 8051 and fails to transfer to 763, 6131, 5111 (floor openings break the fixed folds). Next: Astra adapts the 761 method (necessary inequalities plus a solver certificate) to the three open masks and writes the 8051 transfer. Estimates: T10 12%; W <= 20 2 to 4%.

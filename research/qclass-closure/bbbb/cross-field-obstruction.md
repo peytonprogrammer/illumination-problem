@@ -2,7 +2,7 @@
 
 In any straight triangulation of the doubled room, a dark pair has at most two blocked source-to-target flips per reflex corner. This is a local upper bound. A lower bound on the number of available flips remains open.
 
-The [17-candidate test](#the-17-candidate-test) below gives a verified construction with 14 and an upper bound of 16 for a restricted class.
+The [17-candidate test](#the-17-candidate-test) below gives a verified construction with 14 and an upper bound of 16 for a restricted class. A [follow-up exchange test](r22-flip-test/extension-proof.md) shows that reaching 17 requires replacing at least five of the specified quadrilaterals.
 
 ## The angle count
 
