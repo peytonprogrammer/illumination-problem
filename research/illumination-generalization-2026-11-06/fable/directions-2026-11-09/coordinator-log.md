@@ -2234,3 +2234,8 @@ Added the L1-L4 proof architecture to PROGRAM.md. L1 (area bound / descent) is t
 ## 2026-11-28 21:49 HST d252 correction
 - Astra refuted "primitive implies M symmetric" with the 13-by-1 strip. Reproduced with marked.py. I had not tested a thin room.
 - Estimate back to 2-4%. Astra also applied the d251 repair to fp-22-uniqueness.md and states the verdict applies to the reviewed snapshot.
+
+## 2026-11-28 22:50 HST d253 closed
+- Payoff sentence, prediction and stop result written first (PREDICTION.md, three stages).
+- B1 and B2 held, B3 failed (17 of 111), A1 held (12,690 of 12,691), O1 held.
+- Avoidable expense: one room recomputed 42 times in the dark run (177 CPU-s). Surprise: 13 asymmetric imprimitive rooms with several pair orbits in one block; one room with cell group A5.

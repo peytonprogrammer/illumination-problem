@@ -558,3 +558,9 @@ Wall budget (d145): R22's darkness costs a corner-only site plus all 6 axial ref
 - Open statement: M is the symmetric group for every primitive room. With one visible pair of lifts it lights every same-class pair in primitive rooms.
 - Estimate 3-5%: the open half now has one exact group statement with evidence, and no proof.
 - Correction 2026-11-28 21:49 HST: Astra's 13-by-1 strip (cell group D13, M = C6) refutes the statement for primitive groups in general. Surviving form needs the cell group to contain A_n. Astra stopped at d99's marked-return blocker. Estimate back to 2-4%.
+
+## 2026-11-28 22:50 HST — d253: affine pair orbits versus fibers (run, closed)
+- Dark rows: pair orbits respect fibers in 46 of 46. 42 rows are corner-only classes with M = S_4 and every lift pair dark.
+- Imprimitive rooms: 94 of 111 have several pair orbits inside one block; 13 of those have no symmetry. The affine route does not extend to imprimitive rooms.
+- 12,690 of 12,691 primitive stored rooms have a cell group containing A_n. The exception has cell group A5 on 10 cells and M of order 4.
+- Estimate 2-4%, unchanged: the route is bounded, and no proof step was added.

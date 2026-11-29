@@ -1773,6 +1773,20 @@ by a real path. G2, different-parity pairs and 45-degree rooms remain open.
   reproduced). Surviving form: cell group contains A_n. No proof route; the
   missing step is d99's marked return.
 
+- **Affine pair orbits versus certificate fibers** (d253, 2026-11-28;
+  COMPUTED on stored lists, not reviewed).
+  Keywords: affine group, marked lifts, pair orbits, fibers, canonical
+  partition, imprimitive, deck group, symmetry, A_n, Jordan, A5, corner-only
+  class, visible seed.
+  On the 46 stored dark rows every pair orbit of M is all within-fiber or
+  all cross-fiber. 42 of them are one room type: discrete partition, M =
+  S_4, all six lift pairs dark. In 94 of 111 imprimitive stored rooms a
+  class has one block and several pair orbits; 13 of those rooms have no
+  symmetry. Of 12,691 primitive stored rooms, 12,690 have a cell group
+  containing A_n; the exception (line 2450, n = 10, W = 10) has cell group
+  A5 and M of order 4. So the affine route is limited to cell groups
+  containing A_n, where it has 12 rooms of evidence and no proof.
+
 ### Open core
 
 - **Open lemma.** In a room with r ≤ 8 and d ≥ 2n/3, one of the
