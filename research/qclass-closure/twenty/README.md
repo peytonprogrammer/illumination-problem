@@ -2,7 +2,7 @@
 
 **Computer-assisted theorem.** Fix a square grid and let the room be a strictly simple orthogonal polygon with vertices on that grid. Suppose that for at least one of even-even, even-odd, odd-even and odd-odd, every grid point of that class in the closed room is a polygon corner. If the room has fewer than 22 maximal walls, every two distinct interior points can be joined by a billiard path that avoids corners. Both endpoints may have arbitrary real coordinates.
 
-The bound is attained. In the [15-square, 22-wall room](../../illumination-publication/repository/preprints/twenty-two-wall/manuscript.pdf), the odd-odd class meets the closed room at six convex and three reflex corners. The manuscript proves that (0,0) and (2,2) are dark.
+The bound is attained. In the [15-square, 22-wall room](../../../preprints/twenty-two-wall/manuscript.pdf), the odd-odd class meets the closed room at six convex and three reflex corners. The manuscript proves that (0,0) and (2,2) are dark.
 
 ## Why this covers every area
 

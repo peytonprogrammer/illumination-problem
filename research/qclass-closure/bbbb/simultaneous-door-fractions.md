@@ -18,7 +18,7 @@ The miss persists on **all sheets**. Write s for transverse travel per unit hori
 
 ## R22: no small door fraction on an arbitrarily long feasible prefix
 
-Use the manuscript marks S=(0,0), T=(2,2). The source run has −1<x<1 between y=−1 and y=1. On each of these two horizontal end lines the portion −1<x<0 is solid and the opening is 0<x<1. At the top opening the next run is 0<x<4 for 1<y<2. These facts follow from the 15 listed cells. [Manuscript coordinates](../../illumination-publication/repository/preprints/twenty-two-wall/manuscript.tex)
+Use the manuscript marks S=(0,0), T=(2,2). The source run has −1<x<1 between y=−1 and y=1. On each of these two horizontal end lines the portion −1<x<0 is solid and the opening is 0<x<1. At the top opening the next run is 0<x<4 for 1<y<2. These facts follow from the 15 listed cells. [Manuscript coordinates](../../../preprints/twenty-two-wall/manuscript.tex)
 
 Let D=2^m with m≥3. Launch downward in physical y. Use unit absolute vertical travel as time. At times j=1,3,…,D−3 reflect on the solid negative-x portions, alternating bottom and top. At time D−1 take the top opening, then travel one more unit to the target level. The final event is at the top since D−1≡3 mod 4. Every intermediate fraction j/D is in lowest terms with denominator D. In particular there is no longitudinal contact or doorway at halfway.
 

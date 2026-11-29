@@ -26,4 +26,6 @@ The earlier [capped-arm proof](cross-placement.md) gave all-real lighting for od
 
 In the symmetric cross [−7,7]×[−2,2] ∪ [−2,2]×[−7,7], take S=(−5/2,−1/2) and T=(−3/2,−7/2). This gives equality in both ratios after a half-turn and translation. The direct ray with velocity (1,−3) hits the reflex corner (−2,−2). The [exact tracer](../../illumination-generalization-2026-11-06/fable/directions-2026-11-09/d256-review-two-arm-phase-matching/tracer.py) reaches T with velocity initially (1,8), reflecting once at (−35/16,2). Both directions were prescribed.
 
-**Scope.** The proof needs full adjoining openings and uninterrupted reflecting sides up to the marks on the arm chosen for unfolding. A short or displaced doorway can break the alternative X≥V or Y≥U as a sufficient test. The general derivation is unreviewed.
+**Independent review.** A separate agent reviewed the all-real theorem and returned SOUND with no mandatory corrections. The review checked strictness at equality, velocity across the seam, reversal, and marks on bar edges. This was a same-model proof review.
+
+**Scope.** The proof needs full adjoining openings and uninterrupted reflecting sides up to the marks on the arm chosen for unfolding. The [partial-door example](cross-partial-door-test.md) shows both one-arm constructions can miss when only one door is shortened.

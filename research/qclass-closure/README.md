@@ -10,7 +10,7 @@ Consider a strictly simple orthogonal polygon with integer vertices on a specifi
 
 An orthogonal Jordan polygon with r inward corners has r+4 outward corners and 2r+4 walls. Every room below 22 walls therefore has r≤8. Every unit square of the room has exactly one vertex of the specified parity. Count incidences of unit squares with those vertices. Each outward corner of that class contributes 1 and each inward corner contributes 3. There are no other contributing vertices. The area is therefore at most (r+4)+3r≤36. This is the D68 counting argument. Its role is to prove that the census exhausts the class.
 
-For the upper bound use the project's existing 15-cell, 22-wall room. In the manuscript coordinates, the odd-odd class has six outward corners, three inward corners, and no other points of that class in the room. The paper proves (0,0) and (2,2) are dark. See [the manuscript](../illumination-publication/repository/preprints/twenty-two-wall/manuscript.pdf). The negative control here uses translated nonnegative coordinates. The failed bounded shot search on that control is a check on the program; the upper bound uses the paper's proof.
+For the upper bound use the project's existing 15-cell, 22-wall room. In the manuscript coordinates, the odd-odd class has six outward corners, three inward corners, and no other points of that class in the room. The paper proves (0,0) and (2,2) are dark. See [the manuscript](../../preprints/twenty-two-wall/manuscript.pdf). The negative control here uses translated nonnegative coordinates. The failed bounded shot search on that control is a check on the program; the upper bound uses the paper's proof.
 
 ## Exhaustion and path verification
 

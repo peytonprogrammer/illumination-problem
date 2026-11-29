@@ -2,7 +2,7 @@
 
 **Updated result, November 19.** The [all-area proof for arbitrary real endpoints](twenty/README.md) establishes the sharp 22-wall minimum throughout the corner-only parity class. The earlier calculation below remains part of its evidence.
 
-**Computer-assisted result.** Fix the unit square grid. Consider strictly simple orthogonal rooms made of exactly 15 grid squares. Assume some coordinate parity class contains only polygon corners among its grid points in the closed room. Every such room with fewer than 22 walls illuminates every pair of distinct interior points, including irrational points. The 15-square room in [the manuscript](../illumination-publication/repository/preprints/twenty-two-wall/manuscript.pdf) satisfies the parity condition and has a dark pair. Thus the minimum in this family is exactly 22.
+**Computer-assisted result.** Fix the unit square grid. Consider strictly simple orthogonal rooms made of exactly 15 grid squares. Assume some coordinate parity class contains only polygon corners among its grid points in the closed room. Every such room with fewer than 22 walls illuminates every pair of distinct interior points, including irrational points. The 15-square room in [the manuscript](../../preprints/twenty-two-wall/manuscript.pdf) satisfies the parity condition and has a dark pair. Thus the minimum in this family is exactly 22.
 
 The [earlier theorem](README.md) allowed all areas in this parity class and required lattice marks. The new calculation removes that requirement at the area of the manuscript example. Arbitrary real side lengths and rooms outside the parity condition remain open.
 

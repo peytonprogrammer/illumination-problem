@@ -8,7 +8,7 @@ Take the source as origin in the development. For distinct same-parity interior 
 
     D/2ʲ = (k/2ʲ)v,         (D/2ʲ) mod 2 = v mod 2.
 
-Thus the parity of the odd-coordinate vector is **exactly the primitive direction parity**, at every valuation j≥1. The point can be several primitive steps along the trajectory. Its absolute parity after folding is a+v mod 2 for a source of parity a, since reflection in an integer-coordinate wall preserves coordinate parities. Only when j=1 does the halving procedure terminate at the temporal midpoint. R22 uses the absence of regular sites in all three off-source classes on the staircase together with its separate seam-reversal lemma. It does not require a fixed point in the source fiber. [R22 proof](../../illumination-publication/repository/preprints/twenty-two-wall/manuscript.tex)
+Thus the parity of the odd-coordinate vector is **exactly the primitive direction parity**, at every valuation j≥1. The point can be several primitive steps along the trajectory. Its absolute parity after folding is a+v mod 2 for a source of parity a, since reflection in an integer-coordinate wall preserves coordinate parities. Only when j=1 does the halving procedure terminate at the temporal midpoint. R22 uses the absence of regular sites in all three off-source classes on the staircase together with its separate seam-reversal lemma. It does not require a fixed point in the source fiber. [R22 proof](../../../preprints/twenty-two-wall/manuscript.tex)
 
 ## A 20-wall pair that realizes precisely one class
 
