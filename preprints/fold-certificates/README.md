@@ -12,6 +12,8 @@ The theorem covers certificates only. It doesn't show that every pair is lit: a 
 
 Each theory input has one independent AI referee and no human referee, and the referees' repairs are not reviewed again. The programs are not formally verified, and the full 20-wall room check has one implementation. Section 9 of the manuscript lists the limitations and the discrepancies between sources. [Provenance](provenance.json) records source hashes, reruns, and delivered artifacts.
 
+**Later result, 2026-11-28.** A proof that uses no room enumeration shows that an FP certificate for distinct interior same-parity marks needs at least 9 reflex corners, so at least 22 walls. An independent AI review (d250) rated it sound. This manuscript doesn't include it. See [R31 in the results inventory](../../RESULTS.md#r31).
+
 ## Build
 
 With Tectonic installed, from this directory:

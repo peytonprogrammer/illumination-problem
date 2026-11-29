@@ -4,6 +4,15 @@ The polygonal illumination problem asks which pairs of points in a mirrored room
 
 The universal minimum-wall problem remains open. The results have internal AI reviews and exact computational checks at the scopes recorded in their sources. External mathematical refereeing remains outstanding.
 
+## Current status (2026-11-29)
+
+- **Proved:** every room with at most eight walls lights every pair of real interior points ([R02](RESULTS.md#r02)). A dark pair in a room with a corner-only parity class needs 22 walls ([R30](RESULTS.md#r30)). A fold certificate of darkness needs 22 walls, with no census ([R31](RESULTS.md#r31)).
+- **Computed:** every room with at most 20 walls and at most 21 unit cells lights every pair of interior lattice points ([R33](RESULTS.md#r33)).
+- **Conditional:** if every dark pair has a fold certificate, 22 walls is the minimum and the 22-wall room is the only minimal room ([R35](RESULTS.md#r35)).
+- **Open:** most rooms with 10 to 20 walls and more than 21 cells. No proof yet covers every room with 10 walls.
+
+The [live research record](research/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d70-writeup/RESULTS.md) lists every later note, reviewed or not.
+
 ## Read the results
 
 | To… | Start with… |
@@ -17,7 +26,7 @@ The universal minimum-wall problem remains open. The results have internal AI re
 
 ## Theorems and manuscripts
 
-The [full inventory](RESULTS.md) groups 29 results, including supporting lemmas, conditional mechanisms, and counterexamples to proposed proof methods. The main theorem manuscripts are:
+The [full inventory](RESULTS.md) groups 35 results, including supporting lemmas, conditional mechanisms, and counterexamples to proposed proof methods. The main theorem manuscripts are:
 
 | Result | What it establishes |
 |---|---|
@@ -31,7 +40,7 @@ The [full inventory](RESULTS.md) groups 29 results, including supporting lemmas,
 | [Long necks and networks](preprints/long-neck-networks/README.md) | Fixed opposing-chamber pairs illuminate across sufficiently long necks; conditional propagation results extend to specified networks. |
 | [Ten-wall spirals](preprints/ten-wall-spirals/README.md) | All-real illumination under tall-or-wide conditions, plus a separate integer coprime-period family. |
 | [Corner-only parity class](preprints/corner-only-class/README.md) | A dark lattice pair in a room with a corner-only parity class needs at least 22 walls, so 22 is exact for this class (computer-assisted). |
-| [Fold certificates](preprints/fold-certificates/README.md) | No room with at most 20 walls has a pair certified dark by a parity-fold certificate (computer-assisted). |
+| [Fold certificates](preprints/fold-certificates/README.md) | No room with at most 20 walls has a pair certified dark by a parity-fold certificate (computer-assisted). A later proof without a census shows that any FP certificate needs 22 walls ([R31](RESULTS.md#r31)). |
 | [Chamber pockets](preprints/chamber-pockets/README.md) | Every lattice pair is lit in an infinite family of 20-wall three-chamber rooms, through a pocket path over the middle chamber. |
 
 The inventory also covers [two-sided comb subclasses](RESULTS.md#r05), [nested staircases](RESULTS.md#r08), and [affine endpoint transport](preprints/affine-endpoint-transport/README.md). Each statement retains its geometric and endpoint hypotheses. The rational-to-real reduction gives no bound on denominators and does not turn a finite-area census into an all-real theorem.
@@ -40,7 +49,7 @@ Eight walls means two reflex corners. A bound of eight reflex corners permits tw
 
 ## Datasets and proof certificates
 
-The archived research snapshot indexes **140,728 source files**: **134,654 files in Git** and **6,074 larger files in 246 downloadable case packages**, totaling **7.17 GB compressed**. These counts describe the archived research, separately from the curated manuscripts and videos. The [data catalog](docs/DATA.md) lists downloads by theorem and case; the [file manifest](manifests/README.md) records locations, sizes, and SHA-256 hashes.
+The archived research indexes more than **144,000 source files**: more than **138,000 files in Git** and **6,074 larger files in 246 downloadable case packages**, totaling **7.17 GB compressed**. The [data catalog](docs/DATA.md) gives exact current counts. These counts describe the archived research, separately from the curated manuscripts and videos. The [data catalog](docs/DATA.md) lists downloads by theorem and case; the [file manifest](manifests/README.md) records locations, sizes, and SHA-256 hashes.
 
 | Evidence | What is available | Start here |
 |---|---|---|

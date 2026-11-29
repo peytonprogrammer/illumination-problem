@@ -2,13 +2,13 @@
 
 Readable PDFs and their sources are collected in the [manuscript catalog](preprints/README.md), with coverage gaps and historical notes identified.
 
-This inventory groups 29 research conclusions by scope. Entries R01–R24 cover the main proof record; R25–R28 describe later affine mechanisms and obstructions; R29 gives the rational-to-real reduction. The [coprime-period spiral note](docs/FOLLOWUP-2026-11-08.md) explains the additional restricted family in R11. The [eight-wall and affine note](docs/UPDATE-2026-11-08.md) gives the later proof and review links.
+This inventory groups 35 research conclusions by scope. Entries R01–R24 cover the main proof record; R25–R28 describe later affine mechanisms and obstructions; R29 gives the rational-to-real reduction; R30–R35 cover results added from 2026-11-23 to 2026-11-29. The [coprime-period spiral note](docs/FOLLOWUP-2026-11-08.md) explains the additional restricted family in R11. The [eight-wall and affine note](docs/UPDATE-2026-11-08.md) gives the later proof and review links.
 
 Status refers to the scoped internal reviews cited below. This catalog is not a fresh proof review or external refereeing. The [machine-readable index](manifests/results.json) uses the same stable result IDs.
 
 ## Overview
 
-The main established results in the project record include the sharp lower bound in the restricted lattice model; complete arbitrary-real illumination for orthogonal rooms through eight walls; the exact four-parameter twelve-wall corridor theorem; unrestricted one-sided middle-row comb illumination and several complete two-sided comb classes; and eventual illumination/propagation in fixed long-neck families. The newly accepted tall ten-wall spiral theorem is a smaller, constructive extension.
+The main established results in the project record include the sharp lower bound in the restricted lattice model; complete arbitrary-real illumination for orthogonal rooms through eight walls; the exact four-parameter twelve-wall corridor theorem; unrestricted one-sided middle-row comb illumination and several complete two-sided comb classes; and eventual illumination/propagation in fixed long-neck families. The tall ten-wall spiral theorem is a smaller, constructive extension. Later results close rooms with a corner-only parity class (R30), show that fold certificates need 22 walls without a census (R31, R34), and settle every room with at most 20 walls up to area 21 (R33).
 
 
 Do not count each guard, residue table, fixed path, or acceptance receipt as a separate discovery. Results below are grouped by substantive conclusion. Quantitative refinements and narrower dependencies are identified rather than added again to the headline count.
@@ -309,12 +309,77 @@ Consequently an all-size lattice-pair theorem for a class closed under integer d
 
 Sources: [Full elementary proof](preprints/real-to-rational/manuscript.pdf); [Source and scope](preprints/real-to-rational/README.md); [Source and review provenance](preprints/real-to-rational/provenance.json).
 
+## Results added 2026-11-23 to 2026-11-29
+
+These entries cover the corner-only, fold-certificate and chamber-pocket manuscripts, the area-21 census, and the certificate results that followed. The [live research record](research/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d70-writeup/RESULTS.md) holds every later note, including unreviewed work.
+
+<a id="r30"></a>
+
+### R30. Twenty-two walls is exact for rooms with a corner-only parity class
+
+In a strictly simple orthogonal lattice room where one parity class contains only corners, a dark pair of distinct interior lattice points needs at least 22 walls. The 22-wall room attains the bound. At 15 cells the bound holds for every pair of distinct real interior points.
+
+A counting identity bounds the area of every such room below 22 walls by 36. The finite check covers 780,565 rooms and 3,933,192 pairs, same-class and different-class, all lit. An independent exact tracer replays every witness. Enumeration completeness was checked by reading the code. Rooms in which every parity class has an interior or smooth-wall point are outside this result.
+
+Sources: [Manuscript](preprints/corner-only-class/manuscript.pdf); [Source and scope](preprints/corner-only-class/README.md); [Research record](research/qclass-closure/README.md).
+
+<a id="r31"></a>
+
+### R31. Fold certificates of darkness need at least 22 walls
+
+An FP certificate for two distinct interior lattice marks of the same parity forces at least 9 reflex corners, so at least 22 walls. It also forces normalized area n <= 5r/3. The proof uses no room enumeration. The 22-wall room attains both bounds with n = 15 and r = 9.
+
+The fold-certificate manuscript proves the related statement for Par, Cut and Rig certificates over every pillowcase base at W <= 20 by computation over about 14.4 billion rooms. Both results cover certificates only. A pair with no certificate can still be dark.
+
+Sources: [Census-free proof](research/qclass-closure/bbbb/fp-sharp-area.md); [Review d250, sound](research/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d250-review-fp-sharp-area/review.md); [Fold-certificate manuscript](preprints/fold-certificates/manuscript.pdf); [Manuscript scope](preprints/fold-certificates/README.md).
+
+<a id="r32"></a>
+
+### R32. Chamber pockets light an infinite family of 20-wall rooms
+
+Three aligned 3-by-3 chambers joined by unit corridors of equal length, with chamber spacing D = 3k + 4, form a strictly simple orthogonal lattice room with 20 walls and area 29 + 6k. For every k >= 1, every pair of distinct interior lattice points is lit.
+
+The equal-offset pair in the two outer chambers needs at least two horizontal reversals. An explicit path through the middle chamber's upper pocket lights it. The pocket lemma also lights every aligned 3-by-3 room with independent corridor lengths. The results give no general wall-count bound.
+
+Sources: [Manuscript](preprints/chamber-pockets/manuscript.pdf); [Source and scope](preprints/chamber-pockets/README.md).
+
+<a id="r33"></a>
+
+### R33. Every room with at most 20 walls and area at most 21 lights every interior lattice pair
+
+Every pair of distinct interior lattice points is lit in every strictly simple orthogonal lattice room with W <= 20 and at most 21 unit cells. At exact area 21 the census covers 538,025,823 rooms and 1,604,242,406 pairs, with 0 unlit pairs. The same run adds all 726,251,893 different-parity pairs at areas 17 to 20.
+
+The review rated the census correct with gaps. An independent exact tracer replayed sampled witnesses, and fixed-polyomino counts match OEIS A001168 through area 21. The total through area 21 reuses same-parity data from an earlier census that this review didn't audit. The census says nothing about rooms of area 22 or more.
+
+Sources: [Census run](research/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d205-census-a21/README.md); [Review d206](research/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d206-review-census-a21/review.md); [Earlier census through area 20](research/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d9-census-w22/README.md).
+
+<a id="r34"></a>
+
+### R34. The 22-wall room is the only 22-wall room with an FP certificate
+
+At 22 walls an FP certificate for distinct interior same-parity marks forces the 22-wall room and its marked pair, up to lattice symmetry and exchange of the marks. The proof uses R31 and no room enumeration. Earlier computations gave the same uniqueness within their search ranges.
+
+The review rated the degree reduction and the edge-involution structure sound, and the final geometric step sound with one fixable gap. The revised proof addresses that gap, and the revision hasn't been reviewed again.
+
+Sources: [Proof](research/qclass-closure/bbbb/fp-22-uniqueness.md); [Review d251](research/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d251-review-fp-22-uniqueness/review.md).
+
+<a id="r35"></a>
+
+### R35. Conditional theorem: 22 walls is minimal if every dark pair has a certificate
+
+Let H be the hypothesis that every dark pair of distinct interior lattice points has the same parity on its normalized grid and admits an FP certificate there. If H holds for every room with at most 20 walls, no such room has a dark interior lattice pair. If H holds at 22 walls, the 22-wall room is the only 22-wall room with one.
+
+The deduction combines R31, R34 and the reviewed proof that a certificate implies darkness. The deduction itself isn't reviewed. H is the open core of the project and isn't proved. R33 confirms H trivially up to area 21, because no room in that range has a dark pair.
+
+Sources: [Statement and proof](research/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d257-conditional-theorem/README.md); [Certificate implies darkness](research/qclass-closure/bbbb/cert-a.md).
+
 ## Open questions
 
 The universal wall-count lower bound and the extensions beyond the stated model hypotheses remain open.
 
-- [blocked: terminal-pair existence proof missing] Complete ten-wall/three-reflex optical theorem: only scoped families/placements are established; both research goals stopped at this gap.
-- [blocked: no global optical argument] General orthogonal r<=8 illumination, and removal of k<=6 for all canonical45 W<=21 rooms, remain unproved by the current results.
+- [open: working goal] Every strictly simple orthogonal lattice room with at most 20 walls lights every pair of distinct interior lattice points. R33 settles areas up to 21. R35 reduces the rest to hypothesis H: different-parity pairs are never dark, and every dark same-parity pair has an FP certificate. Neither part is proved.
+- [open: ten walls] Every room with at most 10 walls lights every interior lattice pair at every size. Eight walls is R02. Eight ten-wall turn patterns remain, each with only partial families proved.
+- [blocked: no global optical argument] Removal of k<=6 for all canonical45 W<=21 rooms remains unproved by the current results.
 - [blocked: no general lower-bound proof] Universal 22-wall minimality among arbitrary polygons is unresolved by this project.
 
 ## Verification scope
