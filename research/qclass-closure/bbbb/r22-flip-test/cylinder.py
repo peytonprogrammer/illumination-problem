@@ -3,7 +3,6 @@ from collections import defaultdict,Counter
 from itertools import product
 from math import gcd
 from fractions import Fraction as F
-from ortools.sat.python import cp_model
 from seed import vertices
 import sys
 
@@ -43,6 +42,7 @@ def rims(p,q):
     return result
 def color(v):return v%2+1 if v>=22 else 0
 def solve(p,q,limit):
+    from ortools.sat.python import cp_model
     rs=rims(p,q)
     if rs is None:return
     (B,eb),(T,et)=rs;nb,nt=len(B),len(T)

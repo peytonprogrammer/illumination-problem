@@ -12,10 +12,11 @@ def mul(k,a):
 def det(a,b):
     return a[0]*b[1]-a[1]*b[0]
 
-def replay(steps):
+def replay(steps, export=None):
     rows=seed()
     start=[r[0] for r in rows]
     twin=[r[3] for r in rows]
+    chart=[((1,1) if h<72 else (-1,1)) for h in range(144)]
     nxt=[i-i%3+(i+1)%3 for i in range(len(rows))]
     vec=[r[1:3] for r in rows]
     def patch(h):
@@ -31,6 +32,8 @@ def replay(steps):
         # Both diagonals meet strictly inside both segments.
         assert det(vec[h],s)*det(vec[h],t)<0
         assert det(sub(s,t),mul(-1,t))*det(sub(s,t),sub(vec[h],t))<0
+        chart[c],chart[d]=mul(k,chart[c]),mul(k,chart[d])
+        chart[h],chart[H]=chart[b],chart[d]
         start[h],start[H]=start[b],start[d]
         vec[h],vec[H]=sub(t,s),sub(s,t)
         vec[c],vec[d]=mul(k,vec[c]),mul(k,vec[d])
@@ -60,10 +63,33 @@ def replay(steps):
         at_end=det(sub(s,vec[h]),sub(t,vec[h]))<=0
         assert at_start!=at_end
         candidates.append((h,start[h] if at_start else start[H],i,j))
+    if export:
+        import json
+        out=[]
+        for h,*_ in candidates:
+            pair=[]
+            for e in (h,twin[h]):
+                x=nxt[e];y=nxt[x];mark=start[y]
+                def real(w):return tuple(s*v for s,v in zip(chart[y],w))
+                arms=[real(vec[y]),real(mul(-1,vec[x]))]
+                if det(*arms)<0:arms.reverse()
+                pair.append([mark%2,int(mark>=24),*arms])
+            out.append(sorted(pair))
+        with open(export,'w') as file:json.dump(out,file,indent=1)
+    from math import gcd
+    directions=Counter()
+    for h,H in enumerate(twin):
+        if h>H:continue
+        x,y=vec[h];g=gcd(x,y)
+        if x<0 or (x==0 and y<0):g=-g
+        directions[x//g,y//g]+=1
+    print('largest parallel edge class',max(directions.values()))
     return faces,candidates,corner_types,areas
 if __name__=='__main__':
-    with open(sys.argv[1]) as f:steps=[int(line) for line in f]
-    faces,candidates,types,areas=replay(steps)
+    import gzip
+    opener=gzip.open if sys.argv[1].endswith('.gz') else open
+    with opener(sys.argv[1],'rt') as f:steps=[int(line) for line in f]
+    faces,candidates,types,areas=replay(steps,sys.argv[2] if len(sys.argv)>2 else None)
     print('flips',len(steps),'faces',len(faces),'doubled area',sum(areas)//2)
     print('candidates',len(candidates),'charges',dict(sorted(Counter(row[1] for row in candidates).items())))
     print('faces by count of colored corners',dict(types),'twice-face-area histogram',dict(Counter(areas)))

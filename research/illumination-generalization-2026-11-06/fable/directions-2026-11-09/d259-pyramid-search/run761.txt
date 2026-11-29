@@ -1,0 +1,6 @@
+N 10 inner tuples 174340 both-miss rooms 0 wall s 0.4
+python3 -B search761.py 10 250  3.98s user 0.43s system 931% cpu 0.474 total
+N 14 inner tuples 3503430 both-miss rooms 0 wall s 9.1
+python3 -B search761.py $N 1500  89.77s user 3.04s system 1021% cpu 9.089 total
+N 18 inner tuples 30722238 both-miss rooms 0 wall s 88.6
+python3 -B search761.py $N 1500  1028.88s user 19.77s system 1183% cpu 1:28.62 total

@@ -2302,3 +2302,8 @@ Added the L1-L4 proof architecture to PROGRAM.md. L1 (area bound / descent) is t
 - Reran Astra's fork6 and cap7 with marked.analyse: orders 720 and 5040 for the cell groups, M of orders 3 and 6, one unordered-pair orbit each. Claims confirmed. No Opus review: the refutation is a direct computation on two named rooms.
 - Avoidable expense: my d258 brief named 'A_n implies M = Sym' as the target. d14 section 1.1 already listed n = 6 and n = 7 failures (C8, C9). A concept-grep of d14 for 'M_t = S_q' would have pointed the brief at Lemma H directly.
 - Surprise: a physical room (cap7) where no cusp return moves a lift. Any proof of Lemma H must use hyperbolic returns.
+
+## 2026-11-29 07:30 HST d259 pyramid search
+- Daniel approved option 1. Before the search, the d238 directory check found mask761-proof.md and its .DONE marker from 2026-11-28, never processed. Avoidable expense: I missed a .DONE file for a day; check DONE markers in active d-dirs at each tick.
+- cvc5 and Z3 unsat reproduced (venv /tmp/illum-smt). Opus review launched: payoff is closing mask 761.
+- search761.py: 0 both-miss at N <= 18 (30.7M inner tuples), prediction 5% find. Astra briefed on the other four masks.

@@ -607,3 +607,6 @@ d258: in four thin rooms with A_n cell group, the affine action on lifts is the 
 
 ## 2026-11-29 02:45 HST: affine route narrowed to Lemma H
 Astra's `giant-swap-bridge.md`: a 6-cell room has cell group S_6 but M = C_3; a 7-cell room has S_7 and M = S_3. The coordinator reran both with the unmodified marked.py (`d258-thin-affine-test/small.txt`). So 'A_n implies M = Sym' is false in general; d14 already had these as abstract exceptions. The live target is Lemma H (M transitive on unordered pairs) for primitive rooms with n >= 73. That is d99's open step, so the same-blocker rule applies: no new brief without new leverage. Estimate stays 2 to 4%.
+
+## 2026-11-29 07:30 HST: pyramid search started (Daniel approved)
+Found Astra's unrecorded mask761-proof.md (2026-11-28), a computer-assisted closure of mask 761 of the pyramid word. Solvers reproduce unsat; Opus review running in d259. Bounded search (d259/search761.py): 0 both-miss rooms among 30.7M inner tuples with sizes <= 18, 19 CPU-min. Astra briefed to write checkers for masks 763, 8051, 6131, 5111. Estimates: T10 10% pending review; W <= 20 2 to 4%.
