@@ -1715,6 +1715,14 @@ by a real path. G2, different-parity pairs and 45-degree rooms remain open.
   generate P" and involves midpoints only. d239 saw k ≤ 2 on named rooms and
   withdrew it as leverage (`cert-b-short-steps.md`).
 
+- **Scaled rooms** (d248, 2026-11-28; COMPUTED, replayed, not reviewed).
+  Keywords: scale 2, scale 3, fine lattice, half-integer marks, area > 21.
+  The 12,802 rooms of the d9 `c3_le12` subset (W ≤ 22, area ≤ 12), scaled by
+  2 and by 3 (areas to 108): all 9,157,871 same-class pairs of interior
+  fine-lattice points are lit, 9,115,037 of them at W ≤ 20. The 22-wall dark
+  pair stays open as a control. 128,796 witnesses replayed by exact ray
+  casting. A thin slice: every side length is a multiple of the scale.
+
 ### Open core
 
 - **Open lemma.** In a room with r ≤ 8 and d ≥ 2n/3, one of the

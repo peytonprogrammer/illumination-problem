@@ -2201,3 +2201,8 @@ Added the L1-L4 proof architecture to PROGRAM.md. L1 (area bound / descent) is t
 - Prediction file first, two stages. Under 2 CPU-minutes on existing lists.
 - Missed before the run: E is inside E2*, so d242 already implied E2* = P. Recorded as the avoidable expense.
 - Considered and dropped without a run: a stretch lemma (shrink a wide slab by 2 units), no mechanism; rigidity of dark triples under real deformation, no count follows.
+
+## 2026-11-28 14:53 HST d248 (Daniel: "ok go" on the scaled census)
+- Prediction file first. Scales 2 and 3 of the 12,802 stored rooms, interior marks, every same-class pair. All lit.
+- First control used the wrong list line and proved nothing. Reran it on the room stored in the dark-pair row: the dark pair stays open at scales 1 to 3.
+- Independent replay by exact ray casting: 128,796 witnesses, 0 failures.

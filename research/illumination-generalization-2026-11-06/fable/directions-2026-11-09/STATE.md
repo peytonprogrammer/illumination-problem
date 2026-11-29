@@ -533,3 +533,8 @@ Wall budget (d145): R22's darkness costs a corner-only site plus all 6 axial ref
 - Lighting between same-class marks is one two-step chord in all but 32 of 380,920 tested pairs. Those 32 use a four-step chord.
 - Connectivity (E* = P) equals E2* = P and involves no blocking, only midpoints. Transitivity is where blocking enters. The census barely tests transitivity.
 - No open route. Estimate 2-4%, unchanged.
+
+## 2026-11-28 14:53 HST — d248: census of scaled rooms (run, closed)
+- No dark interior pair in 12,802 stored rooms scaled by 2 and 3: 9,157,871 pairs, 9,115,037 of them at W <= 20, areas up to 108.
+- Control and independent replay passed. No proof step follows.
+- No open route. Estimate 2-4%, unchanged.
