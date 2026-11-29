@@ -1,0 +1,20 @@
+room 0: DONE open_pairs 19 products 17539 cpu 1.4
+room 1: DONE open_pairs 18 products 85888 cpu 49.3
+room 0: d100 open tile pairs 19, census 18, d100 not in census [(11, 15)], census not in d100 []
+room 1: d100 open tile pairs 18, census 18, d100 not in census [], census not in d100 []
+tile-pair ends without a unique grid point within 1/17: 38 [(0, 0, 4, 0), (0, 0, 4, 4), (0, 0, 11, 0), (0, 0, 11, 11), (0, 0, 12, 0)]
+d100 products 103427; maximum displacement from designated point 1/17
+census products 146308; tile pairs 36
+designated grid points equal to census: False
+BOX CONTAINMENT: FAIL
+NOT IN CENSUS PRODUCT 0 8 17 (Fraction(62, 59), Fraction(241, 59)) (Fraction(26209, 6741), Fraction(22987, 7704))
+NOT IN CENSUS PRODUCT 0 11 0 (Fraction(89, 81), Fraction(643, 81)) (Fraction(699115, 5075056), Fraction(45412, 45313))
+NOT IN CENSUS PRODUCT 0 1 15 (Fraction(10349389, 128986440), Fraction(3041030611, 1031891520)) (Fraction(25929, 8792), Fraction(30363, 7693))
+NOT IN CENSUS PRODUCT 0 1 15 (Fraction(76192, 2615767), Fraction(156811, 53383)) (Fraction(35935, 12216), Fraction(2014, 509))
+NOT IN CENSUS PRODUCT 0 8 17 (Fraction(588151, 543456), Fraction(17621183, 4347648)) (Fraction(793977, 205208), Fraction(230456, 76953))
+literal containment sample: 50 random d100 residual pairs, 45 inside a census product closure, 5 outside
+Traceback (most recent call last):
+  File "<context>/illumination-generalization-2026-11-06/fable/directions-2026-11-09/d100-check-residual/compare.py", line 79, in <module>
+    assert ok
+           ^^
+AssertionError
