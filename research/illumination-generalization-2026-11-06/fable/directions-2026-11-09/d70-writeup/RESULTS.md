@@ -1922,6 +1922,37 @@ by a real path. G2, different-parity pairs and 45-degree rooms remain open.
   held. Open, in her words: whether eight reflex corners guarantee
   compatible launch phases at some contact count.
 
+- **Density guess refuted; first-return tests; first-principles pass maps to prior work**
+  (`bbbb/two-arm-first-return.md`, `bbbb/two-arm-all-returns.md`, 2026-11-29;
+  logged, no review).
+  Keywords: two-arm chart, first-return map, rotation, 16 intervals,
+  excursion count, alignment density, offset window, finite rational test,
+  first principles, open in real parameters, stretch period, leaf
+  criterion, irrational rooms, small-support monodromy, compactness.
+  Coordinator guess (density of n-excursion alignment centres excludes a
+  pinned pair) is FALSE as stated. Astra: in the nonflush room every
+  excursion count fails on 0 < s < 1/256 for every regular near leg and
+  every L, because the near legs force |A+B| < 1/8 while a first
+  upper-mouth hit needs 6 < u+v < 10. Failure on a slope interval isn't
+  darkness: the pair is lit near s = 1/2.
+  Astra, unreviewed: at a fixed slope at most 16 phase intervals describe
+  every strict first return through a rectangular far chamber. Near a zero
+  rotation the offset test is dist(A+B-w, 2wZ) < delta[1 - dist(G/delta, Z)].
+  A finite rational test decides, for two supplied regular near legs on a
+  slope interval, whether any excursion count gives a strict passage; a
+  pass lights the pair for all large L. Neither note bounds the near
+  itineraries or proves a pass for every pinned pair.
+  Coordinator first-principles pass, no compute: six ideas derived from
+  scratch, each already recorded. Leaf criterion = d221. Lit set open in
+  real gap coordinates, dark locus closed, finite cover on compact charts =
+  d215, d132. Exact stretch period 2p*lcm(widths) = d211 (C), d212, d129.
+  Irrational rooms through Apisa-Wright = d35, d216, generic-line.md
+  (periodic points block it). Small-support commutator and primitive
+  groups = d176, d220. Limits of unbounded dark families = d89,
+  accumulation.md. All stop at the same statement: one aligned orbit state
+  must be reached, and no route selects it uniformly in the area. No new
+  leverage named.
+
 ### Open core
 
 - **Open lemma.** In a room with r ≤ 8 and d ≥ 2n/3, one of the

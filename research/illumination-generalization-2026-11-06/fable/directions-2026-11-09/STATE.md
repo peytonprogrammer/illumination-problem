@@ -592,3 +592,6 @@ Astra's `two-arm-nonflush-lock.md` defeats every single far-wall excursion on a 
 
 ## 2026-11-29 00:36 HST — second-return note checked
 Astra's `two-arm-second-return.md` lights the nonflush pair at every L > 0 with two far-wall contacts and gives a cyclic-gap sufficient condition. Coordinator traces at five lengths reach T. The open L1 question for two-arm charts is now phase coverage: do r <= 8 corners guarantee compatible launch phases at some contact count? Question on that is with Astra. Estimate stays 2 to 4%.
+
+## 2026-11-29 00:58 HST — density guess refuted; first-principles pass
+Astra refuted the coordinator's density guess (every excursion count fails on 0 < s < 1/256 in the nonflush room) and wrote two unreviewed notes: a 16-interval first-return partition and a finite rational test over all excursion counts for supplied near legs. A first-principles pass by the coordinator re-derived six structural ideas; each is already recorded (d221, d215, d132, d211, d212, d35, d216, d220, d89). No new leverage. Estimate stays 2 to 4%. Decisions with Daniel unchanged.

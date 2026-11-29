@@ -2272,3 +2272,8 @@ Added the L1-L4 proof architecture to PROGRAM.md. L1 (area bound / descent) is t
 ## 2026-11-29 00:36 HST second-return check
 - Astra found a two-contact path on her own, simpler than the coordinator's n >= 133 path. Cheaper test instead of a review: her formula at five lengths, prediction first (85%), five of five.
 - Avoidable expense: the n >= 133 derivation kept the direct legs only; changing legs gives k = 2.
+
+## 2026-11-29 00:58 HST first-principles pass
+- Daniel: "keep thinking from 1st principles". Derived the problem from the unfolded surface: leaf criterion, openness in real gaps, stretch periods, irrational rooms, small-support monodromy, compactness. Prior-work check by concept found every one in RESULTS.md. No compute, no delegation.
+- My density guess was wrong; Astra's counter-argument is two inequalities. Surprise worth keeping: a lock on a whole slope interval coexists with lighting elsewhere, so slope-interval tests can't certify darkness.
+- Avoidable expense: about 20 minutes of derivation before the concept grep. Run the grep first next time.
