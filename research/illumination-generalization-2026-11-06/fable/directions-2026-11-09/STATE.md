@@ -580,3 +580,6 @@ Wall budget (d145): R22's darkness costs a corner-only site plus all 6 axial ref
 ## 2026-11-28 23:46 HST — d256: review of two-arm-phase-matching.md (closed)
 - Eight-reflex pinned pair lit at every length: SOUND. Mirror-partner lemma: SOUND WITH GAPS (two Medium). No High.
 - One named r = 8 family closed area-uniformly. Estimate 2-4%, unchanged: one pair of one chart.
+
+## 2026-11-28 23:57 HST — two-arm follow-up
+- Second eight-reflex pinned pair lit at every integer length (coordinator traces at six lengths). General admissibility inequality stated. Word-class question open. Estimate 2-4%.

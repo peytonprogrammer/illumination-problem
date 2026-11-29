@@ -2254,3 +2254,7 @@ Added the L1-L4 proof architecture to PROGRAM.md. L1 (area bound / descent) is t
 
 ## 2026-11-28 23:46 HST d256 closed
 - Payoff sentence and predictions written first; both held. Reviewer traces re-run SAME. Verdict forwarded to Astra with one question.
+
+## 2026-11-28 23:57 HST two-arm follow-up
+- Astra answered the d256 question: general inequality; first sibling needs an extra near-end return; word-class question open. She applied both d256 Medium repairs.
+- Cheaper test instead of a second review: exact traces of the sibling at six lengths, all reach T. Depth-ratio note logged only.

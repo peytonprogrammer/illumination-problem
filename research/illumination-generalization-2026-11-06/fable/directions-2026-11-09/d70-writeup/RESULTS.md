@@ -1841,6 +1841,24 @@ by a real path. G2, different-parity pairs and 45-degree rooms remain open.
   two-arm charts and unrelated endpoint marks.
   [review](../d256-review-two-arm-phase-matching/review.md)
 
+- **Two-arm admissibility and depth ratios** (`bbbb/two-arm-admissibility.md`,
+  `bbbb/two-arm-depth-ratios.md`, 2026-11-29; coordinator check only, no
+  Opus review).
+  Keywords: two-arm chart, admissibility inequality, alignment slope, empty
+  slope window, extra near-end return, unit mouth, sibling pair, depth
+  ratio, exceptional ratios, word class.
+  Criterion: the one-reflection passage is compatible exactly when
+  dist(A+B, 2wZ) > |2ds − (b−a)|; one strict solution lights the pair for
+  all large L (algebra read and agreed). A unit-mouth eight-reflex sibling
+  has an empty window for every first-approach leg, yet is lit at every
+  integer L ≥ 1 by one extra near-end return at slope 3 + 1/(L+4). Exact
+  traces at L = 1, 2, 3, 10, 51, 100 reach T
+  (`d256-review-two-arm-phase-matching/sibling.log`). Depth-ratio note:
+  for d and L both large, only finitely many limiting ratios can defeat
+  the construction (1/3, 1/2, 1, 2, 3 for w = 4, H = 10); logged, not
+  checked. Open: whether r ≤ 8 forces some regular leg pair to pass the
+  inequality in every two-arm chart; short lengths for arbitrary ends.
+
 ### Open core
 
 - **Open lemma.** In a room with r ≤ 8 and d ≥ 2n/3, one of the
