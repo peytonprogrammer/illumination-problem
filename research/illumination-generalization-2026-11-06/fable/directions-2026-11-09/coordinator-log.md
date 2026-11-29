@@ -2223,3 +2223,10 @@ Added the L1-L4 proof architecture to PROGRAM.md. L1 (area bound / descent) is t
 - Astra wrote fp-22-uniqueness.md while d250 ran. One Opus review; the first run died on a network error and was resumed.
 - Verdict: SOUND on (i) and (ii), SOUND WITH GAPS on (iii). One Medium. Forwarded to Astra with the repair.
 - Astra edited fp-sharp-area.md after d250 to apply the Low fixes; diff read, noted in the d250 README.
+
+## 2026-11-28 21:31 HST d252 (Daniel: "keep thinking")
+- Idea: test the open hypothesis of primitive-stabilizer.md (M transitive on pairs) exactly, using d249's orbit machinery with transport frames.
+- Prior work: primitive-stabilizer.md (d99), d91, d92. No earlier computation of M on primitive rooms.
+- Controls first: 2-by-2, 3-by-3, 5-by-5 squares matched the torus predictions. An assertion caught a frame-labelling bug before any result was read.
+- Result: M is the full symmetric group in 12 of 12 primitive rooms; R22 matches d92; 99.1% of stored rooms primitive.
+- Sent Astra one theorem-level question with a payoff sentence and a stop rule.

@@ -1756,6 +1756,18 @@ by a real path. G2, different-parity pairs and 45-degree rooms remain open.
   copies gives R22 up to lattice symmetry. Medium gap: "the two copies are
   reflections across that wall" needs the direction rule to exclude a unit
   translation. Uniqueness was already known by computation (d9, d52).
+- **Marked affine action in primitive rooms** (d252, 2026-11-28; COMPUTED
+  on named rooms, not reviewed).
+  Keywords: affine group, Veech group, marked points, regular lifts, pair
+  orbits, 2-homogeneous, transitive on pairs, symmetric group, primitive,
+  Schreier generators, cylinder twist, transposition, Jordan.
+  M = the permutations of a class's q regular lifts induced by the pure
+  affine group (`bbbb/primitive-stabilizer.md`). In 12 of 12 primitive
+  rooms (areas 5 to 15, q up to 7) M is the full symmetric group on every
+  class. Controls: 3-by-3 square one pair orbit, 5-by-5 square orbits 30,
+  30, 6. R22: order 72, pair orbits 9 (contains the dark pair's lifts) and
+  6. 99.1% of the 12,802 `c3_le12` rooms are primitive. Base twists give
+  single swaps of two lifts. Open: a proof that M is the symmetric group.
 
 ### Open core
 

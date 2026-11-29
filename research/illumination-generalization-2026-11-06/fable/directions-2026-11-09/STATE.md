@@ -552,3 +552,8 @@ Wall budget (d145): R22's darkness costs a corner-only site plus all 6 axial ref
 ## 2026-11-28 19:09 HST — d251: review of Astra's uniqueness proof (SOUND WITH GAPS)
 - R22 is the unique 22-wall FP room without enumeration. One Medium gap (reflection versus unit translation between copies), repair known. Forwarded to Astra.
 - The certificate half is now proved by hand up to that repair. The open half is unchanged. Estimate 2-4%, unchanged.
+
+## 2026-11-28 21:31 HST — d252: marked affine action (run, closed; question sent to Astra)
+- In 12 of 12 primitive rooms the pure affine group acts as the full symmetric group on each class's regular lifts. R22 splits into pair orbits 9 (dark) and 6. 99.1% of stored rooms are primitive.
+- Open statement: M is the symmetric group for every primitive room. With one visible pair of lifts it lights every same-class pair in primitive rooms.
+- Estimate 3-5%: the open half now has one exact group statement with evidence, and no proof.
