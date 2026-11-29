@@ -2213,3 +2213,8 @@ Added the L1-L4 proof architecture to PROGRAM.md. L1 (area bound / descent) is t
 - Missed prior work on the group itself: primitive-stabilizer.md, bbbb-split.md, d99, d176. Found by a "primitive" search at write-up time.
 - Stopped at the marked version: it is route B (d91). No new leverage, no brief to Astra.
 - The record-update script failed once on a format string after RESULTS.md was written. Rerun for the other four files, then synced again.
+
+## 2026-11-28 16:26 HST d250 (Daniel: "check astra's progress?")
+- Astra worked with Daniel directly: d9 recount, standalone theorem, staircase note, then fp-sharp-area.md (census-free threshold).
+- Cheap test first: 3n <= 5r on stored FP dark rows, 4 of 4, all R22. Then one Opus review with a payoff sentence and the three decisive steps named.
+- Verdict SOUND, no High or Medium. Checks re-run SAME. Forwarded to Astra with the six Low fixes.

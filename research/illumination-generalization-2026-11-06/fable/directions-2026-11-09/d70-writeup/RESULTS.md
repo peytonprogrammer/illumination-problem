@@ -1733,6 +1733,19 @@ by a real path. G2, different-parity pairs and 45-degree rooms remain open.
   S_n in 2 rooms, A_n in 3, imprimitive in 3. So on these rooms "has a dark
   pair" depends only on the group and the classes. No proof step: tracking a
   marked pair is the affine-stabilizer action (route B, d91, dead).
+- **Census-free threshold for FP certificates** (`bbbb/fp-sharp-area.md`;
+  d250, 2026-11-28: SOUND, no High or Medium, six Low wording fixes).
+  Keywords: FP certificate, 22 walls, nine reflex corners, sharp area bound,
+  5r/3, z = 2 exclusion, block swap symmetry, census-free.
+  An FP certificate for distinct interior same-class marks forces z ≥ 3
+  degree-three quotient points, n ≤ 5r/3 and r ≥ 9, so W ≥ 22, with no
+  census. R22 attains both bounds (k = 3, m = 5, z = 3, n = 15, r = 9).
+  For r ≤ 8 the certificate has two-cell blocks and n ≤ 12; the block swap
+  is a reflection or half-turn of the room, and each of its three cases
+  fails. Scope: the certificate half only. Whether every dark pair has a
+  certificate is still open. `fp-certificate-theorem.md` is the standalone
+  statement with the census; d9 recount (`bbbb/d9-recount/`) matches d9 in
+  all 180 bins through area 18.
 
 ### Open core
 

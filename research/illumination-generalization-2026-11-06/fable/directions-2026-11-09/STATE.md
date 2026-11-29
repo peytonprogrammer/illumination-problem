@@ -543,3 +543,8 @@ Wall budget (d145): R22's darkness costs a corner-only site plus all 6 axial ref
 - The pure-braid orbit of a room's corner tuple is the whole class (group and four conjugacy classes) in 8 of 8 named rooms with 5 to 8 cells.
 - The marked version is the affine-stabilizer action, route B, already dead (d91). No proof step follows.
 - No open route. Estimate 2-4%, unchanged.
+
+## 2026-11-28 16:26 HST — d250: review of Astra's census-free threshold (SOUND)
+- An FP certificate for interior marks needs r >= 9 (W >= 22) and n <= 5r/3, proved without the census. Opus review: SOUND, six Low wording fixes.
+- Astra also wrote fp-certificate-theorem.md, an independent d9 recount (180 bins match), staircase-first-contact.md, and fp-22-uniqueness.md (unreviewed).
+- The open half is unchanged: whether every dark pair has a certificate. Estimate 2-4%, unchanged.
