@@ -28,6 +28,10 @@ The 32 exceptional pairs have no two-step chord at P, Q <= 150. Each is lit by a
 - In a class with two marks, lighting is the same as one two-step chord. There the whole open step is the midpoint statement.
 - Maps of the unfolded room that fix every lattice point can't rescue a blocked triangle S, A, T. They fix the corner inside it too. I checked this for twists along either chord.
 
+## Prior work I missed (added after the run)
+
+d239 (my own note) saw "all same-class pairs at k = 2" on the pyramid (area 73) and the gap room (area 285), and withdrew it as leverage because of cert-b-short-steps.md. This run repeats that observation at census scale. RESULTS.md had no entry for d239 to d246, so the concept search missed it. The entries are added now.
+
 ## What it means
 
 - The census is weak evidence for transitivity. Only 32 pairs need a relay, and each relay is one extra two-step chord on the same line.

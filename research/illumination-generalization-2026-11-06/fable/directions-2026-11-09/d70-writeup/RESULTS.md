@@ -1690,6 +1690,31 @@ by a real path. G2, different-parity pairs and 45-degree rooms remain open.
   point is lit in the crosses b = 7..17 (areas 96–256) and U2 k = 0..6. R22
   control: H(0,0) = {(2,2), (2,−2)}.
 
+- **Certificate on the canonical partition, census-wide** (d239, d242,
+  2026-11-27 to 11-28; COMPUTED, not reviewed). Keywords: cell group,
+  canonical partition, FP certificate, wall marks, transitivity. With interior
+  and smooth wall marks, "dark exactly when the block sets are disjoint" and
+  transitivity of lighting hold on 634,779 embedded rooms (W = 22 to 26,
+  area ≤ 16) and 12,802 rooms of the d9 `c3_le12` subset (W ≤ 22, area ≤ 12).
+  46 certificate-dark pairs, all with a wall mark except the 22-wall pair.
+  Certificate minima with wall marks: 10 walls (wall–wall), 16
+  (wall–interior), 22 (interior–interior). No embedded W ≤ 20 list beyond
+  that subset is stored.
+- **Lift signature** (d243; COMPUTED). Keywords: chord type, bounce parity,
+  four lifts. Outside the 22-wall room, 8 of 62,669 interior pairs have an
+  unreached lift (half-turn midpoint, or fold). No 8-versus-9 step per lift.
+- **Private blockers** (d244, d246; COMPUTED). Keywords: release a reflex
+  corner, packing bound, one-sided route. s ≥ 3(1 + i) holds on the 47 known
+  dark pairs. Every private blocker is an off-class reflex corner whose three
+  cells lie in three blocks of the canonical partition; the converse fails on
+  11 pairs. The bound restates the certificate count of `cert-a.md`.
+- **Two-step chords** (d247; COMPUTED). Keywords: connectivity, transitivity,
+  relay, k = 2. Lighting between same-class marks is one chord of two
+  primitive steps in all but 32 of 380,920 tested pairs; those use four
+  steps. Connectivity (E* = P of `tr-split.md`) equals "two-step chords
+  generate P" and involves midpoints only. d239 saw k ≤ 2 on named rooms and
+  withdrew it as leverage (`cert-b-short-steps.md`).
+
 ### Open core
 
 - **Open lemma.** In a room with r ≤ 8 and d ≥ 2n/3, one of the
@@ -1749,6 +1774,16 @@ by a real path. G2, different-parity pairs and 45-degree rooms remain open.
   (`l1-two-list-chart.md`). Excluding dark flats repeats d186/d187 and gives
   no explicit N₀. Don't repeat without a membership test for mixed-axis
   itineraries.
+
+- **Ideas of 2026-11-28 that reduce to the open step** (d243 to d247, all
+  closed the same day). Lift counting per chord type (d243). A packing bound
+  on private blockers (d244, d246): it needs the certificate. A chord count
+  near a dark target (d245): it is the cusp-frequency statement of d180; a
+  one-sided route is a cylinder rim. Two-step generation (d247): implied by
+  the census, and it is the single-state step of d61, d219, d220. Dropped
+  before any run: a by-quadrant block rule (Astra's 28-wall counterexample),
+  shrinking wide slabs by two units, rigidity under real deformation, twists
+  that fix every lattice point (they fix the blocking corner too).
 
 ### Corrections log
 
