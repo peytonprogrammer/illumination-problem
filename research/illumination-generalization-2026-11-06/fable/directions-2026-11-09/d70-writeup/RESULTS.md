@@ -1975,6 +1975,22 @@ by a real path. G2, different-parity pairs and 45-degree rooms remain open.
   and the four cell moves recover its five fold blocks; a lit control
   gives singletons; darkness implies fold stays open).
 
+- **Conditional theorem, the fallback result** (d257, coordinator,
+  2026-11-29; DEDUCED from reviewed results, deduction not reviewed; Daniel
+  approved recording it as the fallback).
+  Keywords: conditional theorem, fallback, hypothesis H, converse, B',
+  Conjecture C, G1, 22 walls minimal, R22 unique.
+  H(W): in every room with W walls, every dark pair of distinct interior
+  lattice points has equal parity on its normalized grid and admits an FP
+  certificate. (1) H(W) for all W <= 20 implies no dark interior lattice pair
+  at W <= 20 (`fp-sharp-area.md`, d250 SOUND). (2) R22's pair is dark with no
+  hypothesis (`cert-a.md` claim 3, d240 CORRECT). (3) H(22) implies R22 is
+  the only 22-wall room with a dark interior pair, up to lattice symmetry
+  (`fp-22-uniqueness.md`, d251 SOUND WITH GAPS, revision not re-reviewed).
+  H is the open core: G1 plus the converse. Orthogonal, strictly simple,
+  interior marks only.
+  Where: `d257-conditional-theorem/README.md`.
+
 ### Open core
 
 - **Open lemma.** In a room with r ≤ 8 and d ≥ 2n/3, one of the

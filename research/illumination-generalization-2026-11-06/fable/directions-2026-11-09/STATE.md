@@ -598,3 +598,6 @@ Astra refuted the coordinator's density guess (every excursion count fails on 0 
 
 ## 2026-11-29 01:24 HST — second first-principles pass, 10-wall focus
 Theorem S stops at r = 3 because Lemma B needs a flat door end (a mirror image of S in the corridor wall line). The coordinator's corridor derivation matches Lemma B and Lemma P and adds nothing. Four other ideas map to prior work (route B, d211, d89, t10-pyramid-2.md). No breakthrough idea; no new leverage. Astra wrote `two-arm-opposite-lips.md` and `r22-blind-recovery.md` (both unreviewed) and is working on the certificate converse. Estimate stays 2 to 4%. Decisions with Daniel unchanged: pyramid search or pause; conditional theorem as fallback.
+
+## 2026-11-29 01:40 HST — conditional theorem recorded as the fallback
+Daniel approved option 2. `d257-conditional-theorem/README.md` states it: if every dark interior lattice pair with W <= 22 has an FP certificate on its normalized grid (hypothesis H), then 22 walls is minimal and R22 is unique. Parts cite d250 (SOUND), d240 (CORRECT), d251 (SOUND WITH GAPS). H is the open core and stays unproved. Estimate for the unconditional goal stays 2 to 4%. Decision still with Daniel: pyramid search or pause.

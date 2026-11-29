@@ -2283,3 +2283,7 @@ Added the L1-L4 proof architecture to PROGRAM.md. L1 (area bound / descent) is t
 - Result: no idea survived the prior-work check. The corridor bad-arc and mirror derivation is Lemma B plus Lemma P. The mirror argument fails for two-arm charts because the arm shift moves the window.
 - Surprise worth keeping: deep targets are the cheap case in a corridor (an image at door distance D <= h with a full door view always hits); the open cases are shallow targets or blocked views. Unchecked against d58.
 - Avoidable expense: about 10 minutes on the corridor derivation before reading the Lemma P text.
+
+## 2026-11-29 01:40 HST conditional theorem
+- Daniel: "sure do 2". Wrote d257 from the reviewed certificate half. No compute, no delegation, no review: the deduction is three lines over reviewed inputs.
+- Scope care: the hypothesis is stated per wall count and on the normalized grid, because d240 shows FP can fail on a finer grid for a dark pair. It includes G1 (different-parity pairs).
