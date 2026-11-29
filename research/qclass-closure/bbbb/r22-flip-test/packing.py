@@ -108,7 +108,9 @@ def samples(pieces,grid):
 
 def enum(radius,grid):
     library=[];groups=defaultdict(list)
-    vectors=list(product(range(-radius,radius+1),repeat=2))
+    U,V=(tuple(map(int,x.split(','))) for x in sys.argv[4:6]) if len(sys.argv)>5 else ((1,0),(0,1))
+    assert det(U,V)==1
+    vectors=[(x*U[0]+y*V[0],x*U[1]+y*V[1]) for x,y in product(range(-radius,radius+1),repeat=2)]
     for c,S in enumerate(vertices[22:]):
         for a,b in product(vectors,repeat=2):
             if not 1<=det(a,b)<=13:continue

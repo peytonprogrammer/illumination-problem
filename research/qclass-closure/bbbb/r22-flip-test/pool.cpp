@@ -69,7 +69,7 @@ Flip flip(Mesh& m,int h) {
 #include <map>
 #include <sstream>
 using Coords=array<int,72>;
-struct Patch{array<int,5> keys;vector<array<int,5>> log;Coords normal;};
+struct Patch{array<int,5> keys;vector<array<int,5>> log;Coords normal;array<Coords,5> arcs;};
 int main(int argc,char**argv){
     ifstream input("seed.dat");Mesh origin;
     for(int i=0;i<144;i++){
@@ -84,7 +84,7 @@ int main(int argc,char**argv){
         int H=m[h].twin;array<int,5> k={id[h],id[m[h].next],id[m[m[h].next].next],id[m[H].next],id[m[m[H].next].next]};
         Coords norm={};set<int> arc(k.begin(),k.end());for(int i:arc)for(int j=0;j<72;j++)norm[j]+=coords[i][j];
         if(known.count(norm))return;
-        known[norm]=patches.size();patches.push_back({k,history,norm});
+        known[norm]=patches.size();array<Coords,5> arcs;for(int l=0;l<5;l++)arcs[l]=coords[k[l]];patches.push_back({k,history,norm,arcs});
     };
     mt19937 rng(atoi(argv[1]));array<Coords,72> base={};for(int i=0;i<72;i++)base[i][i]=-1;
     for(int i=0;i<144;i++)if(i<origin[i].twin)store(origin,base,i,{});
@@ -105,13 +105,19 @@ int main(int argc,char**argv){
     for(int i=0;i<(int)patches.size();i++){
         auto&dst=patches[i];
         for(int j=0;j<i;j++){
-            Coords n=patches[j].normal;
-            for(auto k:dst.log)n[k[0]]=max(n[k[1]]+n[k[3]],n[k[2]]+n[k[4]])-n[k[0]];
-            bool conflict=false;for(int key:dst.keys)conflict|=n[key]>0;
+            auto intersects=[&](const Patch& src,const Patch& target){
+                for(Coords n:src.arcs){
+                    for(auto k:target.log)n[k[0]]=max(n[k[1]]+n[k[3]],n[k[2]]+n[k[4]])-n[k[0]];
+                    for(int key:target.keys)if(n[key]>0)return true;
+                }
+                return false;
+            };
+            bool conflict=intersects(patches[j],dst)||intersects(dst,patches[j]);
             if(conflict)out<<j<<" ";
         }
         out<<"\n";
     }
+    ofstream all_arcs("pool-arcs.dat");for(auto&p:patches){for(auto&arc:p.arcs){for(int v:arc)all_arcs<<v<<" ";}all_arcs<<"\n";}
     ofstream normals("pool-normals.dat");
     for(auto&p:patches){for(int v:p.normal)normals<<v<<" ";normals<<"\n";}
     ofstream table("pool-patches.dat");
