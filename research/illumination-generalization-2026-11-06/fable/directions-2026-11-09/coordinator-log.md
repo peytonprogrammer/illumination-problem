@@ -2293,3 +2293,7 @@ Added the L1-L4 proof architecture to PROGRAM.md. L1 (area bound / descent) is t
 - Front pages: README current-status section and counts; RESULTS.md R30-R35 and new open questions; fold-certificate README note. Commit 9cf0ca31e.
 - publish-illumination.py now refuses invalid JSON and rewrites Markdown links into the publication checkout. 33 notes re-published with working manuscript links. Home paths removed from 9 coordinator and reviewer files; d250 and d251 checks rerun with unchanged output.
 - Still blocked: 15 Astra files with home paths (asked her to redact). Repo description, topics and license need admin rights, which this account lacks.
+
+## 2026-11-29 02:30 HST d258 thin affine test
+- Daniel: "see how you can help to come up with a breakthrough". Astra is on Daniel's NP question. The literature check (Hubert-Schmoll-Troubetzkoy modular fibers) found no transitivity theorem for pairs of rational points.
+- Cheapest test that could kill the affine route: M on thin rooms with A_n cell group. Predicted failure at 55%; got full symmetric M in 4 of 4 rooms. Route stays alive; brief to Astra queued with the new leverage (small orbits as a lab for the joining step).

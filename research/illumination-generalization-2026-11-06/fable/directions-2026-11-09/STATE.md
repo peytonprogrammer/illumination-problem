@@ -601,3 +601,6 @@ Theorem S stops at r = 3 because Lemma B needs a flat door end (a mirror image o
 
 ## 2026-11-29 01:40 HST — conditional theorem recorded as the fallback
 Daniel approved option 2. `d257-conditional-theorem/README.md` states it: if every dark interior lattice pair with W <= 22 has an FP certificate on its normalized grid (hypothesis H), then 22 walls is minimal and R22 is unique. Parts cite d250 (SOUND), d240 (CORRECT), d251 (SOUND WITH GAPS). H is the open core and stays unproved. Estimate for the unconditional goal stays 2 to 4%. Decision still with Daniel: pyramid search or pause.
+
+## 2026-11-29 02:30 HST — affine route test
+d258: in four thin rooms with A_n cell group, the affine action on lifts is the full symmetric group (prediction of failure was wrong). With the reviewed visible-pair lemma, proving "A_n cell group implies M = Sym" would light every same-class pair in every primitive room with n >= 73. Brief to Astra queued after her NP task. Estimate stays 2 to 4% until a proof step appears.

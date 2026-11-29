@@ -1991,6 +1991,18 @@ by a real path. G2, different-parity pairs and 45-degree rooms remain open.
   interior marks only.
   Where: `d257-conditional-theorem/README.md`.
 
+- **Thin rooms keep the affine action full** (d258, 2026-11-29; COMPUTED on
+  5 named rooms, not reviewed).
+  Keywords: affine group, marked action, M, symmetric group, A_n, thin arm,
+  strip, Jordan, visible pair, marked return.
+  Four thin-armed rooms (a 2x2, 3x2 or 3x3 box plus a 1-wide arm, n = 13
+  to 17) have cell group containing A_n. In each, M is the full symmetric
+  group on every class (16 of 16 classes). The 13-by-1 strip control gives
+  C6, as in d252. The statement "cell group contains A_n implies M = Sym"
+  survives its most adversarial test so far; my 55% failure prediction was
+  wrong. Orbits have 126 to 756 tuples, small enough to read off the
+  joining step. Where: `d258-thin-affine-test/README.md`.
+
 ### Open core
 
 - **Open lemma.** In a room with r ≤ 8 and d ≥ 2n/3, one of the

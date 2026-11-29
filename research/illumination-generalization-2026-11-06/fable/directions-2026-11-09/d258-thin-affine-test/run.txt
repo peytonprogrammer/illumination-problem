@@ -1,0 +1,19 @@
+box2arm11 n 15 primitive True Jordan prime cycle 2
+box2arm11  n 15 primitive True | tuples up to relabelling 168, Schreier generators 313
+   class (0, 0) type (1, 1, 1, 2, 2, 2, 2, 2, 2): q 6 (interior lifts 0, wall 6) | order of M 720 | point orbits [6] | pair orbits 1 of 15 pairs ['15:WW15']
+   class (1, 0) type (1, 2, 2, 2, 2, 2, 2, 2): q 7 (interior lifts 0, wall 7) | order of M 5040 | point orbits [7] | pair orbits 1 of 21 pairs ['21:WW21']
+   class (1, 1) type (1, 2, 2, 2, 2, 2, 2, 2): q 7 (interior lifts 2, wall 5) | order of M 5040 | point orbits [7] | pair orbits 1 of 21 pairs ['21:IW10+WW10+mirror1']
+   class (0, 1) type (2, 2, 2, 2, 2, 2, 3): q 6 (interior lifts 0, wall 6) | order of M 720 | point orbits [6] | pair orbits 1 of 15 pairs ['15:WW15']
+box32arm10 n 16 primitive True Jordan prime cycle 3
+box32arm10 n 16 primitive True | tuples up to relabelling 336, Schreier generators 659
+   class (0, 0) type (1, 1, 2, 2, 2, 2, 2, 2, 2): q 7 (interior lifts 0, wall 7) | order of M 5040 | point orbits [7] | pair orbits 1 of 21 pairs ['21:WW21']
+   class (1, 0) type (1, 1, 2, 2, 2, 2, 2, 2, 2): q 7 (interior lifts 0, wall 7) | order of M 5040 | point orbits [7] | pair orbits 1 of 21 pairs ['21:WW21']
+   class (1, 1) type (1, 2, 2, 2, 2, 2, 2, 3): q 6 (interior lifts 2, wall 4) | order of M 720 | point orbits [6] | pair orbits 1 of 15 pairs ['15:IW8+WW6+mirror1']
+   class (0, 1) type (2, 2, 2, 2, 2, 2, 2, 2): q 8 (interior lifts 2, wall 6) | order of M 40320 | point orbits [8] | pair orbits 1 of 28 pairs ['28:IW12+WW15+mirror1']
+box3arm8 n 17 primitive True Jordan prime cycle 11
+box3arm8   n 17 primitive not computed | tuples up to relabelling 756, Schreier generators 1482
+   class (0, 0) type (1, 2, 2, 2, 2, 2, 2, 2, 2): q 8 (interior lifts 2, wall 6) | order of M 40320 | point orbits [8] | pair orbits 1 of 28 pairs ['28:IW12+WW15+mirror1']
+   class (1, 0) type (1, 2, 2, 2, 2, 2, 2, 2, 2): q 8 (interior lifts 2, wall 6) | order of M 40320 | point orbits [8] | pair orbits 1 of 28 pairs ['28:IW12+WW15+mirror1']
+   class (1, 1) type (1, 1, 2, 2, 2, 2, 2, 2, 3): q 6 (interior lifts 2, wall 4) | order of M 720 | point orbits [6] | pair orbits 1 of 15 pairs ['15:IW8+WW6+mirror1']
+   class (0, 1) type (1, 2, 2, 2, 2, 2, 2, 2, 2): q 8 (interior lifts 2, wall 6) | order of M 40320 | point orbits [8] | pair orbits 1 of 28 pairs ['28:IW12+WW15+mirror1']
+timeout 540 python3 thin.py box2arm11 box32arm10 box3arm8  63.97s user 0.18s system 99% cpu 1:04.60 total
