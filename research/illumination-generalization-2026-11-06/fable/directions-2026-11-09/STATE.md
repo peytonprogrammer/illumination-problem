@@ -576,3 +576,7 @@ Wall budget (d145): R22's darkness costs a corner-only site plus all 6 axial ref
 
 ## 2026-11-28 23:14 HST — idea round, no compute
 - Three ideas closed from recorded results (RESULTS.md, "Three ideas closed without compute"). Estimate 2-4%, unchanged.
+
+## 2026-11-28 23:46 HST — d256: review of two-arm-phase-matching.md (closed)
+- Eight-reflex pinned pair lit at every length: SOUND. Mirror-partner lemma: SOUND WITH GAPS (two Medium). No High.
+- One named r = 8 family closed area-uniformly. Estimate 2-4%, unchanged: one pair of one chart.

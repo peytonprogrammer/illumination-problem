@@ -2251,3 +2251,6 @@ Added the L1-L4 proof architecture to PROGRAM.md. L1 (area bound / descent) is t
 - Prior-work check by concept found d220 to d222: the A_n statement is their giant-monodromy open case. Same-blocker rule: stop adding evidence to it.
 - Strip-insertion monotonicity and "chord implies swap" both killed from recorded results. Entry added to RESULTS.md.
 - No route with a fillable payoff sentence remains inside the approved compute. Open decision with Daniel: pyramid search.
+
+## 2026-11-28 23:46 HST d256 closed
+- Payoff sentence and predictions written first; both held. Reviewer traces re-run SAME. Verdict forwarded to Astra with one question.

@@ -1828,6 +1828,19 @@ by a real path. G2, different-parity pairs and 45-degree rooms remain open.
   giant-monodromy open case of d220 to d222 (single-state reachability) in
   exact form. The runs add evidence on 23 rooms; the blocker is the same.
 
+- **Two-arm phase matching** (`bbbb/two-arm-phase-matching.md`; d256,
+  2026-11-29: claims 1 and 2 SOUND, claim 3 SOUND WITH GAPS, no High).
+  Keywords: pinned pair, two-arm chart, phase matching, winding equation,
+  chamber reflection, mirror partners, seam, eight reflex, all lengths,
+  area-uniform.
+  The eight-reflex pinned pair S = (0,2), T = (0,8) of `l1-minimal-ray.md`
+  is lit at every length L > 0, by slopes (3+8k)/(L+9) in (1/8, 5/8). Exact
+  traces at six lengths agree. Mirror-partner lemma: S lights its mirror
+  image when L ≥ 4wT², T = 1 + F_(3m−1); two Medium gaps (half-integer
+  axis; the launch from the convex corner E is asserted). Open: sibling
+  two-arm charts and unrelated endpoint marks.
+  [review](../d256-review-two-arm-phase-matching/review.md)
+
 ### Open core
 
 - **Open lemma.** In a room with r ≤ 8 and d ≥ 2n/3, one of the
