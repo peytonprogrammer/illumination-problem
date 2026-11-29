@@ -564,3 +564,7 @@ Wall budget (d145): R22's darkness costs a corner-only site plus all 6 axial ref
 - Imprimitive rooms: 94 of 111 have several pair orbits inside one block; 13 of those have no symmetry. The affine route does not extend to imprimitive rooms.
 - 12,690 of 12,691 primitive stored rooms have a cell group containing A_n. The exception has cell group A5 on 10 cells and M of order 4.
 - Estimate 2-4%, unchanged: the route is bounded, and no proof step was added.
+
+## 2026-11-28 22:52 HST — d254: adversarial test of the A_n statement (run, closed)
+- Five rooms chosen to break it (three strips with a bump, two rectangles with a bump) all have M symmetric on every class.
+- Evidence 17 rooms, no proof step. Estimate 2-4%, unchanged.

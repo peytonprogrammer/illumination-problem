@@ -2239,3 +2239,6 @@ Added the L1-L4 proof architecture to PROGRAM.md. L1 (area bound / descent) is t
 - Payoff sentence, prediction and stop result written first (PREDICTION.md, three stages).
 - B1 and B2 held, B3 failed (17 of 111), A1 held (12,690 of 12,691), O1 held.
 - Avoidable expense: one room recomputed 42 times in the dark run (177 CPU-s). Surprise: 13 asymmetric imprimitive rooms with several pair orbits in one block; one room with cell group A5.
+
+## 2026-11-28 22:52 HST d254 closed
+- Prediction P1 (70%) written first; held on 5 of 5. Stop result not met. 2 CPU-s.

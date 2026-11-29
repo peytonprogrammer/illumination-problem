@@ -1787,6 +1787,15 @@ by a real path. G2, different-parity pairs and 45-degree rooms remain open.
   A5 and M of order 4. So the affine route is limited to cell groups
   containing A_n, where it has 12 rooms of evidence and no proof.
 
+- **Adversarial test of "contains A_n implies M symmetric"** (d254,
+  2026-11-28; COMPUTED on five hand-built rooms, not reviewed).
+  Keywords: affine group, marked lifts, symmetric group, A_n, thin room,
+  strip with a bump, near-rectangle, adversarial.
+  Three 1-by-11 strips with one extra cell and two rectangles with one
+  extra cell all have a cell group containing A_n and M symmetric on all
+  20 classes. One extra cell takes the strip from M = C6 to the symmetric
+  group. Evidence is now 17 rooms; no proof step.
+
 ### Open core
 
 - **Open lemma.** In a room with r ≤ 8 and d ≥ 2n/3, one of the
