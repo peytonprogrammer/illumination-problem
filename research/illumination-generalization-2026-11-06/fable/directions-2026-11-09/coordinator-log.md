@@ -2195,3 +2195,9 @@ Added the L1-L4 proof architecture to PROGRAM.md. L1 (area bound / descent) is t
 ## 2026-11-28 10:20 HST d246 (Daniel: "keep thinking")
 - Question: where does the 3 in s >= 3(1 + i) come from? Prediction file first, two stages. 0.2 CPU-s on the 47 dark pairs.
 - Answer: private blockers are off-class reflex corners spanning three blocks of the canonical partition. The bound is the cert-a count seen from the chords. Closed.
+
+## 2026-11-28 14:26 HST d247 (Daniel: "keep thinking")
+- Prior work: tr-split.md splits the open step into transitivity and connectivity. per-class-converse.md defines the closure. Neither tests two-step chords.
+- Prediction file first, two stages. Under 2 CPU-minutes on existing lists.
+- Missed before the run: E is inside E2*, so d242 already implied E2* = P. Recorded as the avoidable expense.
+- Considered and dropped without a run: a stretch lemma (shrink a wide slab by 2 units), no mechanism; rigidity of dark triples under real deformation, no count follows.

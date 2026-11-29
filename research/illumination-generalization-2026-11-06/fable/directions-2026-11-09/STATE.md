@@ -528,3 +528,8 @@ Wall budget (d145): R22's darkness costs a corner-only site plus all 6 axial ref
 - Every private blocker is an off-class reflex corner whose three cells lie in three blocks of the canonical partition (47 of 47). The converse fails on 11.
 - So d244's packing bound restates the certificate count. No route to B' from it. Per-class bound K3 is false (12-wall pairs split 0/2/2).
 - No open route. Estimate 2-4%, unchanged.
+
+## 2026-11-28 14:26 HST — d247: two-step chords and connectivity (tested, closed)
+- Lighting between same-class marks is one two-step chord in all but 32 of 380,920 tested pairs. Those 32 use a four-step chord.
+- Connectivity (E* = P) equals E2* = P and involves no blocking, only midpoints. Transitivity is where blocking enters. The census barely tests transitivity.
+- No open route. Estimate 2-4%, unchanged.
