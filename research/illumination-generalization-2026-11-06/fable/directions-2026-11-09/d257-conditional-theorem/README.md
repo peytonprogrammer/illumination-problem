@@ -16,7 +16,7 @@ For a room and two marks, the normalized grid is the coarsest axis-aligned
 rectangular grid that contains the vertices and both marks. The FP
 certificate is defined on that grid for two distinct interior marks of equal
 parity. For the definition, see
-[the certificate theorem](../../../qclass-closure/bbbb/fp-certificate-theorem.md).
+[the certificate theorem](../../../../qclass-closure/bbbb/fp-certificate-theorem.md).
 
 ## Hypothesis
 
@@ -47,15 +47,15 @@ pair is 22, and R22 is the only minimal room.
 1. Take a dark pair in a room with W <= 20. By H(W) it admits an FP
    certificate. An FP certificate forces r >= 9, so W >= 22. This contradicts
    W <= 20. Source:
-   [the sharp area bound](../../../qclass-closure/bbbb/fp-sharp-area.md),
+   [the sharp area bound](../../../../qclass-closure/bbbb/fp-sharp-area.md),
    which uses no census. Review: d250, SOUND.
 2. The marked pair of R22 admits an FP certificate, and a certificate implies
-   darkness. Source: [cert-a.md](../../../qclass-closure/bbbb/cert-a.md),
+   darkness. Source: [cert-a.md](../../../../qclass-closure/bbbb/cert-a.md),
    claim 3. Review: d240, CORRECT. The d9 census also computed this pair as
    dark.
 3. By H(22) the pair admits an FP certificate. At 22 walls a certificate
    forces R22 and its pair. Source:
-   [the uniqueness proof](../../../qclass-closure/bbbb/fp-22-uniqueness.md).
+   [the uniqueness proof](../../../../qclass-closure/bbbb/fp-22-uniqueness.md).
    Review: d251, SOUND WITH GAPS, one Medium gap, which the revised note
    addresses. The revision isn't re-reviewed. The d9 and d52 computations
    give the same uniqueness for their search ranges.
