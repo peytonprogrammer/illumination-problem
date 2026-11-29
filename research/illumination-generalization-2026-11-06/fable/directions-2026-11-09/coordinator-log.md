@@ -2307,3 +2307,7 @@ Added the L1-L4 proof architecture to PROGRAM.md. L1 (area bound / descent) is t
 - Daniel approved option 1. Before the search, the d238 directory check found mask761-proof.md and its .DONE marker from 2026-11-28, never processed. Avoidable expense: I missed a .DONE file for a day; check DONE markers in active d-dirs at each tick.
 - cvc5 and Z3 unsat reproduced (venv /tmp/illum-smt). Opus review launched: payoff is closing mask 761.
 - search761.py: 0 both-miss at N <= 18 (30.7M inner tuples), prediction 5% find. Astra briefed on the other four masks.
+
+## 2026-11-29 07:35 HST d259 review back
+- Verdict SOUND WITH GAPS. Reran review_checks.py with /tmp/illum-smt python: 27 PASS, 0 FAIL, same as the reviewer's log.
+- Recorded in RESULTS.md. Forwarded to Astra with the three gaps.

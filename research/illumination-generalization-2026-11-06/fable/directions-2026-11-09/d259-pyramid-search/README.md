@@ -18,3 +18,7 @@ For each inner tuple (w,u,h,d,x,z,a,b) with all sizes <= N and wb > ud, the scri
 ## Next
 
 Masks 763, 8051, 6131, 5111 need their own list checkers. Astra is writing `onepass_masks.py`; the coordinator will run the same bounded search with the remaining budget.
+
+## Review result (2026-11-29 07:35 HST)
+
+`review.md`: SOUND WITH GAPS. No mathematical error. The coordinator reran `review_checks.py` (needs the z3 and cvc5 Python packages): 27 PASS, 0 FAIL. Mask 761 is closed.

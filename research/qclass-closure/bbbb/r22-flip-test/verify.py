@@ -12,7 +12,7 @@ def mul(k,a):
 def det(a,b):
     return a[0]*b[1]-a[1]*b[0]
 
-def replay(steps, export=None):
+def replay(steps, export=None, *, mesh_snapshot=False):
     rows=seed()
     start=[r[0] for r in rows]
     twin=[r[3] for r in rows]
@@ -63,6 +63,8 @@ def replay(steps, export=None):
         at_end=det(sub(s,vec[h]),sub(t,vec[h]))<=0
         assert at_start!=at_end
         candidates.append((h,start[h] if at_start else start[H],i,j))
+    if mesh_snapshot:
+        return start, twin, nxt, vec, faces, candidates
     if export:
         import json
         out=[]

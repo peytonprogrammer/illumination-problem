@@ -610,3 +610,6 @@ Astra's `giant-swap-bridge.md`: a 6-cell room has cell group S_6 but M = C_3; a 
 
 ## 2026-11-29 07:30 HST: pyramid search started (Daniel approved)
 Found Astra's unrecorded mask761-proof.md (2026-11-28), a computer-assisted closure of mask 761 of the pyramid word. Solvers reproduce unsat; Opus review running in d259. Bounded search (d259/search761.py): 0 both-miss rooms among 30.7M inner tuples with sizes <= 18, 19 CPU-min. Astra briefed to write checkers for masks 763, 8051, 6131, 5111. Estimates: T10 10% pending review; W <= 20 2 to 4%.
+
+## 2026-11-29 07:35 HST: mask 761 closed (reviewed)
+d259 review: Astra's mask761-proof.md is SOUND WITH GAPS (presentation gaps only; the review closes them). Coordinator reran review_checks.py: 27 PASS, 0 FAIL. First reviewed closure toward T10 since Theorem S. Pyramid word still open on masks 763, 8051, 6131, 5111; Astra is writing their checkers for the approved search. Estimates: T10 10% to 12%; W <= 20 stays 2 to 4%.

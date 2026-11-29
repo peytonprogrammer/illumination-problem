@@ -2005,6 +2005,8 @@ by a real path. G2, different-parity pairs and 45-degree rooms remain open.
 
 - **Giant cell group does not force full affine symmetry** (Astra, `giant-swap-bridge.md`, 2026-11-29; COMPUTED, key orders rerun by the coordinator in `d258-thin-affine-test/small.txt`). A six-cell fork has cell group S_6 and M = C_3. A seven-cell centered cap has cell group S_7 and M = S_3, and Astra reports that every cusp (parabolic) return fixes its lifts. Both physically realize abstract exceptions already listed in d14 section 1.1 (claims C8 and C9). Both M are still transitive on unordered pairs. Consequence: the target 'A_n cell group implies M = Sym' is dead as an unrestricted statement; the live target is d14's Lemma H (M 2-homogeneous) for n >= 73, which is d99's open step. No failure of Lemma H is known.
 
+- **Mask 761 of the pyramid word is closed** (Astra, `d238-w10-theorem/mask761-proof.md`, 2026-11-28; d259 review SOUND WITH GAPS, 2026-11-29; computer-assisted). In the ten-wall pyramid room LLLLRLLRLR, every placement of the last open pair type of mask 761 has a one-pass chord on at least one axis, for real dimensions. Proof: four necessary inequalities for a joint miss, then a linear relaxation with eight vertical witnesses that cvc5 1.4.2 and Z3 5.4.1 both find unsat. The reviewer's 27 checks pass (rerun by the coordinator). Gaps are presentation only: chord legality cites t10-pyramid-2.md (the review proves it), the scope map from d169 is implicit, and the reproduction paths are stale. Bounded search d259: 0 both-miss rooms in 30.7M inner tuples with sizes <= 18. Open in the pyramid word: masks 763, 8051, 6131, 5111. Where: `d259-pyramid-search/review.md`.
+
 ### Open core
 
 - **Open lemma.** In a room with r ≤ 8 and d ≥ 2n/3, one of the
