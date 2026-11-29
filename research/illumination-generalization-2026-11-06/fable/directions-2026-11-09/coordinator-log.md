@@ -2242,3 +2242,7 @@ Added the L1-L4 proof architecture to PROGRAM.md. L1 (area bound / descent) is t
 
 ## 2026-11-28 22:52 HST d254 closed
 - Prediction P1 (70%) written first; held on 5 of 5. Stop result not met. 2 CPU-s.
+
+## 2026-11-28 23:06 HST d255 closed
+- Three stages, each predicted first. P1, P2, Q1, R1 held; Q2 failed without information.
+- Avoidable expense: a zsh word-splitting error, a guessed cap at L = 30, and a script missing the third cusp type.

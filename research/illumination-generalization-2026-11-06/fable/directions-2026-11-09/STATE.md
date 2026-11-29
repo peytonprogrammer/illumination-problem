@@ -568,3 +568,8 @@ Wall budget (d145): R22's darkness costs a corner-only site plus all 6 axial ref
 ## 2026-11-28 22:52 HST — d254: adversarial test of the A_n statement (run, closed)
 - Five rooms chosen to break it (three strips with a bump, two rectangles with a bump) all have M symmetric on every class.
 - Evidence 17 rooms, no proof step. Estimate 2-4%, unchanged.
+
+## 2026-11-28 23:06 HST — d255: exact M on Astra's two obstruction families (run, closed)
+- Clipped rectangles: M symmetric at h = 4, 6, 8, 10. The lost swap belongs to one cusp.
+- Two-ended strip room: M mixes the ends at L = 2, 4 and 30. Her orbit test passes in the full group at L = 30.
+- Evidence 23 rooms, no proof step. Estimate 2-4%, unchanged.

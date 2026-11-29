@@ -1796,6 +1796,20 @@ by a real path. G2, different-parity pairs and 45-degree rooms remain open.
   20 classes. One extra cell takes the strip from M = C6 to the symmetric
   group. Evidence is now 17 rooms; no proof step.
 
+- **Exact M on two obstruction families** (d255, 2026-11-29; COMPUTED on
+  seven hand-built rooms, not reviewed).
+  Keywords: affine group, marked lifts, symmetric group, clipped rectangle,
+  stretch, lost swap, pinned ends, unit strip, two-ended room, orbit test,
+  cusp parabolic, cusp returns, three cusp types.
+  Astra proved that one cusp loses its swap on clipped 4-by-h rectangles
+  (`bbbb/l15-stretch-swap.md`) and that twists with |p| at most 1 keep the
+  two ends of a strip room apart (`bbbb/visible-strip-pinned-orbits.md`).
+  The full M is symmetric on every class of the clipped rectangles (h = 4
+  to 10) and on the even-even class of the strip room at L = 2, 4 and 30,
+  where her orbit test then passes. Returns at n = 58 come from conjugates
+  of cusp parabolics by words of length at most 3. Evidence for the A_n
+  statement: 23 rooms, 10 chosen against it; no proof step.
+
 ### Open core
 
 - **Open lemma.** In a room with r ≤ 8 and d ≥ 2n/3, one of the
