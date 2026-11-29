@@ -548,3 +548,7 @@ Wall budget (d145): R22's darkness costs a corner-only site plus all 6 axial ref
 - An FP certificate for interior marks needs r >= 9 (W >= 22) and n <= 5r/3, proved without the census. Opus review: SOUND, six Low wording fixes.
 - Astra also wrote fp-certificate-theorem.md, an independent d9 recount (180 bins match), staircase-first-contact.md, and fp-22-uniqueness.md (unreviewed).
 - The open half is unchanged: whether every dark pair has a certificate. Estimate 2-4%, unchanged.
+
+## 2026-11-28 19:09 HST — d251: review of Astra's uniqueness proof (SOUND WITH GAPS)
+- R22 is the unique 22-wall FP room without enumeration. One Medium gap (reflection versus unit translation between copies), repair known. Forwarded to Astra.
+- The certificate half is now proved by hand up to that repair. The open half is unchanged. Estimate 2-4%, unchanged.

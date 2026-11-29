@@ -2218,3 +2218,8 @@ Added the L1-L4 proof architecture to PROGRAM.md. L1 (area bound / descent) is t
 - Astra worked with Daniel directly: d9 recount, standalone theorem, staircase note, then fp-sharp-area.md (census-free threshold).
 - Cheap test first: 3n <= 5r on stored FP dark rows, 4 of 4, all R22. Then one Opus review with a payoff sentence and the three decisive steps named.
 - Verdict SOUND, no High or Medium. Checks re-run SAME. Forwarded to Astra with the six Low fixes.
+
+## 2026-11-28 19:09 HST d251
+- Astra wrote fp-22-uniqueness.md while d250 ran. One Opus review; the first run died on a network error and was resumed.
+- Verdict: SOUND on (i) and (ii), SOUND WITH GAPS on (iii). One Medium. Forwarded to Astra with the repair.
+- Astra edited fp-sharp-area.md after d250 to apply the Low fixes; diff read, noted in the d250 README.

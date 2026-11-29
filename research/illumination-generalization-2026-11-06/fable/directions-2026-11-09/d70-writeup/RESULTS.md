@@ -1746,6 +1746,16 @@ by a real path. G2, different-parity pairs and 45-degree rooms remain open.
   certificate is still open. `fp-certificate-theorem.md` is the standalone
   statement with the census; d9 recount (`bbbb/d9-recount/`) matches d9 in
   all 180 bins through area 18.
+- **R22 is the unique 22-wall FP room, no enumeration**
+  (`bbbb/fp-22-uniqueness.md`; d251, 2026-11-28: SOUND WITH GAPS, no High,
+  one Medium).
+  Keywords: uniqueness, 22 walls, five blocks of three, edge involutions,
+  path tree, staircase gluing, census-free.
+  At r = 9 an FP certificate has k = z = 3 and m = 5; the four edge
+  involutions on the five labels are forced; the gluing of three five-cell
+  copies gives R22 up to lattice symmetry. Medium gap: "the two copies are
+  reflections across that wall" needs the direction rule to exclude a unit
+  translation. Uniqueness was already known by computation (d9, d52).
 
 ### Open core
 

@@ -20,3 +20,7 @@ Opened 2026-11-28 16:19 HST. Opus review, closed 2026-11-28 16:26 HST.
 
 - Avoidable expense: none found. The cheap test could only confirm on one room, so the review carried the weight.
 - Surprise: none. The reviewer notes one unused claim in the m = 3 case.
+
+## After the review
+
+Astra edited `fp-sharp-area.md` at 18:27 PST to apply the six Low fixes, and the note now cites d250. The review covers the snapshot in this directory. The coordinator read the word diff: the edits match the reviewer's repairs (local observation for the adjacent-parity exclusion, σ² = identity, half-turn excluded explicitly, z = 4 and m = 6 at equality). The edited text has no second review.
