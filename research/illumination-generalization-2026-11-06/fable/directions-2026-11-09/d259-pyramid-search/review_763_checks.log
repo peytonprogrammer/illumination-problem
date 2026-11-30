@@ -1,0 +1,77 @@
+== 0. Hashes and checker geometry ==
+  PASS mask763-rounding.md SHA-256 prefix dfa31889f2c87442 (expected dfa31889f2c87442)
+  PASS mask763-narrow.smt2 SHA-256 prefix 8ffa6aec94e8e9b8 (expected 8ffa6aec94e8e9b8)
+  PASS verify_763.model() equals the stored SMT file byte for byte
+  PASS horizontal plan: col2 (0,h) both ends reflex; col1 (-q,U) only U reflex; col0 (-q,U+f)
+  PASS vertical plan: rows w,u,V with reflex ends w,u (identical to 761 onepass.py)
+  PASS onepass_masks ROWS[763] = (2,3,2,1): widths u,V,u,w bottom to top
+
+== 1. Gate formulas ==
+  PASS E=(Lv+A(Z+2Mi))/D and F=R+BE/L with R=(CZ-2MBi)/L match interpolation (300 rational points)
+  PASS i=0: F=(CZ+BE)/L and DF=f2=Bv+(A+C)Z (narrow-case margin)
+  PASS vertical i=0: second crossing Fv=(dz+bE)/H
+  PASS folds agree on (-q-M,U) at x=w and on (0,h) at x=u, and disagree just outside (3 level sets)
+
+== 2. Region inequalities (z3, negated goal must be unsat) ==
+  PASS bullet 1 (C>=B/2, D>2L): rounded witness has 0<E<h and -q-M<F<U: unsat
+  PASS bullet 2 (C<B/2, i=0, 0<E<h/2, a<d+b): 0<F<U: unsat
+  PASS bullet 2 spacing: D>4L gives 2hL/D<h/2: unsat
+  PASS wide 1 (C^2>=wB, D<=2L): |E|<w and |Fv|<u: unsat
+  PASS wide 1 key step: bC>dL: unsat
+  PASS wide 2 (C^2<wB, C>3B): x>L: unsat
+  PASS wide 2 (C^2<wB, C>3B, D<=2L): -x<E<x and |Fv|<u for source -x: unsat
+  PASS five regions cover every (A,B,C)>0, all boundary equalities included: unsat
+  PASS 761 cert X=(x,w-x,u-w,z-u), Y=(a,d,b,h-b): (3) is L>=A i.e. D<=2L; (4) is 3B>=C; same tuple as verify_763 (by reading)
+
+== 3. SMT encoding ==
+  PASS file has 16 positivity, 17 hypothesis and 14 witness assertions (expected 16, 17, 14)
+  PASS every witness disjunct is (<= margin 0), the negation of a strict margin
+  PASS ten vertical witnesses with 4 margins, four horizontal with 3
+  PASS generator witness lists equal the note text
+  PASS 17 hypotheses equal X_i(H-a), Y_j(B-2C), Y_j(A-L), Y_j(3L-A), wb-ud with the stated strictness (300 points)
+  PASS 56 margins equal my wDv-+DvE, uDv-+DvF and DE, hD-DE, UD-DF at p=X(x)Y (300 points)
+  PASS horizontal i=0 witnesses: E>0 forces F>0, so F>-q-M is automatic
+  PASS all 17 hypotheses and 56 margins of my rebuild are exactly bilinear
+  PASS my independent rebuild: z3 unsat
+  PASS assumptions alone (relaxation): z3 sat, so the certificate is not vacuous
+  PASS my independent rebuild: cvc5 unsat
+  info ablations:
+    drop the 4 horizontal witnesses: sat
+    drop the 10 vertical witnesses: sat
+    drop wb>ud: sat
+    drop X_i(H-a): sat
+    drop Y_j(3L-A)>=0: sat
+
+== 4. Spot rooms (rule witness replayed in onepass_masks and the polygon tracer) ==
+-- R1 bullet 1 at C=B/2 exactly: (6, 7, 20, 3, 5, 1, 2, 4, 17, 1, 4)  region bullet1  {'wb_gt_ud': True, 'a_lt_H': True, 'C_vs_B2': '=', 'D_over_L': Fraction(13, 3)}
+  PASS R1: region bullet1 (wanted bullet1); wb>ud and a<H hold
+   h witness (i,k,s)=(1, -7, 1) n=94 E=43/13 F=-97/13 window=True onepass=True tracer=end contacts=16 F<-q (floor bounce)
+  PASS R1: every rule witness is in the window, hits in onepass_masks, and traces to the target
+  PASS R1: 5 window witnesses (|i|,|k|<=6; 0 horizontal with F<-q) all hit in onepass_masks; 5 also traced
+-- R2 bullet 2 (C<B/2, D>4L): (5, 6, 30, 2, 4, 1, 3, 1, 26, 2, 3)  region bullet2  {'wb_gt_ud': True, 'a_lt_H': True, 'C_vs_B2': '<', 'D_over_L': Fraction(5, 1)}
+  PASS R2: region bullet2 (wanted bullet2); wb>ud and a<H hold
+   h witness (i,k,s)=(0, -3, 1) n=30 E=1 F=11/5 window=True onepass=True tracer=end contacts=6
+  PASS R2: every rule witness is in the window, hits in onepass_masks, and traces to the target
+  PASS R2: 5 window witnesses (|i|,|k|<=6; 0 horizontal with F<-q) all hit in onepass_masks; 5 also traced
+-- R3 wide 1 at D=2L exactly: (4, 8, 15, 1, 4, 1, 2, 3, 13, 1, 3)  region wide1  {'wb_gt_ud': True, 'a_lt_H': True, 'C_vs_B2': '>', 'D_over_L': Fraction(2, 1)}
+  PASS R3: region wide1 (wanted wide1); wb>ud and a<H hold
+   v witness (i,k,s)=(0, -1, 1) n=18 E=-7/5 F=11/5 window=True onepass=True tracer=end contacts=2
+  PASS R3: every rule witness is in the window, hits in onepass_masks, and traces to the target
+  PASS R3: 8 window witnesses (|i|,|k|<=6; 2 horizontal with F<-q) all hit in onepass_masks; 8 also traced
+-- R4 wide 2 (C^2<wB): (20, 24, 30, 1, 3, 1, 2, 19, 28, 1, 2)  region wide2  {'wb_gt_ud': True, 'a_lt_H': True, 'C_vs_B2': '>', 'D_over_L': Fraction(9, 5)}
+  PASS R4: region wide2 (wanted wide2); wb>ud and a<H hold
+   v witness (i,k,s)=(0, 0, -1) n=-47 E=-29/4 F=9/2 window=True onepass=True tracer=end contacts=1
+  PASS R4: every rule witness is in the window, hits in onepass_masks, and traces to the target
+  PASS R4: 8 window witnesses (|i|,|k|<=6; 2 horizontal with F<-q) all hit in onepass_masks; 8 also traced
+-- R5 narrow at D=4L exactly: (4, 5, 20, 8, 4, 1, 2, 1, 17, 1, 3)  region narrow  {'wb_gt_ud': True, 'a_lt_H': True, 'C_vs_B2': '<', 'D_over_L': Fraction(4, 1)}
+  PASS R5: region narrow (wanted narrow); wb>ud and a<H hold
+   v witness (i,k,s)=(1, -1, -1) n=-36 E=-9/5 F=-23/5 window=True onepass=True tracer=end contacts=5
+   v witness (i,k,s)=(0, -1, -1) n=-26 E=-19/5 F=7/5 window=True onepass=True tracer=end contacts=3
+   v witness (i,k,s)=(1, -1, 1) n=34 E=-1/5 F=-17/5 window=True onepass=True tracer=end contacts=4
+   h witness (i,k,s)=(0, -2, 1) n=21 E=3/4 F=33/16 window=True onepass=True tracer=end contacts=4
+   h witness (i,k,s)=(0, -1, 1) n=13 E=11/4 F=57/16 window=True onepass=True tracer=end contacts=2
+  PASS R5: every rule witness is in the window, hits in onepass_masks, and traces to the target
+  PASS R5: 6 window witnesses (|i|,|k|<=6; 0 horizontal with F<-q) all hit in onepass_masks; 6 also traced
+
+CPU seconds: 0.8
+RESULT: ALL PASS

@@ -627,3 +627,6 @@ review-8051.md: SOUND; coordinator rerun 26 PASS, 0 FAIL. Pyramid word: 761 and 
 
 ## 2026-11-29 19:36 HST: pyramid word claimed closed; Opus reviews running
 Astra's proofs for masks 763, 6131, 5111 (d259/*-rounding.md) use rounding rules plus solver certificates. Her same-model Codex reviews say SOUND. The coordinator confirmed each generator reproduces its SMT file and Z3 and cvc5 both return unsat. Two Opus reviews are running (review-763.md, review-6131-5111.md). If both pass, LLLLRLLRLR is the first closed W = 10 word. Estimates: T10 13%, pending; W <= 20 2 to 4%.
+
+## 2026-11-29 19:49 HST: PYRAMID WORD CLOSED (reviewed)
+LLLLRLLRLR is the first complete W = 10 word: masks 761, 8051 (earlier today), 763 (SOUND WITH GAPS), 6131 and 5111 (SOUND). Coordinator reran certificates and checks. W = 10 now: 1 of 8 words COVERED. The rounding-plus-certificate method is the new tool for the other seven. Estimates: T10 13% to 18%; W <= 20 stays 2 to 4%.

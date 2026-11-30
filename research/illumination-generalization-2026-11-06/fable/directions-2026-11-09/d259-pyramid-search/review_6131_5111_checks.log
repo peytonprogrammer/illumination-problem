@@ -1,0 +1,71 @@
+== A. Hashes and regeneration
+PASS mask6131-rounding.md sha256 342c83d596bb5b22
+PASS mask5111-rounding.md sha256 9f670fe229cafb79
+PASS mask6131-mid.smt2 sha256 160981a8dc6d6c22
+PASS mask5111-remainder.smt2 sha256 77cf2247bca3b57c
+PASS verify_6131.py reproduces mask6131-mid.smt2
+PASS verify_5111.py reproduces mask5111-remainder.smt2
+
+== B. Stored SMT text equals the notes' formulas
+PASS 6131: 16 positive products
+PASS 6131: 17 assumptions equal the note's inequalities as bilinear forms
+PASS 6131: 22 witness clauses equal the note's margins (each '<= 0')
+PASS 5111: 25 positive products
+PASS 5111: 27 assumptions equal the note's inequalities as bilinear forms
+PASS 5111: 28 witness clauses equal the note's margins (each '<= 0')
+
+== C. Independent z3 rebuild from the notes' formulas
+PASS 6131: assumptions alone are satisfiable
+PASS 6131: rebuilt certificate is unsat
+   6131: dropping A<=3L (D<=4L) gives sat (sensitivity, not a pass condition)
+PASS 5111: assumptions alone are satisfiable
+PASS 5111: rebuilt certificate is unsat
+   5111: dropping q<6h gives sat (sensitivity, not a pass condition)
+   5111: dropping D<=4L gives sat (sensitivity, not a pass condition)
+   6131 assumption 6 is (3(B+C)-A)a >= 0
+   5111 assumption 12 is >= ; assumption 1 is X0(6h-q)
+
+== D. 6131: certificate margins imply all three windows (nonlinear z3)
+PASS 0<E<h and G<U imply |F-U|<U and |G+q|<M for every c,t,q>0
+
+== E. Rooms (5 total), witnesses replayed in onepass_masks.py and the tracer
+PASS 6131: vertical sweep visits widths w,u,V with reflex sets {w},{u}, as in 761
+PASS 5111: vertical sweep visits widths w,u,V with reflex sets {w},{u}, as in 761
+PASS R1 6131 (8,10,13,40;2,5,1,6;1,35,4,4) lies in the certificate region
+   R1 passing vertical witnesses (i,k,sigma,n): [(0, -2, -1, -68), (0, -1, -1, -52), (0, -1, 1, 50)]
+PASS R1 vertical (0,-2,-1): v numerator -68: onepass True, tracer hit, 5 contacts
+PASS R1 vertical (0,-1,-1): v numerator -52: onepass True, tracer hit, 3 contacts
+PASS R1 vertical (0,-1,1): v numerator 50: onepass True, tracer hit, 2 contacts
+   R1 horizontal witness k=-1 sigma=-1: E=44/17 F=151/34 G=193/34
+PASS R1 horizontal (-1,-1): h numerator -21: onepass True, tracer hit, 3 contacts
+PASS R1: all 11 in-window horizontal (i,j,k,sigma), |i|,|j|<=3, hit in onepass
+PASS R2 6131 p=24: vertical period 15360, 0 hits
+PASS R2 lies in the analytic case C>=B, D>2L
+PASS R2 rounding gives j=13
+PASS R2 rounding gives i=0, I=(0,20)
+PASS R2 allowed E=(-9.000,7.375) contains k=-248; 13 sigma=+1 windings
+PASS R2: every winding in the allowed E interval is in-window and hits in onepass
+PASS R2 (j,i,k)=(13,0,-248) numerator 4786
+PASS R2 horizontal (13,0,-248): h numerator 4786: onepass True, tracer hit, 522 contacts
+PASS R3 polygon equals the gate-geometry-review control vertices
+PASS R3 (-14,14) from (15,1): hit, contacts ['(12,4)', '(7,-1)'] (roof at e, floor at w)
+PASS R3 formulas: E=2, F=4=U, G=-1=-q with (i,j,k)=(0,1,0)
+PASS R3 onepass horizontal hit at numerator 14
+PASS R3 (-14,-14/3): corner at (12,0), the reflex (e,0)
+PASS R4 5111 (8,13,20,40;2,5,1,6;1,35,4,4) satisfies all seven residual inequalities
+   R4 passing vertical witnesses (i,k,sigma,n): [(0, -2, -1, -68), (0, -1, -1, -52), (0, -1, 1, 50)]
+PASS R4 vertical (0,-2,-1): v numerator -68: onepass True, tracer hit, 5 contacts
+PASS R4 vertical (0,-1,-1): v numerator -52: onepass True, tracer hit, 3 contacts
+PASS R4 vertical (0,-1,1): v numerator 50: onepass True, tracer hit, 2 contacts
+   R4 horizontal witness (i,k,sigma)=(1,-1,1): E=189/34 F=-28/17 G=109/34
+PASS R4 horizontal (1,-1,1): h numerator 33: onepass True, tracer hit, 4 contacts
+PASS R4: all 9 in-window horizontal (i,j,k,sigma), |i|,|j|<=3, hit in onepass
+PASS R5 q=6h: upper E endpoint 484/7 > 2h=10 (strict at threshold)
+PASS R5 clipped E length 10 > spacing 95/17
+PASS R5 sigma=+1, i=1, j=0 windings in all windows: [-6, -5]
+PASS R5 (i,j,k)=(1,0,-6) numerator 139
+PASS R5 horizontal (1,0,-6): h numerator 139: onepass True, tracer hit, 14 contacts
+PASS R5 horizontal (1,0,-5): h numerator 129: onepass True, tracer hit, 12 contacts
+   R5 vertical list: period 9360, 232 hits (vertical sweep does not see q)
+
+TOTAL 50 PASS, 0 FAIL

@@ -37,3 +37,7 @@ Conclusion: no room in the pyramid word with small or mixed-scale gaps defeats b
 ## Mask 8051 review (2026-11-29 16:42 HST)
 
 `review-8051.md`: SOUND. Coordinator rerun of `review_8051_checks.py`: 26 PASS, 0 FAIL. Mask 8051 is closed.
+
+## Pyramid word closed (2026-11-29 19:49 HST)
+
+Opus reviews: `review-763.md` SOUND WITH GAPS; `review-6131-5111.md` SOUND for both masks. Coordinator reruns: 763 checks all pass (45), 6131 and 5111 checks 50 PASS, 0 FAIL; all three certificates unsat in Z3 and cvc5 with generators matching the stored files. With 761 and 8051, every residual pair type of LLLLRLLRLR is closed.

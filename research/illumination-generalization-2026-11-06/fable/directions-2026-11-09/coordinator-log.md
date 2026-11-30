@@ -2325,3 +2325,11 @@ Added the L1-L4 proof architecture to PROGRAM.md. L1 (area bound / descent) is t
 
 ## 2026-11-29 19:36 HST pyramid closure claim
 - Astra claims the whole pyramid word closed, reviewed by same-model Codex passes (gate-geometry-review.md). Rule: closures get Opus review. Reran the three certificates (generator matches, z3 and cvc5 unsat), then launched two Opus reviews.
+
+## 2026-11-29 19:45 HST review-763 back
+- SOUND WITH GAPS (five low gaps, all presentation). Reran review_763_checks.py: ALL PASS, 0 FAIL. The D <= 2L vertical argument reused by 6131 and 5111 is correct; 5111 must read t+A as A after its redefinition A = z - e. Waiting on review-6131-5111 before the RESULTS entry.
+
+## 2026-11-29 19:49 HST pyramid word closed
+- review-6131-5111: SOUND for both; reran checks, 50 PASS, 0 FAIL. With review-763, all five masks are closed. Recorded in RESULTS.md and STATE.md.
+- Surprise: one-pass witnesses with unbounded reflection counts still admit a short proof through a rounding rule. My earlier view (d238) was that growing windings were the blocker.
+- Next brief to Astra: pick the next W = 10 word for the same method.
