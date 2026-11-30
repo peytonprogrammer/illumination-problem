@@ -640,3 +640,6 @@ Astra chose LLLLLRLRLR: d169 leaves 1 residual pair type (mask 4991) of 322, ver
 
 ## 2026-11-30 06:52 HST: d260 SOUND WITH GAPS
 sparse-regular-fibers lemma holds (r <= 8, one regular point per other parity forces lighting). Medium gap: same-parity census at areas 17 to 20 is d9 shooting, never independently audited (already noted in d206). That gap also touches R33 and the d257 support. Decision for Daniel: approve a bounded audit of d9 same-parity lighting at areas 17 to 20. Estimates: T10 18%; W <= 20 2 to 4%.
+
+## 2026-11-30 07:04 HST: decision, audit deferred
+Daniel: defer the d9 same-parity audit (areas 17 to 20) to a pre-publication task; focus stays on Ferrers with the rounding-plus-certificate method.
