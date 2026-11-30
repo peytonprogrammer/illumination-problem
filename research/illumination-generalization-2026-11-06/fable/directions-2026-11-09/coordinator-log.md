@@ -2393,3 +2393,7 @@ Added the L1-L4 proof architecture to PROGRAM.md. L1 (area bound / descent) is t
 ## 2026-11-30 09:42 HST d265 back: compactness specialization SOUND WITH GAPS
 - Reran r22_replay.py: identical. Recorded in RESULTS.md; claim released. Gaps are wording (fixed marking of zeros; state fixed-room corollary). Implies d16 Corollary 1.
 - Estimates: T10 20%; W <= 20 2 to 4% -> 3 to 5% (first cross-field route with a reviewed reduction; induction lemma still open).
+
+## 2026-11-30 12:37 HST: checkpoint on Astra 1; Lemma D brief to Astra 2
+- Astra 1: orthoconvex-8052-short-winding.md lights the earlier short-chamber family (k >= 3, z3 + cvc5 certificate) but leaves an unbounded residual (deep end chambers, narrow middle). Checkpoint failed (neither closure nor finite residual). Redirected: map the residual to a degeneration boundary type of compactness-induction.md, state the degeneration lemma, define the compact region, extend gen.py to wall-return itineraries, CEGAR at 20 CPU-min (within the d262 approval).
+- Astra 2: perpendicular-passage-rounding.md: rounding construction with sharp 1/sqrt(ab) rate on an infinite family; obstruction for one itinerary on a=1/n, b=1/n^2. Briefed Lemma D (dark set has empty interior in projectivized gap space), kill test on R22, d14, d140.
