@@ -2367,3 +2367,16 @@ Added the L1-L4 proof architecture to PROGRAM.md. L1 (area bound / descent) is t
 
 ## 2026-11-30 09:03 HST: second Astra session inventoried
 - Found session 0d4deb5e ("22-side dark room math"). Inventory in astra2-inventory.md: cross-field triangulation bound (11-29), quotient lemmas, and nine unreviewed doorway notes aimed at the one-cut theorem. Not previously tracked by this coordinator.
+
+## 2026-11-30 09:06 HST: steered Astra 2 (0d4deb5e)
+- Daniel: "you can/should steer her as well, focus on breakthrough ideas that incorporate other branches of math."
+- Sent: pause doorway variants (same-blocker rule); pick one cross-field route with payoff, prior work, kill test, stop result. Offered three routes with no prior use in the notes: compactness plus degeneration (her doorway work is the degeneration step; kill test: real-parameter dark pairs at W <= 20; Lelièvre-Monteil-Weiss), Kontsevich-Zorich invariants on R22, real algebraic certificates for multi-reversal paths (links d262).
+
+## 2026-11-30 09:08 HST: status
+- Astra 1: d238/orthoconvex-8052-target-return.md (unreviewed): for every k >= 2 an 8052 room where one end's rays clear k-1 returns yet miss the target; reverse launch lights the family after one return. Next: can both ends miss in one room.
+- Astra 2: acknowledged steer, shelving doorway-fixed-wall, reading outsider.md before choosing a cross-field route.
+
+## 2026-11-30 09:12 HST: Astra 2 spin route closed; redirected off 8052
+- bbbb/spin-dark-pair.md: spin parity is odd for every strictly simple orthogonal room (Lanneau Thm 4.2), and the endpoint divisor test is zero for every pair. Route closed with prediction and control. Unreviewed, route-close only.
+- Astra 2 then planned gap inequalities from the 8052 reversing path, duplicating Astra 1. Steered her to route 1 (compactness plus degeneration), kill test: real dark pairs at W <= 20.
+- Astra 1: deriving a right-chamber width threshold for 8052 (Daniel said go).
