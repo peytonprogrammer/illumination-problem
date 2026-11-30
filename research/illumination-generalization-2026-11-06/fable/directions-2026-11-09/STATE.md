@@ -655,3 +655,6 @@ gen.py reproduces the mask 761 certificate automatically (7 witnesses, z3 and cv
 
 ## 2026-11-30 08:49 HST: one-pass route closed for orthoconvex LLLRLLRLLR
 d263 SOUND: an infinite mask-8052 family defeats one-pass chords. Astra's follow-up (wall-return note, unreviewed) defeats every single horizontal reversal too. Lit or dark is open; an exact named-room test awaits Daniel's approval. Estimates: T10 20%; W <= 20 2 to 4%.
+
+## 2026-11-30 09:42 HST: compactness route alive (d265)
+Real and lattice dark pairs are equivalent when one axis is commensurable (reviewed). Open: the degeneration lemma for induction on W, and the shared-irrational-field case. Estimates: T10 20%; W <= 20 3 to 5%.

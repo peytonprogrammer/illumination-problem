@@ -2018,6 +2018,9 @@ by a real path. G2, different-parity pairs and 45-degree rooms remain open.
 ### One-pass obstruction for the orthoconvex word (d263, SOUND, 2026-11-30)
 For every m >= 2 a mask-8052 room of LLLRLLRLLR (10 walls) has an interior lattice pair, rank (1,7) against (5,1), with no one-pass chord on either axis. Any lighting path must reverse both velocities. Illumination of the pair is open. Proof: [d238/orthoconvex-8052-signs.md](../d238-w10-theorem/orthoconvex-8052-signs.md); review: [d263](../d263-review-8052/review.md). Note: onepass.py omits the narrowing-gate check, so use the d263 sweep or d262 gen.py on narrowing rooms.
 
+### Real-to-lattice specialization for dark pairs (d265, SOUND WITH GAPS, 2026-11-30)
+If a strictly simple orthogonal room with real gaps has a dark pair and its wall coordinates are commensurable on one axis, then a lattice room with the same wall count has a dark pair of interior lattice points. A dark pair that exists only off the lattice needs the horizontal and vertical width-ratio fields to share an irrational algebraic number. The proof uses orbit closures (Wright 2013, 2014; Lelièvre-Monteil-Weiss) and implies d16 Corollary 1. The R22 dark pair disappears under every small nonzero shift of x = 1. Gaps: wording only (fixed marking of zeros under the deck symmetry; state the fixed-room corollary). Note: [bbbb/compactness-real-pairs.md](../../../../qclass-closure/bbbb/compactness-real-pairs.md); review: [d265](../d265-review-compactness/review.md).
+
 ### Open core
 
 - **Open lemma.** In a room with r ≤ 8 and d ≥ 2n/3, one of the

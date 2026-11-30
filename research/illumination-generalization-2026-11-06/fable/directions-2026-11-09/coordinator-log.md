@@ -2384,3 +2384,12 @@ Added the L1-L4 proof architecture to PROGRAM.md. L1 (area bound / descent) is t
 ## 2026-11-30 09:28 HST: status; d265 review launched
 - Astra 2: bbbb/compactness-real-pairs.md. Specialization: commensurable coordinates on one axis turn a real dark pair into a lattice dark pair with the same wall count; a real-only obstruction needs a shared irrational algebraic number in the two axes' ratio fields. R22 dark pair disappears on both sides of a small change to x=1. Route 1 survives its kill test pending review. Opus review launched in d265 (payoff: route 1 viability); prior work to compare: d16-real-to-rational.
 - Astra 1: d238/orthoconvex-8052-wide-right.md: explicit width threshold above which one far-wall reflection lights all three placements; below it, a family needing growing far-wall counts, still lit for k >= 16 by choosing between two windings. Next: winding-selection rule for shorter chambers. Unreviewed.
+
+## 2026-11-30 09:40 HST: both Astras idle; next steps sent
+- Astra 2: write compactness-induction.md (P(W), openness, boundary types, single degeneration lemma vs doorway notes). Kill test: the lemma must not imply R22 lit; find the hypothesis that fails at R22.
+- Astra 1: winding-selection rule toward an 8052 closure; gen.py for finite remainders; told her Astra 2 left 8052.
+- d265 review running.
+
+## 2026-11-30 09:42 HST d265 back: compactness specialization SOUND WITH GAPS
+- Reran r22_replay.py: identical. Recorded in RESULTS.md; claim released. Gaps are wording (fixed marking of zeros; state fixed-room corollary). Implies d16 Corollary 1.
+- Estimates: T10 20%; W <= 20 2 to 4% -> 3 to 5% (first cross-field route with a reviewed reduction; induction lemma still open).

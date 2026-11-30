@@ -1,0 +1,101 @@
+# Verbatim excerpts, pdftotext -layout of arXiv PDFs fetched 2026-11-30
+## Wright arXiv:1302.4108 (Cylinder deformations), lines 162-189
+Field of definition. The field of definition of an affine invariant sub-
+manifold M is the smallest subfield of R such that M can be defined
+in local period coordinates by linear equations with coefficients in this
+field. All linear equations in this paper will be assumed to be homoge-
+neous (that is, have zero constant term). The field of definition of M
+is denoted k(M).
+Theorem 1.8 (Wright, Thm. 1.1 in [WriA]). The field of definition
+of any affine invariant submanifold M is a number field of degree at
+most the genus. Moreover, it can be computed as the intersection of
+the holonomy fields of translation surfaces in M.
+   Here we present a different way of controlling the field of definition,
+in terms of only part of the flat geometry of a single translation surface
+in M.
+Theorem 1.9. Suppose that M is a translation surface in an affine
+invariant submanifold M, and suppose M has at least one horizontal
+                         CYLINDER DEFORMATIONS                                5
+
+cylinder. (M need not be horizontally periodic.) Let {c1 , . . . , cn } be the
+set of circumferences of horizontal cylinders on M. Then if n > 1,
+k(M) ⊂ Q[c2 /c1 , . . . , cn /c1 ], and if n = 1, k(M) = Q.
+   We wish to emphasize the n = 1 case: If a translation surface has
+a direction with exactly one cylinder, then the field of definition of its
+orbit closure is Q.
+   Theorem 1.9 is a special case of Theorem 7.1, which in particular
+additionally asserts the equality k(M) = Q[c2 /c1 , . . . , cn /c1 ] if the hor-
+izontal cylinders of M remain parallel on nearby translation surfaces
+in M.
+Finding many cylinders. Let T M (M) denote the tangent space
+
+## Wright arXiv:1302.4108, Theorem 7.1 and proof of 1.9, lines 654-664, 735-742
+  In this section we prove Theorem 1.9, which will be a corollary of
+the following more precise result.
+Theorem 7.1. Suppose that M ∈ M has an equivalence class C
+of M–parallel cylinders consisting of r ≥ 1 cylinders with circum-
+ferences c1 , . . . , cr . Then the field of definition of M is k(M) =
+Q[c2 /c1 , . . . , cr /c1 ] if r > 1 and k(M) = Q if r = 1.
+     First we prove the easier direction in Theorem 7.1.
+Lemma 7.2. Let V ⊂ Cm be a linear subspace. Let e∗i be the coordinate
+functions, i = 1, . . . , m. If the equation e∗i − ce∗j = 0 holds on V for
+some i 6= j and c ∈ C, but the equation e∗i = 0 does not hold on V ,
+then the field of definition of V contains Q[c].
+Proof of Theorem 1.9. Without loss of generality, assume that the
+horizontal cylinders C1 , . . . , Cr form an equivalence class of M–parallel
+18                                  A.WRIGHT
+
+cylinders, where r ≤ n. By Theorem 7.1,
+          k(M) = Q[c2 /c1 , . . . , cr /c1 ] ⊂ Q[c2 /c1 , . . . , cn /c1 ].
+                                                                              
+
+
+## Wright arXiv:1210.4806v3, Theorem 1.1, lines with 'Theorem 1.1'
+56:Theorem 1.1. The field of definition k(M) of an affine invariant
+57-submanifold M is a real number field of degree at most the genus. It
+58-is equal to the intersection of the holonomy fields of all translations
+59-surfaces in M.
+60-   The second statement gives that k(M) can be explicitly calculated
+
+## LMW arXiv:1407.2975, Theorem 2 and Corollary 3
+Theorem 2. For any translation surface M , and any point x ∈ M , the set of
+points y which are not illuminated by x is finite.
+   Moreover, the set
+                   {(x, y) : x and y do not illuminate each other}
+is the union of a finite set, and of finitely many translations surfaces M 0 embedded
+in M × M , such that the projections pi |M 0 : M 0 → M are both finite-degree covers.
+    Here pi : M × M → M, i = 1, 2 are the natural projections onto the first and
+second factors respectively.
+Corollary 3. Let P be a rational polygon. Then for any x ∈ P there are at most
+finitely many points y for which there is no geodesic trajectory between x and y.
+   There is a moduli space H parameterizing all translation surfaces sharing some
+
+## LMW section 2.2, Theorem 4 and marked-point remark
+Theorem 4 (Eskin-Mirzakhani-Mohammadi). For each stratum component H and
+                                      def
+each M ∈ H(1) , the orbit closure L = GM is an affine invariant manifold. The
+collection of affine invariant manifolds of H obtained as orbit-closures for the G-
+action is countable. If Ln , n ≥ 1 is a sequence of distinct affine invariant manifolds
+of some dimension k contained in H, then after passing to a subsequence, the set
+of accumulation points
+                     {M ∈ H : ∃Mn ∈ Ln such that Mn → M }
+is an affine invariant manifold L∞ with dim L∞ > k and {Mn } ⊂ L∞ .
+    Note that the results of [EMM] work for strata with marked points, i.e. they
+allow αi = 0.
+    Suppose that the number of singularities k is at least 2. Let H1 (S) and H1 (S, Σ)
+
+## LMW chart convention (section 2.2)
+Wria] mentioned in the introduction. This requires some terminology. We say that
+a subset L0 ⊂ H is a complex linear manifold defined over R if for each of the charts
+H → H 1 (S, Σ; C) ∼
+                  = C obtained by fixing a marking, the image of L0 is the inter-
+section of an open set with an affine subspace whose linear part is a C-linear vector
+
+## HST arXiv:math/0602394v2, Theorems 1 and 2
+Theorem 1. Let X be a prelattice surface. Then for any points p ∈ X,
+the set of points q ∈ X which are not illuminable from p is at most
+countable.
+  To prove Theorem 1 we establish a quantitative version of Kro-
+necker’s theorem.
+Theorem 2. Let X be a Veech surface. Then for any points p ∈ X,
+the set of points q ∈ X which are not illuminable from p is finite.
