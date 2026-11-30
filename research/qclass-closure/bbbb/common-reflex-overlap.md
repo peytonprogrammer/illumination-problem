@@ -24,7 +24,7 @@ This also proves the disjointness implication for arbitrary real marks. A mark w
 
 ## An explicit denominator bound
 
-Let n be the room area in the fixed unit grid, d=4n the square count on X, and K=lcm(1,…,d). Let q be the least positive integer for which qP has integer coordinates. Every point with q > K^(d−1) sees every reflex. This cutoff depends on area. In particular, it makes no progress on q=1 by itself.
+Let n be the room area in the fixed unit grid, d=4n the square count on X, and K=lcm(1,…,d). Let q be the least positive integer for which qP has integer coordinates. Every point with q > K^(d−1) sees every reflex. This cutoff depends on area. In particular, it makes no progress on q=1 by itself. The [earlier strip-period argument](denominator.md) gives a sharper room-specific bound. Its tile-steering proof also works with a fixed reflex as terminal vertex, since the shears fix every grid vertex.
 
 To prove the cutoff, make an integral unimodular change of translation charts that takes the torus image of P to (1/q,1/q) modulo one. Such a change exists because the integral modular group acts transitively on torus points of exact order q. Equivalently, lift a primitive vector modulo q to a coprime integer pair and complete it to a unimodular basis. The transformed torus cover still has d unit squares. All forbidden vertices lie over the grid origin. An inverse affine change preserves straight visibility upstairs, after which the original room folds the leg to a billiard path.
 

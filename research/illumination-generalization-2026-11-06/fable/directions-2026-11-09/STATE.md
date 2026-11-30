@@ -633,3 +633,7 @@ LLLLRLLRLR is the first complete W = 10 word: masks 761, 8051 (earlier today), 7
 
 ## 2026-11-30 05:44 HST: Ferrers staircase is the next word
 Astra chose LLLLLRLRLR: d169 leaves 1 residual pair type (mask 4991) of 322, versus 21 for the next word. Her prediction: 60% it closes. First result (d238/ferrers-route.md, unreviewed): the residual pair is lit for widths 2,3,5,W and heights c,1,1,3, which covers V1 and d174's whole family. Open: arbitrary widths and heights; the bound relies on a midpoint source. Daniel approved her next step (two-sided gap test, algebra only). Estimates: T10 18%; W <= 20 2 to 4%.
+
+## 2026-11-30 06:46 HST: Ferrers progress; 20-wall lemma under review
+- Ferrers (d238/ferrers-signed-rows.md, unreviewed): the residual pair is lit whenever the gap vectors are proportional. An infinite family misses both rounding rows yet is lit by one fixed winding. A joint miss forces a < 7(d+e+b) and A < 7(P+C+B). Open: nonproportional gaps with dP > eC.
+- W <= 20 (bbbb/sparse-regular-fibers.md): with r <= 8, a nontrivial quotient with exactly one regular point at each other parity forces lighting; the only case beyond the census is area 24, a mirror room. Checker rerun matches. Opus review running in d260. Estimates: T10 18%; W <= 20 2 to 4%, pending d260.
