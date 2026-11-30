@@ -2380,3 +2380,7 @@ Added the L1-L4 proof architecture to PROGRAM.md. L1 (area bound / descent) is t
 - bbbb/spin-dark-pair.md: spin parity is odd for every strictly simple orthogonal room (Lanneau Thm 4.2), and the endpoint divisor test is zero for every pair. Route closed with prediction and control. Unreviewed, route-close only.
 - Astra 2 then planned gap inequalities from the 8052 reversing path, duplicating Astra 1. Steered her to route 1 (compactness plus degeneration), kill test: real dark pairs at W <= 20.
 - Astra 1: deriving a right-chamber width threshold for 8052 (Daniel said go).
+
+## 2026-11-30 09:28 HST: status; d265 review launched
+- Astra 2: bbbb/compactness-real-pairs.md. Specialization: commensurable coordinates on one axis turn a real dark pair into a lattice dark pair with the same wall count; a real-only obstruction needs a shared irrational algebraic number in the two axes' ratio fields. R22 dark pair disappears on both sides of a small change to x=1. Route 1 survives its kill test pending review. Opus review launched in d265 (payoff: route 1 viability); prior work to compare: d16-real-to-rational.
+- Astra 1: d238/orthoconvex-8052-wide-right.md: explicit width threshold above which one far-wall reflection lights all three placements; below it, a family needing growing far-wall counts, still lit for k >= 16 by choosing between two windings. Next: winding-selection rule for shorter chambers. Unreviewed.
