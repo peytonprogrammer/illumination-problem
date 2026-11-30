@@ -637,3 +637,6 @@ Astra chose LLLLLRLRLR: d169 leaves 1 residual pair type (mask 4991) of 322, ver
 ## 2026-11-30 06:46 HST: Ferrers progress; 20-wall lemma under review
 - Ferrers (d238/ferrers-signed-rows.md, unreviewed): the residual pair is lit whenever the gap vectors are proportional. An infinite family misses both rounding rows yet is lit by one fixed winding. A joint miss forces a < 7(d+e+b) and A < 7(P+C+B). Open: nonproportional gaps with dP > eC.
 - W <= 20 (bbbb/sparse-regular-fibers.md): with r <= 8, a nontrivial quotient with exactly one regular point at each other parity forces lighting; the only case beyond the census is area 24, a mirror room. Checker rerun matches. Opus review running in d260. Estimates: T10 18%; W <= 20 2 to 4%, pending d260.
+
+## 2026-11-30 06:52 HST: d260 SOUND WITH GAPS
+sparse-regular-fibers lemma holds (r <= 8, one regular point per other parity forces lighting). Medium gap: same-parity census at areas 17 to 20 is d9 shooting, never independently audited (already noted in d206). That gap also touches R33 and the d257 support. Decision for Daniel: approve a bounded audit of d9 same-parity lighting at areas 17 to 20. Estimates: T10 18%; W <= 20 2 to 4%.

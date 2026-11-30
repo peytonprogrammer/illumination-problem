@@ -11,7 +11,7 @@ def compose(p, q):
 
 
 def cycle_type(p):
-    left = set(I)
+    left = set(range(len(p)))
     lengths = []
     while left:
         i = next(iter(left))
@@ -51,13 +51,13 @@ print("Transitive branch tuples by group order:", dict(orders))
 
 def canonical(gens):
     keys = []
-    for root in I:
+    for root in range(len(gens[0])):
         order = [root]
         for i in order:
             for p in gens:
                 if p[i] not in order:
                     order.append(p[i])
-        if len(order) != 6:
+        if len(order) != len(gens[0]):
             return None
         keys.append(tuple(tuple(order.index(p[i]) for i in order) for p in gens))
     return min(keys)

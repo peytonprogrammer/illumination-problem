@@ -2333,3 +2333,6 @@ Added the L1-L4 proof architecture to PROGRAM.md. L1 (area bound / descent) is t
 - review-6131-5111: SOUND for both; reran checks, 50 PASS, 0 FAIL. With review-763, all five masks are closed. Recorded in RESULTS.md and STATE.md.
 - Surprise: one-pass witnesses with unbounded reflection counts still admit a short proof through a rounding rule. My earlier view (d238) was that growing windings were the blocker.
 - Next brief to Astra: pick the next W = 10 word for the same method.
+
+## 2026-11-30 06:52 HST d260 back
+- SOUND WITH GAPS. Checker and independent_check.py rerun, outputs match. Recorded. The medium gap (d9 same-parity areas 17 to 20 unaudited) is the same gap d206 listed; it now carries more weight. Asking Daniel about an audit; forwarded to Astra.
