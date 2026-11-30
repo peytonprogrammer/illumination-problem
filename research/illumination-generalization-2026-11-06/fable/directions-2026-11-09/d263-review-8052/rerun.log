@@ -1,0 +1,35 @@
+== gate-note control: x-levels (0, 2, 4, 10, 15) y-levels (0, 2, 3, 6, 8) S=(1, 7) T=(7, 1)
+   walls 10 word LLRLLRLLRL strictly simple True mask 8052
+   word is a rotation of LLLRLLRLLR: True
+   rank S (1, 7) rank T (5, 1)
+   vertical   strips [(0, 2, 1), (0, 15, 3), (0, 10, 1), (4, 10, 1)] D=6 period 360 hits 22 [10, 16, 50, 60, 66, 100]
+      died at gate 1,2: 15,111; reached last strip 135; closest final pos (7.0, 'n', 10)
+   horizontal strips [(0, 6, 3), (2, 6, 2), (2, 8, 1)] D=6 period 144 hits 12 [14, 28, 34, 36, 56, 64]
+      died at gate 1,2: 54,6; reached last strip 84; closest final pos (7.0, 'n', 14)
+   control n=60 trace (True, 4, [6, 6, 54, 42])
+== onepass.py cross-check R1: vertical 186 vs 186 equal True; horizontal 65 vs 65 equal True
+== onepass.py cross-check R4: vertical 27 vs 27 equal True; horizontal 40 vs 40 equal True
+== m=2: x-levels (0, 2, 16, 32, 224) y-levels (0, 120, 121, 128, 248) S=(1, 184) T=(17, 118)
+   walls 10 word LLRLLRLLRL strictly simple True mask 8052
+   word is a rotation of LLLRLLRLLR: True
+   rank S (1, 7) rank T (5, 1)
+   vertical   strips [(0, 2, 56), (0, 224, 7), (0, 32, 1), (16, 32, 2)] D=66 period 29568 hits 0 []
+      died at gate 1,2: 0,25347; reached last strip 2373; closest final pos (18.0, 'n', 309)
+   horizontal strips [(0, 128, 1), (120, 128, 14), (120, 248, 1)] D=16 period 4096 hits 0 []
+      died at gate 1,2: 3841,1; reached last strip 254; closest final pos (145.0, 'n', 283)
+== m=3: x-levels (0, 2, 16, 32, 352) y-levels (0, 180, 181, 192, 372) S=(1, 276) T=(17, 177)
+   walls 10 word LLRLLRLLRL strictly simple True mask 8052
+   word is a rotation of LLLRLLRLLR: True
+   rank S (1, 7) rank T (5, 1)
+   vertical   strips [(0, 2, 84), (0, 352, 11), (0, 32, 1), (16, 32, 3)] D=99 period 69696 hits 0 []
+      died at gate 1,2: 0,63360; reached last strip 3432; closest final pos (20.0, 'n', 119)
+   horizontal strips [(0, 192, 1), (180, 192, 14), (180, 372, 1)] D=16 period 6144 hits 0 []
+      died at gate 1,2: 5761,3; reached last strip 380; closest final pos (218.0, 'n', 425)
+== m=4: x-levels (0, 2, 16, 32, 480) y-levels (0, 240, 241, 256, 496) S=(1, 368) T=(17, 236)
+   walls 10 word LLRLLRLLRL strictly simple True mask 8052
+   word is a rotation of LLLRLLRLLR: True
+   rank S (1, 7) rank T (5, 1)
+   vertical   strips [(0, 2, 112), (0, 480, 15), (0, 32, 1), (16, 32, 4)] D=132 period 126720 hits 0 []
+      died at gate 1,2: 0,118260; reached last strip 4500; closest final pos (20.0, 'n', 119)
+   horizontal strips [(0, 256, 1), (240, 256, 14), (240, 496, 1)] D=16 period 8192 hits 0 []
+      died at gate 1,2: 7681,1; reached last strip 510; closest final pos (291.0, 'n', 567)

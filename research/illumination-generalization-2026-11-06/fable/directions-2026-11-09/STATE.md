@@ -652,3 +652,6 @@ d261: Ferrers LLLLLRLRLR closed. W = 10 now 2 of 8 words COVERED (pyramid, Ferre
 
 ## 2026-11-30 08:40 HST: d262 proof generator
 gen.py reproduces the mask 761 certificate automatically (7 witnesses, z3 and cvc5 unsat) and matches the exact sweeps on 600 hit lists. It stalls on the 5111 remainder because the z3 nonlinear counterexample query times out. Next lever: a cheaper counterexample oracle. Estimates: T10 25%; W <= 20 2 to 4%.
+
+## 2026-11-30 08:49 HST: one-pass route closed for orthoconvex LLLRLLRLLR
+d263 SOUND: an infinite mask-8052 family defeats one-pass chords. Astra's follow-up (wall-return note, unreviewed) defeats every single horizontal reversal too. Lit or dark is open; an exact named-room test awaits Daniel's approval. Estimates: T10 20%; W <= 20 2 to 4%.

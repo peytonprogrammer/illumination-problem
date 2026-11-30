@@ -2015,6 +2015,9 @@ by a real path. G2, different-parity pairs and 45-degree rooms remain open.
 
 - **The Ferrers staircase LLLLLRLRLR is closed: second complete ten-wall word** (Astra, `d238-w10-theorem/ferrers-clearance.md` with ferrers-route, -two-axis, -signed-rows, -unequal-steps, -aperture-ratios; d261 review SOUND, 2026-11-30). d169 settles 321 of 322 placement types; this proof settles the last (open top cell to open bottom-right cell) for real dimensions, so every pair of distinct interior lattice points is lit at every size. Method: per-axis scaling to B = b = 1, d171 for tf <= sc, and for tf >= sc a gate-width argument whose worst clearance deficit (at the switch between two width bounds) is covered by a retained travel term; eight Z3 implications. Reviewer: five exact lattice-room traces (two with very unequal apertures, up to 1,310 reflections) reach T with no corner contact; independent SMT checks pass in Z3 (cvc5 timed out on 3 at 5 s). Gaps low only. Where: `d261-review-ferrers/review.md`.
 
+### One-pass obstruction for the orthoconvex word (d263, SOUND, 2026-11-30)
+For every m >= 2 a mask-8052 room of LLLRLLRLLR (10 walls) has an interior lattice pair, rank (1,7) against (5,1), with no one-pass chord on either axis. Any lighting path must reverse both velocities. Illumination of the pair is open. Proof: [d238/orthoconvex-8052-signs.md](../d238-w10-theorem/orthoconvex-8052-signs.md); review: [d263](../d263-review-8052/review.md). Note: onepass.py omits the narrowing-gate check, so use the d263 sweep or d262 gen.py on narrowing rooms.
+
 ### Open core
 
 - **Open lemma.** In a room with r ≤ 8 and d ≥ 2n/3, one of the

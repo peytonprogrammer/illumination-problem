@@ -2352,3 +2352,11 @@ Added the L1-L4 proof architecture to PROGRAM.md. L1 (area bound / descent) is t
 - Astra (d238/orthoconvex-8052-signs.md): for every m >= 2 a mask-8052 room of the orthoconvex word misses both complete one-pass lists. Illumination of the pair stays open; she's testing one reflection at the right wall.
 - Coordinator check with d262 gen.py (d262/check8052.py), named rooms m = 2, 3: 0 hits on both axes for first-gate windings up to 3000. Consistent with her claim; not yet reviewed.
 - 08:44 HST: Daniel approved review. Opus review launched in d263-review-8052 (snapshot sha1 8e22983), board claim added. Limits: named rooms m = 2, 3, 4; 10 CPU-min.
+
+## 2026-11-30 08:49 HST: Astra's 8052 wall-return note
+- d238/orthoconvex-8052-wall-return.md: one outer-wall reflection lights the d263 family. A modified family (changed terminal and mark heights) defeats every single horizontal reversal; any lighting path needs at least two horizontal reversals and one vertical reversal. Illumination of the new family is open. Unreviewed.
+- Decision for Daniel: an exact illumination test of one named room (direction search) to settle lit vs dark.
+
+## 2026-11-30 08:49 HST d263 back: 8052 one-pass obstruction SOUND
+- Reran review_8052.py: identical log, 0 hits for m = 2, 3, 4 over full periods; control room 22 + 12 hits. Recorded in RESULTS.md; board claim released.
+- Write-up notes: state the convex-corner convention; onepass.py lacks the narrowing check; horizontal result is stronger (E+F = V+Z, slope-free).
