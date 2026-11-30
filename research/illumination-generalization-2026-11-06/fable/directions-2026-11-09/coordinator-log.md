@@ -2347,3 +2347,8 @@ Added the L1-L4 proof architecture to PROGRAM.md. L1 (area bound / descent) is t
 - CEGAR closes mask 761 from Astra's four inequalities with 7 witnesses; relaxed certificate unsat in z3 and cvc5; 52 s.
 - 5111 remainder: z3 nonlinear oracle timed out at iteration 6. Prediction 3 missed. About 16 of 20 CPU-min used.
 - Avoidable expense: 7 CPU-min on a largest-margin selection rule that diverged. Surprise: smallest-winding selection converges fast.
+
+## 2026-11-30 08:43 HST: Astra's 8052 one-pass obstruction
+- Astra (d238/orthoconvex-8052-signs.md): for every m >= 2 a mask-8052 room of the orthoconvex word misses both complete one-pass lists. Illumination of the pair stays open; she's testing one reflection at the right wall.
+- Coordinator check with d262 gen.py (d262/check8052.py), named rooms m = 2, 3: 0 hits on both axes for first-gate windings up to 3000. Consistent with her claim; not yet reviewed.
+- 08:44 HST: Daniel approved review. Opus review launched in d263-review-8052 (snapshot sha1 8e22983), board claim added. Limits: named rooms m = 2, 3, 4; 10 CPU-min.

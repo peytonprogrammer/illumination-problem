@@ -5,21 +5,21 @@ from pathlib import Path
 import runpy
 
 trace = runpy.run_path(str(Path(__file__).with_name("doorway-offset.py")))["trace"]
-SIDE = 8
 TILES = ((0, 0), (1, 0), (0, 1))
 
 
-def polygon(g, trimmed):
+def polygon(g, trimmed, side):
     # The two ends of the opening appear separately on the polygon boundary.
-    lower = [(2, 3), (2, -13), (-6, -13), (-6, -5), (-14, -5), (-14, 3)]
+    lower = [(2, 3), (2, 3-2*side), (2-side, 3-2*side), (2-side, 3-side),
+             (2-2*side, 3-side), (2-2*side, 3)]
     upper = [(0, 0), (0, 1), (-1, 1), (-1, 3), (0, 3), (0, 4),
              (1, 4), (1, 5), (2, 5), (2, 3), (1, 3), (1, 1), (2, 1)]
     upper += [(2, 0)] if trimmed else [(2, -1), (1, -1), (1, 0)]
     return lower + [(2-g+x, 3+y) for x, y in upper]
 
 
-def walls(g, trimmed):
-    points = polygon(g, trimmed)
+def walls(g, trimmed, side):
+    points = polygon(g, trimmed, side)
     assert len(points) == (20 if trimmed else 22)
     segments = []
     for a, b in zip(points, points[1:]+points[:1]):
@@ -54,53 +54,53 @@ def schedules():
     return first, second
 
 
-def select(g, lam, source):
+def select(g, lam, source, side):
     x, y = source  # Inward distances from the lower box's northeast corner.
-    tile = next((i,j) for i,j in TILES if 0 <= x-i*SIDE <= SIDE and 0 <= y-j*SIDE <= SIDE)
-    px, py = x-tile[0]*SIDE, y-tile[1]*SIDE
+    tile = next((i,j) for i,j in TILES if 0 <= x-i*side <= side and 0 <= y-j*side <= side)
+    px, py = x-tile[0]*side, y-tile[1]*side
     first, second = schedules()
     for n, (state, _) in first.items():
         if state[:2] != tile:
             continue
         sx, sy = state[2:]
-        rx = px if sx == 1 else SIDE-px
-        ry = py if sy == 1 else SIDE-py
+        rx = px if sx == 1 else side-px
+        ry = py if sy == 1 else side-py
         if rx >= ry:
             break
     else:
         raise AssertionError("missing first-strip source lift")
-    w = SIDE-rx+ry
-    later = w < F(15, 4)
+    w = side-rx+ry
+    later = w < F(15, 32)*side
     if later:
         sx, sy = -sx, -sy
         n = next(n for n, (_, post) in second.items() if post == (*tile, sx, sy))
-        ry = SIDE-ry
-        w = 2*SIDE-w
+        ry = side-ry
+        w = 2*side-w
 
     bias = (1+lam)*g
     delta_min, delta_max = (lam+F(1, 8))*g/4, (lam+F(1, 4))*g/4
-    d0 = n*SIDE+ry
-    k = floor(((w+bias)/delta_max-4-d0)/(6*SIDE))+1
-    d = d0+6*SIDE*k
+    d0 = n*side+ry
+    k = floor(((w+bias)/delta_max-4-d0)/(6*side))+1
+    d = d0+6*side*k
     delta = (w+bias)/(d+4)
-    tie = later and ((SIDE+bias)/delta-4) % SIDE == 0
+    tie = later and ((side+bias)/delta-4) % side == 0
     if tie:
-        d += 6*SIDE
+        d += 6*side
         delta = (w+bias)/(d+4)
     assert delta_min < delta < delta_max
     if later:
-        assert ((SIDE+bias)/delta-4) % SIDE != 0
+        assert ((side+bias)/delta-4) % side != 0
     return later, tie, d, delta, sx, sy
 
 
-def check(g, lam, source):
+def check(g, lam, source, side=8):
     source = tuple(map(F, source))
-    later, tie, d, delta, sx, sy = select(g, lam, source)
+    later, tie, d, delta, sx, sy = select(g, lam, source, side)
     e = 4*delta-lam*g
     start = (2-source[0], 3-source[1])
     for trimmed in (False, True):
         hits = trace(g, False, (2-g-lam*g, 5), (sx*(1-delta), F(sy)),
-                     d, 4, e, source=start, walls=walls(g, trimmed))
+                     d, 4, e, source=start, walls=walls(g, trimmed, side))
         assert hits == [0, 1, 0]
     return later, tie
 
@@ -123,5 +123,8 @@ if __name__ == "__main__":
     cases.append((g, F(1), (16-y+bias-delta*(d+4), y)))
     results = [check(*case) for case in cases]
     assert results[-1] == (True, True) and {s for s, _ in results} == {True, False}
-    print(f"{len(cases)} prescribed cases in both polygons, {2*len(cases)} physical-wall replays.")
+    for side in (4, F(13, 2), 16):
+        for x, y in ((g, g), (F(3, 2), F(1, 3)), (F(1, 3), F(3, 2))):
+            check(g, F(2), (side*x, side*y), side)
+    print(f"{len(cases)+9} prescribed cases in both polygons, {2*(len(cases)+9)} physical-wall replays.")
     print("Both strips and the exact grid-vertex tie passed.")
