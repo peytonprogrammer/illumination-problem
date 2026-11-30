@@ -646,3 +646,6 @@ Daniel: defer the d9 same-parity audit (areas 17 to 20) to a pre-publication tas
 
 ## 2026-11-30 07:09 HST: Ferrers closure claimed; Opus review running (d261)
 Astra's d238/ferrers-clearance.md claims the Ferrers word LLLLLRLRLR is closed (last of 322 placement types). Coordinator reran verify_ferrers_clearance.py: 8 Z3 implications unsat, prescribed chord reaches target. Review in d261. Estimates: T10 18%, pending; W <= 20 2 to 4%.
+
+## 2026-11-30 08:10 HST: FERRERS CLOSED (reviewed SOUND)
+d261: Ferrers LLLLLRLRLR closed. W = 10 now 2 of 8 words COVERED (pyramid, Ferrers). Remaining: orthoconvex LLLRLLRLLR, spiral LLLLLLLRRR, halls LLLLLLRLRR, LLLLLRLLRR, LLLLRLLLRR, staircase band LLLRLLLRLR. Estimates: T10 18% to 25%; W <= 20 2 to 4%.

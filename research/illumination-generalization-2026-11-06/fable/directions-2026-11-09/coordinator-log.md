@@ -2336,3 +2336,8 @@ Added the L1-L4 proof architecture to PROGRAM.md. L1 (area bound / descent) is t
 
 ## 2026-11-30 06:52 HST d260 back
 - SOUND WITH GAPS. Checker and independent_check.py rerun, outputs match. Recorded. The medium gap (d9 same-parity areas 17 to 20 unaudited) is the same gap d206 listed; it now carries more weight. Asking Daniel about an audit; forwarded to Astra.
+
+## 2026-11-30 08:10 HST d261 back: Ferrers SOUND
+- Read logs: 24 PASS; 3 cvc5 timeouts at 5 s where Z3 proved unsat. Recorded.
+- Avoidable expense: the reviewer used about 16 CPU-min against a 10 limit on heavy SMT runs; I stopped one run. Next review briefs should say: small solver calls with a per-call timeout.
+- Brief to Astra: next word.

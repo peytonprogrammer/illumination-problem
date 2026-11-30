@@ -1,0 +1,61 @@
+PASS  SMT positive surplus: identity, U<=s(2c-f)-l(w-1), f<2c, w<m  negation z3=unsat cvc5=unsat; hypotheses sat
+FAIL  SMT positive surplus: formula (3) <= s(1-s)(2c-f)  negation z3=unsat cvc5=timeout>5s; hypotheses sat
+PASS  SMT retained term pays s(1-s)(2c-f)  negation z3=unsat cvc5=unsat; hypotheses sat
+FAIL  SMT small totals: direct line clears all gates  negation z3=unsat cvc5=timeout>5s; hypotheses sat
+FAIL  SMT identity: third first-window term <=> (2)  negation z3=unsat cvc5=timeout>5s; hypotheses sat
+PASS  SMT J/alpha term exceeds comparison at X>=1  negation z3=unsat cvc5=unsat; hypotheses sat
+
+== R1 note example: widths (Fraction(441, 1), Fraction(756, 1), Fraction(1001, 1), Fraction(2100, 1)) heights (Fraction(900, 1), Fraction(280, 1), Fraction(210, 1), Fraction(630, 1)) S=(Fraction(21, 1), Fraction(1908, 1)) T=(Fraction(2002, 1), Fraction(210, 1)) (author's switch point, X=Y)
+   scaled: {'s': '1/2 ~0.5', 'c': '3/4 ~0.75', 't': '2/3 ~0.6667', 'f': '7/12 ~0.5833', 'X': '178/105 ~1.695', 'Y': '178/105 ~1.695', 'T0': '28/27 ~1.037', 'F0': '1 ~1', 'w': '21/20 ~1.05'}
+PASS  R1 note example: residual placement, tf>sc
+   branch: both large, rounding sweep on V
+   sweep frame: s=1/2 c=3/4 Z=0.6952 B0=0.6083 U=0.2583 (positive means retained term is needed)
+   j=0 i=1: Delta=0.60833 bound(1)=0.60833 RHS(2)=1.0032 |K|=882 max image gap=450.18
+PASS  R1 note example: j=0 Delta <= bound (1) <= RHS (2), |K| > gap
+   j=1 i=1: Delta=0.60833 bound(1)=0.60833 RHS(2)=1.0032 |K|=882 max image gap=450.18
+PASS  R1 note example: j=1 Delta <= bound (1) <= RHS (2), |K| > gap
+   chord i=1 j=0 sigma=-2667 gates E=171031/849 F=-82439/283 G=133896/283
+PASS  R1 note example: chord (i,j)=(1,0) strict gates, reaches target in sweep frame  reached, 9 reflections
+   chord i=1 j=1 sigma=-4431 gates E=157199/849 F=88697/283 G=-129724/283
+PASS  R1 note example: chord (i,j)=(1,1) strict gates, reaches target in sweep frame  reached, 15 reflections
+
+== R2 unequal s<<c: widths (Fraction(105, 1), Fraction(204, 1), Fraction(224, 1), Fraction(4475, 1)) heights (Fraction(2111, 1), Fraction(30, 1), Fraction(5, 1), Fraction(101, 1)) S=(Fraction(5, 1), Fraction(2246, 1)) T=(Fraction(4474, 1), Fraction(1, 1)) (s=1/20, c=99/100)
+   scaled: {'s': '1/20 ~0.05', 'c': '99/100 ~0.99', 't': '3/10 ~0.3', 'f': '1/5 ~0.2', 'X': '428/21 ~20.38', 'Y': '4270/199 ~21.46', 'T0': '398/693 ~0.5743', 'F0': '420/199 ~2.111', 'w': '21/20 ~1.05'}
+PASS  R2 unequal s<<c: residual placement, tf>sc
+   branch: both large, rounding sweep on V
+   sweep frame: s=1/20 c=99/100 Z=19.38 B0=1.928 U=0.027 (positive means retained term is needed)
+   j=0 i=3: Delta=1.925 bound(1)=1.925 RHS(2)=2.3436 |K|=65.5 max image gap=12.027
+PASS  R2 unequal s<<c: j=0 Delta <= bound (1) <= RHS (2), |K| > gap
+   chord i=3 j=0 sigma=-90295 gates E=-33409/449 F=-7027/449 G=88966/449
+PASS  R2 unequal s<<c: chord (i,j)=(3,0) strict gates, reaches target in sweep frame  reached, 866 reflections
+
+== R3 unequal, horizontal: widths (Fraction(101, 1), Fraction(105, 1), Fraction(155, 1), Fraction(2755, 1)) heights (Fraction(5001, 1), Fraction(10, 1), Fraction(98, 1), Fraction(103, 1)) S=(Fraction(1, 1), Fraction(5211, 1)) T=(Fraction(2736, 1), Fraction(3, 1)) (transposed: sweep frame s'=1/25, c'=49/50)
+   scaled: {'s': '49/50 ~0.98', 'c': '1/25 ~0.04', 't': '1/10 ~0.1', 'f': '1/2 ~0.5', 'X': '835/33 ~25.3', 'Y': '2631/104 ~25.3', 'T0': '130/99 ~1.313', 'F0': '2475/2548 ~0.9714', 'w': '101/100 ~1.01'}
+PASS  R3 unequal, horizontal: residual placement, tf>sc
+   branch: both large, rounding sweep on H
+   sweep frame: s=1/25 c=49/50 Z=24.3 B0=1.926 U=0.024 (positive means retained term is needed)
+   j=0 i=7: Delta=1.9 bound(1)=1.9 RHS(2)=2.5397 |K|=91.923 max image gap=11.261
+PASS  R3 unequal, horizontal: j=0 Delta <= bound (1) <= RHS (2), |K| > gap
+   chord i=7 j=0 sigma=-133485 gates E=31167/547 F=-92991/547 G=20217/547
+PASS  R3 unequal, horizontal: chord (i,j)=(7,0) strict gates, reaches target in sweep frame  reached, 1310 reflections
+PASS  R3 unequal, horizontal: same chord mapped back to original room, T to S  reached, 1310 reflections
+
+== R4 one large: widths (Fraction(15, 1), Fraction(20, 1), Fraction(22, 1), Fraction(33, 1)) heights (Fraction(31, 1), Fraction(13, 1), Fraction(5, 1), Fraction(11, 1)) S=(Fraction(5, 1), Fraction(59, 1)) T=(Fraction(32, 1), Fraction(1, 1)) 
+   scaled: {'s': '1/2 ~0.5', 'c': '1/2 ~0.5', 't': '13/10 ~1.3', 'f': '1/5 ~0.2', 'X': '43/15 ~2.867', 'Y': '4/5 ~0.8', 'T0': '13/5 ~2.6', 'F0': '2/5 ~0.4', 'w': '3/2 ~1.5'}
+PASS  R4 one large: residual placement, tf>sc
+   branch: exactly one large, rounding sweep on V
+   sweep frame: s=1/2 c=1/2 Z=1.867 B0=0.9 U=-0.6 (positive means retained term is needed)
+   j=0 i=1: Delta=0.3 bound(1)=0.3 RHS(2)=1.9126 |K|=30 max image gap=9.6552
+PASS  R4 one large: j=0 Delta <= bound (1) <= RHS (2), |K| > gap
+   chord i=1 j=0 sigma=-85 gates E=-110/29 F=-499/58 G=143/29
+PASS  R4 one large: chord (i,j)=(1,0) strict gates, reaches target in sweep frame  reached, 8 reflections
+
+== R5 small totals: widths (Fraction(12, 1), Fraction(17, 1), Fraction(24, 1), Fraction(32, 1)) heights (Fraction(9, 1), Fraction(6, 1), Fraction(5, 1), Fraction(11, 1)) S=(Fraction(2, 1), Fraction(30, 1)) T=(Fraction(31, 1), Fraction(1, 1)) 
+   scaled: {'s': '1/2 ~0.5', 'c': '1/2 ~0.5', 't': '3/5 ~0.6', 'f': '7/10 ~0.7', 'X': '14/15 ~0.9333', 'Y': '14/15 ~0.9333', 'T0': '6/5 ~1.2', 'F0': '7/5 ~1.4', 'w': '6/5 ~1.2'}
+PASS  R5 small totals: residual placement, tf>sc
+   branch: small totals: direct line
+PASS  R5 small totals: direct line reaches T, no corner contact  reached, 0 reflections
+
+CPU seconds: 0.1
+FAILS: ['SMT positive surplus: formula (3) <= s(1-s)(2c-f)', 'SMT small totals: direct line clears all gates', 'SMT identity: third first-window term <=> (2)']
+timeout 170 /tmp/illum-smt/bin/python -B check_d261_part2.py  15.13s user 0.18s system 98% cpu 15.513 total
