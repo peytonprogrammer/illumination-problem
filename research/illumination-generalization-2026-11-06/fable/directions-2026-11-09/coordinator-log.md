@@ -2319,3 +2319,6 @@ Added the L1-L4 proof architecture to PROGRAM.md. L1 (area bound / descent) is t
 ## 2026-11-29 16:36 HST pyramid mask notes
 - Read mask8051-transfer.md, transfer-6131.md, mask763-windings.md (unreviewed). Reran both named p = 24 rooms with onepass_masks.py: claims hold.
 - Opus review of the 8051 transfer launched (closure). 6131 and 763 meet the brief's stop rule (witnesses grow); Astra named new leverage (a rounding rule), so the next step is not the same blocker.
+
+## 2026-11-29 16:42 HST review-8051 back
+- SOUND, three editorial gaps. Reran review_8051_checks.py: 26 PASS, 0 FAIL. Recorded; forwarded to Astra.

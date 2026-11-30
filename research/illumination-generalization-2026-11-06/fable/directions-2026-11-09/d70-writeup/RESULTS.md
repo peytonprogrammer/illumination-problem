@@ -2007,6 +2007,8 @@ by a real path. G2, different-parity pairs and 45-degree rooms remain open.
 
 - **Mask 761 of the pyramid word is closed** (Astra, `d238-w10-theorem/mask761-proof.md`, 2026-11-28; d259 review SOUND WITH GAPS, 2026-11-29; computer-assisted). In the ten-wall pyramid room LLLLRLLRLR, every placement of the last open pair type of mask 761 has a one-pass chord on at least one axis, for real dimensions. Proof: four necessary inequalities for a joint miss, then a linear relaxation with eight vertical witnesses that cvc5 1.4.2 and Z3 5.4.1 both find unsat. The reviewer's 27 checks pass (rerun by the coordinator). Gaps are presentation only: chord legality cites t10-pyramid-2.md (the review proves it), the scope map from d169 is implicit, and the reproduction paths are stale. Bounded search d259: 0 both-miss rooms in 30.7M inner tuples with sizes <= 18. Open in the pyramid word: masks 763, 8051, 6131, 5111. Where: `d259-pyramid-search/review.md`.
 
+- **Mask 8051 of the pyramid word is closed** (Astra, `d259-pyramid-search/mask8051-transfer.md`, 2026-11-29; d259 review SOUND, `review-8051.md`). After the reflection y' = Y3 - y, the constructed mask-761 witnesses stay legal in all three residual ranks of 8051, for real dimensions. The reviewer's 26 checks pass (rerun by the coordinator). Only the constructed witnesses transfer, not every 761 hit. Pyramid word: masks 761 and 8051 closed; 763, 6131, 5111 open. Masks 763 and 6131 have infinite families (p >= 11) where every one-pass witness needs a growing number of reflections (`mask763-windings.md`, `transfer-6131.md`, unreviewed), so fixed witness sets can't close them.
+
 ### Open core
 
 - **Open lemma.** In a room with r ≤ 8 and d ≥ 2n/3, one of the

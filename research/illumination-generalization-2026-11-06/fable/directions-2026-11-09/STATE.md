@@ -621,3 +621,6 @@ Four-mask search (d259): 0 both-miss rooms among about 88M placed rooms over mas
 - 8051: transfer of the 761 proof written (d259/mask8051-transfer.md). Opus review running (review-8051.md).
 - 6131 and 763: infinite families (p >= 11) where the vertical list is empty and every one-pass horizontal witness needs a growing number of reflections. The coordinator checked p = 24 in both rooms with onepass_masks.py: vertical empty, horizontal numerator 376 hits. Lit, but the fixed-witness certificate method can't close these masks. Astra proposes a nearest-progression rounding rule plus a solver certificate on the residual (763: C < B/2 with D > 2L, or C > 3B with D <= 2L).
 - 5111: not started. Estimates: T10 12%; W <= 20 2 to 4%.
+
+## 2026-11-29 16:42 HST: mask 8051 closed (reviewed SOUND)
+review-8051.md: SOUND; coordinator rerun 26 PASS, 0 FAIL. Pyramid word: 761 and 8051 closed; 763, 6131, 5111 open. Estimates: T10 12% to 13%; W <= 20 2 to 4%.

@@ -1,0 +1,59 @@
+
+== A R1x2 c=3: 8051 gx=(3, 5, 2, 8) gy=(4, 2, 8, 2) S=(2, 2) T=(16, 12)
+   aux 761 (w,u,V;q,h,d,f;x,z,a,b) = (8, 10, 18, 2, 8, 2, 4, 2, 16, 2, 6), c=3, rank x<c
+   inequalities 1-4 hold: (True, True, True, True)
+PASS A R1x2 c=3: 3 vertical and 3 horizontal window witnesses (|i|,|k|<=40)
+PASS A R1x2 c=3: every window witness hits in the 761 aux room (onepass.sweep)
+PASS A R1x2 c=3: every window witness hits in the 8051 room (onepass_masks, horizontal n negated)
+   sample horizontal witness (0, -1, 1) n761=26: F'=6/7, height at x'=c is 71/7
+PASS A R1x2 c=3: terminal leg crosses x'=c strictly above (c,0)
+PASS A R1x2 c=3: complete vertical lists agree, period 7200, hits 372
+PASS A R1x2 c=3: horizontal window witnesses lie in both complete lists
+   horizontal over common period 15680: 761 hits 910, 8051 hits 924, 761-only 685, 8051-only 699
+   first 761-only horizontal numerators: [94, 114, 130, 134]
+PASS A R1x2 c=3: all 2 straight-terminal 761 horizontal hits also hit in 8051; every 761-only hit bends in the last strip
+
+== B R4x2 c=1: 8051 gx=(1, 3, 8, 6) gy=(6, 2, 10, 2) S=(2, 2) T=(16, 16)
+   aux 761 (w,u,V;q,h,d,f;x,z,a,b) = (4, 12, 18, 2, 10, 2, 6, 2, 16, 4, 8), c=1, rank x>c
+   inequalities 1-4 hold: (True, True, True, False)
+PASS B R4x2 c=1: 3 vertical and 7 horizontal window witnesses (|i|,|k|<=40)
+PASS B R4x2 c=1: every window witness hits in the 761 aux room (onepass.sweep)
+PASS B R4x2 c=1: every window witness hits in the 8051 room (onepass_masks, horizontal n negated)
+   sample horizontal witness (0, -1, 1) n761=34: F'=78/7
+PASS B R4x2 c=1: complete vertical lists agree, period 1008, hits 54
+PASS B R4x2 c=1: horizontal window witnesses lie in both complete lists
+   horizontal over common period 5040: 761 hits 240, 8051 hits 272, 761-only 186, 8051-only 218
+   first 761-only horizontal numerators: [178, 202, 226, 246]
+PASS B R4x2 c=1: all 4 straight-terminal 761 horizontal hits also hit in 8051; every 761-only hit bends in the last strip
+
+== C R4x2 c=2: 8051 gx=(2, 2, 8, 6) gy=(6, 2, 10, 2) S=(2, 2) T=(16, 16)
+   aux 761 (w,u,V;q,h,d,f;x,z,a,b) = (4, 12, 18, 2, 10, 2, 6, 2, 16, 4, 8), c=2, rank x=c
+   inequalities 1-4 hold: (True, True, True, False)
+PASS C R4x2 c=2: 3 vertical and 7 horizontal window witnesses (|i|,|k|<=40)
+PASS C R4x2 c=2: every window witness hits in the 761 aux room (onepass.sweep)
+PASS C R4x2 c=2: every window witness hits in the 8051 room (onepass_masks, horizontal n negated)
+   sample horizontal witness (0, -1, 1) n761=34: F'=78/7
+PASS C R4x2 c=2: complete vertical lists agree, period 1008, hits 54
+PASS C R4x2 c=2: horizontal window witnesses lie in both complete lists
+   horizontal over common period 5040: 761 hits 240, 8051 hits 272, 761-only 186, 8051-only 218
+   first 761-only horizontal numerators: [178, 202, 226, 246]
+PASS C R4x2 c=2: all 4 straight-terminal 761 horizontal hits also hit in 8051; every 761-only hit bends in the last strip
+
+== D R2 c=10: 8051 gx=(10, 14, 6, 1770) gy=(6, 5, 16, 2) S=(1, 2) T=(90, 26)
+   aux 761 (w,u,V;q,h,d,f;x,z,a,b) = (24, 30, 1800, 2, 16, 5, 6, 1, 90, 4, 15), c=10, rank x<c
+   inequalities 1-4 hold: (True, True, False, True)
+PASS D R2 c=10: 0 vertical and 4 horizontal window witnesses (|i|,|k|<=40)
+PASS D R2 c=10: every window witness hits in the 761 aux room (onepass.sweep)
+PASS D R2 c=10: every window witness hits in the 8051 room (onepass_masks, horizontal n negated)
+   sample horizontal witness (0, -2, 1) n761=88: F'=201/89, height at x'=c is 1433/89
+PASS D R2 c=10: terminal leg crosses x'=c strictly above (c,0)
+
+== E R2x2 c=2: 8051 gx=(2, 46, 12, 3540) gy=(12, 10, 32, 4) S=(2, 4) T=(180, 52)
+   aux 761 (w,u,V;q,h,d,f;x,z,a,b) = (48, 60, 3600, 4, 32, 10, 12, 2, 180, 8, 30), c=2, rank x=c
+   inequalities 1-4 hold: (True, True, False, True)
+PASS E R2x2 c=2: 0 vertical and 4 horizontal window witnesses (|i|,|k|<=40)
+PASS E R2x2 c=2: every window witness hits in the 761 aux room (onepass.sweep)
+PASS E R2x2 c=2: every window witness hits in the 8051 room (onepass_masks, horizontal n negated)
+   sample horizontal witness (0, -2, 1) n761=176: F'=402/89
+
+26 PASS, 0 FAIL

@@ -33,3 +33,7 @@ Astra's `onepass_masks.py` self-test passes (one hand control per mask). Every i
 - Predictions were 15% (763, 6131, 5111) and 3% (8051). No find.
 
 Conclusion: no room in the pyramid word with small or mixed-scale gaps defeats both one-pass lists. That points to proofs, not counterexamples, for the three open masks.
+
+## Mask 8051 review (2026-11-29 16:42 HST)
+
+`review-8051.md`: SOUND. Coordinator rerun of `review_8051_checks.py`: 26 PASS, 0 FAIL. Mask 8051 is closed.
