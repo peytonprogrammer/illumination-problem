@@ -1,0 +1,9 @@
+Advances: T10, pyramid. Every pair of distinct interior points in every positive real realization of mask 8051 is lit.
+
+**Residual placements.** The d169 certificates leave exactly the rank pairs ((1,1),(7,5)), ((2,1),(7,5)), and ((3,1),(7,5)). Write the native horizontal grid lines as 0<c<w<u<V and the vertical-coordinate levels as Y₀<⋯<Y₄. The native row widths, bottom to top, are w,u,V,c. Reflect by y′=Y₃−y. The reflected rows have widths c,V,u,w and levels −q,0,h,U,U+f, with U=h+d. The source becomes S=(x,U+a), where 0<a<f. Its three ranks give 0<x<c, x=c, or c<x<w. The target becomes T=(z,h−b), with u<z<V and 0<b<h. [d169 open list](../d169-review-d15r3/checks.log)
+
+**Transfer.** Replace c by w in the reflected bottom row to obtain the auxiliary 761 room. The reviewed 761 construction gives a witness from one of two lists. Its vertical sweep from S to T stays at or above h−b>0. The rooms coincide on that entire sweep. [761 proof](../d238-w10-theorem/mask761-proof.md), [d259 review](review.md)
+
+On the horizontal sweep from T, both rooms have cross sections [0,h] for u<x′<V and [0,U] for w<x′<u. The 761 witness crosses x′=w at height 0<F′<U. From there its developed segment runs straight to the actual target height U+a. Every point on that segment lies strictly between 0 and U+f. Both rooms contain this band throughout 0<x′<w. For x<c, the chord crosses x′=c above the corner (c,0). For x=c, it ends at a regular interior point on that line. For x>c, it finishes before reaching the line. Thus the same witness is legal in all three placements.
+
+The transfer preserves the constructed chords themselves, so the four inequalities and eight-witness certificate require no new solver assumptions. Together with d169 this proves the claim, including lattice rooms and lattice marks.

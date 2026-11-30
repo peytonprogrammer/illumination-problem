@@ -2315,3 +2315,7 @@ Added the L1-L4 proof architecture to PROGRAM.md. L1 (area bound / descent) is t
 ## 2026-11-29 08:01 HST d259 four-mask search
 - onepass_masks.py self-test passed; search_masks.py found 0 both-miss in about 88M placed rooms. Prediction 15% for a find in the three open masks: did not happen.
 - Budget used 52 of 60 CPU-min; search stopped. Brief to Astra: 761 method on 763, 6131, 5111, then the 8051 transfer note.
+
+## 2026-11-29 16:36 HST pyramid mask notes
+- Read mask8051-transfer.md, transfer-6131.md, mask763-windings.md (unreviewed). Reran both named p = 24 rooms with onepass_masks.py: claims hold.
+- Opus review of the 8051 transfer launched (closure). 6131 and 763 meet the brief's stop rule (witnesses grow); Astra named new leverage (a rounding rule), so the next step is not the same blocker.
