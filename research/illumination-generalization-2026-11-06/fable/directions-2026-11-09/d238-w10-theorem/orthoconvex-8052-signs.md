@@ -4,7 +4,7 @@ Advances: T10, orthoconvex word LLLRLLRLLR, mask 8052.
 
 ## Stop result
 
-For every integer m≥2, the following room of mask 8052 has a pair missed by **both complete one-pass lists**. Every connecting path, if one exists, must reverse both its horizontal and its vertical velocity. This proves an obstruction to the proposed T10 method. It leaves illumination of the pair open.
+For every integer m≥2, the following room of mask 8052 has a pair missed by **both complete one-pass lists**. Every connecting path, if one exists, must reverse both its horizontal and its vertical velocity. This proves an obstruction to the proposed T10 method. A later [wall-return construction](orthoconvex-8052-wall-return.md) lights this pair.
 
 Put H=4m and e=H−1. Use the same bottom-to-top row pattern and coordinates as the [8052 gate note](orthoconvex-8052.md):
 
@@ -47,4 +47,7 @@ It follows that (E+F)/H has residue −33/4, −23/4, 31/4, or 41/4 modulo 32. N
 
 ## Scope
 
-At m=2 the grid lines are (0,2,16,32,224) and (0,120,121,128,248), with S=(1,184), T=(17,118). The proof uses no parameter scan, direction scan, or complete illumination decider. The family stops the two-list transfer before testing another mask. The open geometric question is whether a path that reverses on both axes reaches this pair.
+At m=2 the grid lines are (0,2,16,32,224) and (0,120,121,128,248), with S=(1,184), T=(17,118). The proof uses no parameter scan, direction scan, or complete illumination decider. The family stops the two-list transfer before testing another mask. The later wall-return construction answers that question for this pair.
+
+
+[d263 judged the one-pass obstruction SOUND](../d263-review-8052/review.md). A convex-corner contact cannot continue as a one-pass ray: even retroreflection reverses both components. Smooth shared-wall contacts remain legal. For a narrowing strip the crossing must belong to both strips. Use the [d263 sweep](../d263-review-8052/review_8052.py) for this mask. The pyramid onepass.py omits that containment check. The horizontal identity E+F=V+Z holds for every middle width, slope, winding, and choice of endpoint signs.

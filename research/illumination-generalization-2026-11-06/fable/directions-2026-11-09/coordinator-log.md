@@ -2360,3 +2360,7 @@ Added the L1-L4 proof architecture to PROGRAM.md. L1 (area bound / descent) is t
 ## 2026-11-30 08:49 HST d263 back: 8052 one-pass obstruction SOUND
 - Reran review_8052.py: identical log, 0 hits for m = 2, 3, 4 over full periods; control room 22 + 12 hits. Recorded in RESULTS.md; board claim released.
 - Write-up notes: state the convex-corner convention; onepass.py lacks the narrowing check; horizontal result is stronger (E+F = V+Z, slope-free).
+
+## 2026-11-30 09:00 HST: taller 8052 family is lit (prescribed ray)
+- Astra's wall-return note now gives a prescribed ray for every m >= 2 (slope 281/624, 35 round trips in the left column). Coordinator replayed the m = 2 ray with an independent exact simulator (d264-check-8052-ray/ray.py): reaches S with 70 horizontal and 6 vertical reversals, no vertex hit. Matches her count. The lit-or-dark search request is moot; withdrawn.
+- Astra now works on a general entrance threshold for 8052 (orthoconvex-8052-first-return.md): left entrance works if A < C + 2l; when it fails, prove the right entrance works. Unreviewed.

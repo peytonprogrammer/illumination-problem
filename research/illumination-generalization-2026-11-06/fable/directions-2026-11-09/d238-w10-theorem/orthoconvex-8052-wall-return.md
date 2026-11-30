@@ -1,6 +1,6 @@
 Advances: T10, orthoconvex word LLLRLLRLLR, mask 8052.
 
-**Result.** Some pairs on mask 8052 require at least two horizontal reversals and one vertical reversal if they are lit. One outer-wall reflection lights the earlier family. Changing only the terminal heights and mark heights defeats that repair, including the reflection at the farthest wall. The new family's illumination is open.
+**Result.** Some pairs on mask 8052 require at least two horizontal reversals and one vertical reversal if they are lit. One outer-wall reflection lights the earlier family. Changing only the terminal heights and mark heights defeats that repair, including the reflection at the farthest wall. The prescribed ray below lights the new pair for every m≥2.
 
 **Prediction before arithmetic verification.** Equal tall terminal columns should exclude every single horizontal reversal by separating the target images from the two gate windows.
 
@@ -52,4 +52,13 @@ For the horizontal tests divide ordinates by H. Both terminal heights become 192
 
 The first three identities eliminate λ using the terminal travels. For the fourth, the returning ray must pass x₃ within the upper opening. Its representative satisfies 0<U′<2. The return travels 16 units to x₂, giving E≡U′+16λ modulo 384. The last unit gives λ=Z−F. This eliminates every winding in the fourth column at once. Each distance exceeds the greatest absolute value its window allows.
 
-The argument checks four sign residues per row. It uses no room or direction search. It proves a necessary reflection count for a connecting ray. It supplies no upper bound on that count and no dark pair.
+The argument checks four sign residues per row. It uses no room or direction search. It proves a necessary reflection count for a connecting ray. The minimum reflection count remains unknown.
+
+
+## A prescribed chord for every member
+
+Use normalized height (y−191H)/H. From T launch left and up with normalized rise λ=281/624 per horizontal unit. After one unit the ray crosses x=16 at height 125/624. After 14 more units its developed height is 6+315/624. It crosses six integer levels strictly between these gates, all in the open middle column. Folding gives height 315/624 and upward velocity at x=2.
+
+The left column has width 2. The first return to x=2 has height (315+4·281)/624=1439/624>1, above the opening. Every subsequent return before S is higher. The ray travels 141 horizontal units in this column, completing 35 round trips and one final unit left. Its final abscissa is 1 and its normalized height is (315+141·281)/624=64. The roof lies at 192. Thus all 70 side contacts are smooth and the chord reaches S.
+
+The smallest member has m=2, H=8. Its axes are x=(0,2,16,32,224) and y=(0,1528,1529,1536,3064). An exact first-wall replay from T=(17,1526) with velocity (−78,281) reaches S=(1,2040). It counts 70 horizontal and six vertical reversals and no vertex hit. Only this prescribed direction was replayed. This construction is unreviewed.
