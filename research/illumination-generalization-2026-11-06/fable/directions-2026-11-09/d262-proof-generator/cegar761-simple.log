@@ -1,0 +1,32 @@
+iter 0 witnesses {'v': 0} relaxed LRA z3=sat cvc5=sat
+  NRA sat
+  point {'x0': '1/16', 'x1': '1/4', 'x2': '1/2', 'x3': '1/8', 'x4': '1/16', 'q': '1/32', 'hb': '1/32', 'b': '1/2', 'd': '1/8', 'a': '1/4', 'fa': '1/16'}
+  add v (('S', 0), ('S', 0), ('R', 0)) score 0.08928571428571429
+iter 1 witnesses {'v': 1} relaxed LRA z3=sat cvc5=sat
+  NRA sat
+  point {'x0': '1/32', 'x1': '1/4', 'x2': '1/2', 'x3': '1/8', 'x4': '3/32', 'q': '1/128', 'hb': '1/128', 'b': '1/2', 'd': '1/8', 'a': '11/32', 'fa': '1/64'}
+  add v (('S', 1), ('S', 0), ('D', 0)) score 0.2600806451612903
+iter 2 witnesses {'v': 2} relaxed LRA z3=sat cvc5=sat
+  NRA sat
+  point {'x0': '1/48', 'x1': '1/6', 'x2': '1/2', 'x3': '1/4', 'x4': '1/16', 'q': '1/256', 'hb': '1/256', 'b': '1/2', 'd': '1/16', 'a': '27/64', 'fa': '1/128'}
+  add v (('S', -1), ('S', 0), ('R', 0)) score 0.011904761904761904
+iter 3 witnesses {'v': 3} relaxed LRA z3=sat cvc5=sat
+  NRA sat
+  point {'x0': '1/192', 'x1': '1/6', 'x2': '1/2', 'x3': '1/4', 'x4': '5/64', 'q': '1/128', 'hb': '1/128', 'b': '1/2', 'd': '1/16', 'a': '13/32', 'fa': '1/64'}
+  add v (('S', 2), ('S', 0), ('D', 0)) score 0.1622983870967742
+iter 4 witnesses {'v': 4} relaxed LRA z3=sat cvc5=sat
+  NRA sat
+  point {'x0': '1/256', 'x1': '1/2', 'x2': '1/16', 'x3': '3/8', 'x4': '15/256', 'q': '61/1024', 'hb': '1/2', 'b': '1/8', 'd': '7/64', 'a': '83/1024', 'fa': '1/8'}
+  add v (('S', 1), ('S', 1), ('D', 0)) score 0.2879982585139319
+iter 5 witnesses {'v': 5} relaxed LRA z3=sat cvc5=sat
+  NRA sat
+  point {'x0': '1/256', 'x1': '1/2', 'x2': '1/32', 'x3': '13/32', 'x4': '15/256', 'q': '689/8192', 'hb': '1/2', 'b': '1/8', 'd': '241/2048', 'a': '395/8192', 'fa': '1/8'}
+  add v (('S', 0), ('S', -1), ('R', 0)) score 0.17370764267729752
+iter 6 witnesses {'v': 6} relaxed LRA z3=sat cvc5=sat
+  NRA sat
+  point {'x0': '1/512', 'x1': '9/128', 'x2': '107/512', 'x3': '1/4', 'x4': '15/32', 'q': '1/16', 'hb': '1/4', 'b': '1/4', 'd': '1/16', 'a': '1/4', 'fa': '1/8'}
+  add v (('S', 3), ('S', 0), ('D', 0)) score 0.0685763888888889
+iter 7 witnesses {'v': 7} relaxed LRA z3=unsat cvc5=unsat
+STATUS unsat-lra
+v [(('S', 0), ('S', 0), ('R', 0)), (('S', 1), ('S', 0), ('D', 0)), (('S', -1), ('S', 0), ('R', 0)), (('S', 2), ('S', 0), ('D', 0)), (('S', 1), ('S', 1), ('D', 0)), (('S', 0), ('S', -1), ('R', 0)), (('S', 3), ('S', 0), ('D', 0))]
+timeout 660 /tmp/illum-smt/bin/python -B test761.py cegar v  52.36s user 0.25s system 99% cpu 52.776 total

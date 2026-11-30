@@ -649,3 +649,6 @@ Astra's d238/ferrers-clearance.md claims the Ferrers word LLLLLRLRLR is closed (
 
 ## 2026-11-30 08:10 HST: FERRERS CLOSED (reviewed SOUND)
 d261: Ferrers LLLLLRLRLR closed. W = 10 now 2 of 8 words COVERED (pyramid, Ferrers). Remaining: orthoconvex LLLRLLRLLR, spiral LLLLLLLRRR, halls LLLLLLRLRR, LLLLLRLLRR, LLLLRLLLRR, staircase band LLLRLLLRLR. Estimates: T10 18% to 25%; W <= 20 2 to 4%.
+
+## 2026-11-30 08:40 HST: d262 proof generator
+gen.py reproduces the mask 761 certificate automatically (7 witnesses, z3 and cvc5 unsat) and matches the exact sweeps on 600 hit lists. It stalls on the 5111 remainder because the z3 nonlinear counterexample query times out. Next lever: a cheaper counterexample oracle. Estimates: T10 25%; W <= 20 2 to 4%.

@@ -4,7 +4,7 @@ Advances: T10, Ferrers staircase.
 
 ## Theorem and scope
 
-Every strictly simple orthogonal lattice room with turn word LLLLLRLRLR lights every pair of distinct interior lattice points, at every size. This proof awaits independent review.
+Every strictly simple orthogonal lattice room with turn word LLLLLRLRLR lights every pair of distinct interior lattice points, at every size. The independent d261 review found the proof SOUND. [d261 verdict](../d261-review-ferrers/review.md)
 
 The reviewed d169 classification gives one mask, 4991, with 322 placement types. It settles 321 and identifies the remaining pair as the open top cell against the open bottom-right cell. Strictly monotone step coordinates exclude a separate coincident order type. The proof below covers this last placement. [d169, sections 3 and 5](../d169-review-d15r3/review.md)
 
@@ -15,14 +15,14 @@ Use the following variables in scaled units:
     s=e,   c=C,   l=1+s,   m=1+c,   t=d,   f=P,   p=a,   q=A,
     H=t+p, Q=f+q, X=H/l,  Y=Q/m,   T₀=tm/(cl),   F₀=fl/(sm).
 
-Here w>1, x=w−1, u=w+c, v=u+f, z=u+Q. Transposition exchanges (s,l,t,p,X,T₀) and (c,m,f,q,Y,F₀). The reviewed d171 chord criterion handles tf≤sc. Hence assume tf≥sc, so T₀F₀≥1. [d171, section 1](../d171-review-ferrers-res/review.md)
+Here w>1, x=w−1, u=w+c, v=u+f, z=u+Q. Transposition exchanges (s,l,t,p,X,T₀) and (c,m,f,q,Y,F₀). The transposed first width is h/b>1 because the target depth satisfies b<h in the original units. The reviewed d171 chord criterion handles tf≤sc. Hence assume tf≥sc, so T₀F₀≥1. [d171, section 1](../d171-review-ferrers-res/review.md)
 
 ## Gate tests used in the proof
 
 These three tests follow from the [strict Ferrers windows](ferrers-route.md) and their [two-axis derivation](ferrers-aperture-ratios.md).
 
 * The vertical sweep with both intermediate windings zero hits if Y≤min(1/T₀,F₀). Indeed tQ/l≤c and sQ≤lf. The first inequality admits every first crossing in (−w,w) at the middle gate. The second admits every middle crossing in (−u,u) at the last gate. A source image reaches the open first interval because its spacing is 2w(l+t)/(l+H)<2w. The horizontal version uses X≤min(1/F₀,T₀).
-* When X,Y<1, the pair is lit. If T₀≤1 or F₀≤1, one of the preceding tests applies. Otherwise p<l/m and q<m/l, so pq<1. The direct line clears the middle gate because HQ<lm. Its horizontal advance per unit descent is κ=(m+Q)/(l+H). Obstructions at both outer gates would require pκ≥1 and q≥κ, contrary to pq<1. If one outer gate obstructs, choose its axis and change the source image to place the first crossing inside (−w,w). This lowers the two later crossings, which interpolate between the first crossing and the positive target. Both remain inside their gates.
+* When X,Y<1, the pair is lit. If T₀≤1 or F₀≤1, one of the preceding tests applies. Otherwise T₀,F₀>1. The direct line clears the middle gate because HQ<lm. Its horizontal advance per unit descent is κ=(m+Q)/(l+H). The first gate requires pκ<1, equivalently p(c+Q)<l+t. Indeed p<l/m, Q<m and t>cl/m give p(c+Q)<l(c+m)/m=l+cl/m<l+t. Transposition gives q/κ<1 at the last gate.
 * For X≥1, round the last winding to maximize the middle interval length J, and round the middle winding toward that interval's midpoint. With Δ=2u−J, these roundings give
 
       Δ ≤ (sm(Y−F₀))₊,      Δ ≤ ((w+c)(1−s)−sf)₊.                (1)
@@ -31,7 +31,7 @@ These three tests follow from the [strict Ferrers windows](ferrers-route.md) and
 
       Δ ≤ 2w(X−1)/(X+1) + 2ct/(l+t).                             (2)
 
-  In detail, let α=l/(l+t). The first-window length is at least the minimum of 2w, J/α, and w+J/(2α)−u when this minimum is positive. Inequality (2) makes the last term at least 2w(l+t)/(l+H). The other two terms exceed that value. The largest actual source-image gap equals 2 max(w−1,1)(l+t)/(l+H), strictly smaller since w>1. Thus equality in (2) gives a legal chord. In particular full J suffices at X≥1. The gate windows exclude reflex endpoints. A zero crossing lies on the common smooth wall. [Unfolding and velocity signs](../d170-review-ferrers2/review.md)
+  In detail, let α=l/(l+t). The first-window length is at least the minimum of 2w, J/α, and w+J/(2α)−u when this minimum is positive. Inequality (2) makes the last term at least 2w(l+t)/(l+H). The term 2w exceeds that value since H>t. For J/α, use X≥1: H≥l and J>u>w imply J(l+t)/l>2w(l+t)/(l+H). The largest actual source-image gap equals 2 max(w−1,1)(l+t)/(l+H), strictly smaller since w>1. Thus equality in (2) gives a legal chord. In particular full J suffices at X≥1. The gate windows exclude reflex endpoints. A zero crossing lies on the common smooth wall. [Unfolding and velocity signs](../d170-review-ferrers2/review.md)
 
 ## Exactly one large total
 
@@ -83,4 +83,4 @@ The [verification script](verify_ferrers_clearance.py) checks eight algebraic im
 /tmp/illum-smt/bin/python verify_ferrers_clearance.py
 ```
 
-All eight negations return UNSAT. This check covers the inequalities and the named chord. The geometric scope of the theorem comes from the cited gate proof and d169. No room, parameter or direction search was run.
+All eight negations return UNSAT. The script checks the eight listed algebraic implications and the named chord. The referee checked bounds (1) and (2), mixed-case monotonicity, and the final chain of inequalities by hand. The referee also checked the rearrangement of (2) and the J/α comparison with Z3. The geometric scope comes from the cited gate proof and d169. No room, parameter or direction search was run.

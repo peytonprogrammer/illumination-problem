@@ -2341,3 +2341,9 @@ Added the L1-L4 proof architecture to PROGRAM.md. L1 (area bound / descent) is t
 - Read logs: 24 PASS; 3 cvc5 timeouts at 5 s where Z3 proved unsat. Recorded.
 - Avoidable expense: the reviewer used about 16 CPU-min against a 10 limit on heavy SMT runs; I stopped one run. Next review briefs should say: small solver calls with a per-call timeout.
 - Brief to Astra: next word.
+
+## 2026-11-30 08:40 HST d262 proof generator: 761 reproduced automatically
+- gen.py agrees with onepass.py and onepass_masks.py on 600 hit lists, 0 mismatches.
+- CEGAR closes mask 761 from Astra's four inequalities with 7 witnesses; relaxed certificate unsat in z3 and cvc5; 52 s.
+- 5111 remainder: z3 nonlinear oracle timed out at iteration 6. Prediction 3 missed. About 16 of 20 CPU-min used.
+- Avoidable expense: 7 CPU-min on a largest-margin selection rule that diverged. Surprise: smallest-winding selection converges fast.
