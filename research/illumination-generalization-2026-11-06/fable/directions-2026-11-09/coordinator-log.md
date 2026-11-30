@@ -2322,3 +2322,6 @@ Added the L1-L4 proof architecture to PROGRAM.md. L1 (area bound / descent) is t
 
 ## 2026-11-29 16:42 HST review-8051 back
 - SOUND, three editorial gaps. Reran review_8051_checks.py: 26 PASS, 0 FAIL. Recorded; forwarded to Astra.
+
+## 2026-11-29 19:36 HST pyramid closure claim
+- Astra claims the whole pyramid word closed, reviewed by same-model Codex passes (gate-geometry-review.md). Rule: closures get Opus review. Reran the three certificates (generator matches, z3 and cvc5 unsat), then launched two Opus reviews.

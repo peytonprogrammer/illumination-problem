@@ -624,3 +624,6 @@ Four-mask search (d259): 0 both-miss rooms among about 88M placed rooms over mas
 
 ## 2026-11-29 16:42 HST: mask 8051 closed (reviewed SOUND)
 review-8051.md: SOUND; coordinator rerun 26 PASS, 0 FAIL. Pyramid word: 761 and 8051 closed; 763, 6131, 5111 open. Estimates: T10 12% to 13%; W <= 20 2 to 4%.
+
+## 2026-11-29 19:36 HST: pyramid word claimed closed; Opus reviews running
+Astra's proofs for masks 763, 6131, 5111 (d259/*-rounding.md) use rounding rules plus solver certificates. Her same-model Codex reviews say SOUND. The coordinator confirmed each generator reproduces its SMT file and Z3 and cvc5 both return unsat. Two Opus reviews are running (review-763.md, review-6131-5111.md). If both pass, LLLLRLLRLR is the first closed W = 10 word. Estimates: T10 13%, pending; W <= 20 2 to 4%.
