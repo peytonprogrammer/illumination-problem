@@ -11,7 +11,7 @@ Use the [763 notation and proof](mask763-rounding.md). The bottom-to-top row wid
     A=z−u,   B=w−x,   C=u−w=c+t,   c=u−e,   t=e−w,
     L=B+C,   l=B+t,   D=A+L,   Z=U+a,   M=q+U.
 
-The vertical visits are identical to 763. A joint miss requires wb>ud and a<d+b<U. In particular d<h, so U<2h. For D≤2L the vertical list hits: when C≤3B use the reviewed 761 certificate; otherwise use the wide-column argument of mask763-rounding.md.
+The vertical visits are identical to 763. A joint miss requires wb>ud and a<d+b<U. Since w<u, the inequality wb>ud gives b>d. Thus d<b<h and U<2h. For D≤2L the vertical list hits: when C≤3B use the reviewed 761 certificate; otherwise use the wide-column argument of mask763-rounding.md.
 
 ### Three horizontal gates
 
@@ -21,7 +21,7 @@ Sweep left from T, visiting [0,h], [0,U], [−q,U], [−q,U+f]. The gate at u sh
     F=R+αE,       R=(c(Z+2Mj)−2Ui l)/L,   α=l/L,
     G=βF+tZ/l−2Mβj,                         β=B/l.
 
-Sufficient open windows are |E|<h, |F−U|<U, |G+q|<M. At each shared wall its two folds agree within the stated window, in position and transverse velocity. The opposite endpoints are reflex and are excluded. At w the remaining segment runs to the actual Z; it can reflect once at the shared floor. Strict heights and monotone axial travel exclude other corners.
+Sufficient open windows are |E|<h, |F−U|<U, |G+q|<M. In these windows the two local folds equal |E|, U−|F−U|, and −q+|G+q| at their respective gates. At a shared-wall contact the matching one-sided velocities implement one smooth reflection. The opposite endpoints are reflex and are excluded. At w the remaining segment runs to the actual Z; it can reflect once at the shared floor. Strict heights and monotone axial travel exclude other corners.
 
 Choose j so G at F=U is nearest −q. The error is at most Mβ. Let I be the interval of F allowed simultaneously by the second and third windows. Its length W satisfies
 

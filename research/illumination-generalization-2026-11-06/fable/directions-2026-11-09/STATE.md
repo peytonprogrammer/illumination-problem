@@ -630,3 +630,6 @@ Astra's proofs for masks 763, 6131, 5111 (d259/*-rounding.md) use rounding rules
 
 ## 2026-11-29 19:49 HST: PYRAMID WORD CLOSED (reviewed)
 LLLLRLLRLR is the first complete W = 10 word: masks 761, 8051 (earlier today), 763 (SOUND WITH GAPS), 6131 and 5111 (SOUND). Coordinator reran certificates and checks. W = 10 now: 1 of 8 words COVERED. The rounding-plus-certificate method is the new tool for the other seven. Estimates: T10 13% to 18%; W <= 20 stays 2 to 4%.
+
+## 2026-11-30 05:44 HST: Ferrers staircase is the next word
+Astra chose LLLLLRLRLR: d169 leaves 1 residual pair type (mask 4991) of 322, versus 21 for the next word. Her prediction: 60% it closes. First result (d238/ferrers-route.md, unreviewed): the residual pair is lit for widths 2,3,5,W and heights c,1,1,3, which covers V1 and d174's whole family. Open: arbitrary widths and heights; the bound relies on a midpoint source. Daniel approved her next step (two-sided gap test, algebra only). Estimates: T10 18%; W <= 20 2 to 4%.

@@ -11,7 +11,7 @@ The [d169 list](../d169-review-d15r3/checks.log) leaves one pair type on 5111. T
     B=w−x, C=u−w, t=e−u, A=z−e,
     L=B+C, K=L+t, D=K+A, Z=U+a, m=q+h, M=q+U.
 
-The vertical sweep agrees with [763](mask763-rounding.md). Thus any joint miss requires wb>ud and a<d+b<U. In particular d<h, U<2h. For D≤2L the vertical list hits. This uses the 761 certificate for C≤3B and the elementary wide-column argument for C>3B. Hence assume D>2L.
+The vertical sweep agrees with [763](mask763-rounding.md). In the 763 formulas substitute t+A for z−u; then D≤2L implies t+A≤L. Thus any joint miss requires wb>ud and a<d+b<U. In particular d<h, U<2h. For D≤2L the vertical list hits. This uses the 761 certificate for C≤3B and the elementary wide-column argument for C>3B. Hence assume D>2L.
 
 ### Horizontal rounding
 
@@ -21,7 +21,7 @@ Sweep left from T through [0,h], [−q,h], [−q,U], [−q,U+f]. The first gate 
     F=αE+(t(Z+2Mj)−2miL)/K,     α=L/K,
     G=βF+(CZ−2MjB)/L,            β=B/L.
 
-Use the windows 0<E<2h, −2q−h<F<h, −2q−U<G<U. They allow a reflection at the shared wall and exclude its opposite reflex endpoint on each side of the developed copy. Adjacent folds agree in position and transverse velocity on their window. The last segment from G to Z can reflect once at −q. The target lies below the final roof. Thus each strict witness gives a legal chord. At fixed i,j the E-spacing is 2hK/D.
+Use the windows 0<E<2h, −2q−h<F<h, −2q−U<G<U. They allow a reflection at the shared wall and exclude its opposite reflex endpoint on each side of the developed copy. At the successive gates both local folds equal h−|E−h|, −q+|F+q|, and −q+|G+q| respectively. At a shared-wall contact the matching one-sided velocities implement one smooth reflection. The last segment from G to Z can reflect once at −q. The target lies below the final roof. Thus each strict witness gives a legal chord. At fixed i,j the E-spacing is 2hK/D.
 
 If I is the open interval of F allowed by both later gates, let W be its length. Choose i to put F evaluated at E=h nearest the midpoint of I. Its error is at most mα. The pullback of I to E has length W/α and midpoint within m of h. Its intersection with (0,2h) has length at least
 
@@ -41,7 +41,7 @@ The strict upper bound on δ uses a<U and C<B. Here W=2m−δ>h. Hence W/α>hK/L
 
     h−t(2m+Z−h)/L < E < h−δ+2m−t(Z−h+δ)/L.
 
-Here t<3L since D≤4L and A>0. Also Z−h+δ=d+a+δ<4h. The upper endpoint exceeds 2m−12h≥2h. After clipping, the length is min(2h,h+t(2m+Z−h)/L). Both terms exceed 2hK/D: the first uses D>K, and the second uses 2m+Z−h>h and D>2L. This rounds k for every q≥6h.
+Here t<3L since D≤4L and A>0. Since a<d+b<U<2h, we have a<2h. Together with d<h and δ<h this gives Z−h+δ=d+a+δ<4h. The upper endpoint exceeds 2m−12h≥2h. After clipping, the length is min(2h,h+t(2m+Z−h)/L). Both terms exceed 2hK/D: the first uses D>K, and the second uses 2m+Z−h>h and D>2L. This rounds k for every q≥6h.
 
 ### Finite certificate
 
