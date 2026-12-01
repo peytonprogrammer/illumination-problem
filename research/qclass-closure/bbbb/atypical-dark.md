@@ -78,3 +78,50 @@ R22 passes the positive-excess test **relative to F**. Its certified marked incr
 **Algorithmic output.** Theorems 1.6 and 10.10 give an algorithm that computes algebraic loci for maximal atypical orbit closures in a supplied Abelian stratum. Section 10.2.4 constructs them by algebraic operations. This is more than an existence theorem. For Q(1³,−1⁷), the orientation cover has type H(2,2,2), with regular labels added as required. A list for that ambient Abelian stratum need not list every marked dark orbit inside the quadratic locus. The conjecture compares N with a parent F that itself depends on its unknown unmarked orbit closure. It supplies neither maximality in the input stratum nor a method for recovering every candidate inside the listed parents. No list of dark gap equations or d187 area cutoff follows from this test. [Baldi and Urbanik, Theorem 10.10 and algorithm](https://arxiv.org/pdf/2406.16628#page=54) · [D187 height requirement](../../illumination-generalization-2026-11-06/fable/directions-2026-11-09/d187-review-chartdescent/review.md)
 
 **Stop after the named comparison.** An avoidable expense would be running the ambient classification before establishing which parent must list the dark branch. The surprise is the exact excess of six for the staircase coincidences themselves. Darkness has supplied no independent equation in the smaller parent. Whether its remaining excess vanishes is undecided.
+
+## R34-base marking test
+
+**Prediction before calculation.** I expect the primitive elliptic quotient alone to give zero excess. My working prediction is zero total marked excess unless the four lifted endpoints satisfy an additional relation in the complementary Jacobian.
+
+**Decision rule.** Zero total excess closes the unrestricted implication. A certified positive lower bound passes the named test. Keep the four-label parent used for R22.
+
+**Result, 2026-11-30. R34-base has marked excess zero.** Its four labels fill all 60 permitted complex dimensions of the mixed Jacobian fiber. The orbit is typical relative to the four-label parent F, although the pair is dark. The proof computes the missing fiber dimension; primality alone places no lower bound on it.
+
+### The two dimensions to compute
+
+The room has 15 reflex corners and 19 convex corners. Its hyperelliptic orientation double X has genus 16 and lies in H(2¹⁵) before regular marking. Let π be its primitive degree-19 map to the elliptic curve E. Choose the convex corner (0,0) as origin w. The four chosen lifts of S=(2,0) and T=(6,0) all map to π(w). The free parent has dimension six and the prescribed marked orbit has dimension two, as in the R22 calculation. The free Jacobian fiber has dimension 4 × 16 = 64. The four elliptic equations leave at most 60. [D217, R34 geometry and darkness proof](../../illumination-generalization-2026-11-06/fable/directions-2026-11-09/d217-review-dark-implies-fold/review.md)
+
+Use rational homology. Let P consist of w and the four lifts, V = H₁(X,P), B = H̃₀(P), and C = ker(the pushforward H₁(X) → H₁(E)). Thus V has dimension 36, B has dimension four, and C has dimension 30. The exact sequence for V has subspace H₁(X) and quotient B. The map of pairs to (E,{π(w)}) also gives V → H₁(E). Labeling the five points makes B a trivial local system.
+
+### A fixed set of monodromy matrices
+
+Use the two axes and the 15 directions already recorded for the individual reflex corners. Include their axial mirror images and identify opposite directions. This gives 30 prescribed unoriented directions. For each, one cylinder multitwist gives a matrix on V. These are loops in the marked orbit after a finite power. No direction selection depends on a rank test. [Archived directions](r34-private-blockers.md) · [Reproducible calculation](atypical-r34-homology.py)
+
+For each primitive direction (u,v), cut the unit torus along the parallel through the grid vertex. Its open cylinder lifts to strips on the 76-square unfolding. A strip winding ℓ times around the base has waist c. A shear by a common multiple L of the winding numbers twists that strip L/ℓ times and fixes its boundaries. On row cycles a, the multitwist minus the identity, divided by L, therefore acts as
+
+    D(a) = Σ (a · c)c / ℓ.
+
+A simultaneous reversal of the twist convention changes only the overall sign. Each matrix satisfies D² = 0. Thus every unipotent twist belongs to the connected algebraic monodromy group, including after finite changes of marking.
+
+The checker forms V from oriented square edges, relative cycles, and square-face boundaries. It computes c by lifting the ordered crossings of a translated base waist. Signed crossings with the same waist give the intersection numbers. As checks, every face pairs to zero, every waist is a cycle, and every D preserves C. On torus coordinates, each D induces the shear a ↦ det(a,(u,v))(u,v).
+
+| Exact linear system | Modulo 1009 | Modulo 1013 |
+| --- | ---: | ---: |
+| Dimension of the joint fixed space in V | 0 | 0 |
+| Dimension of endomorphisms of C commuting with every prescribed twist | 1 | 1 |
+
+The rank checks certify characteristic-zero statements. The cell complex gives integral lattices, and all winding denominators are at most 76. The absolute and relative dimensions and the two torus-coordinate ranks survive both reductions. Row reduction therefore computes the reductions of the rational homology operators in local integral bases. Reduction can increase kernel dimension. Zero is already minimal for the fixed space, and the identity spans a one-dimensional subspace of the commutant in every characteristic.
+
+### Why these ranks give the full fiber
+
+Let G be connected algebraic monodromy on V, and let K be the kernel of its action on H₁(X). The quotient G/K is reductive by semisimplicity of the polarizable absolute variation on the algebraic orbit curve. It acts semisimply on C over the algebraic closure. The computed scalar commutant forces C to be absolutely irreducible: a nontrivial decomposition would give a nonscalar commuting projection.
+
+An element of K fixes the absolute subspace and the labeled quotient B. Its translation part is a map B → C, since V → H₁(E) is equivariant. These translations form a vector group. As a submodule of C ⊗ B*, K must equal C ⊗ L for a subspace L of B*. This uses irreducibility, scalar endomorphisms, and the trivial action on B.
+
+If L were proper, some nonzero b in B would annihilate L. Then K would fix the inverse image of the line spanned by b pointwise. On that subrepresentation the action factors through the reductive quotient. Complete reducibility would give a G-fixed lift of b in V. The joint fixed-space calculation excludes even one such lift. Hence K = Hom(B,C), of rational dimension 4 × 30 = 120.
+
+In the mixed Jacobian, translations by the real homology of C fill the corresponding 15-dimensional complex abelian factor. The four independent copies in K therefore give a fiber of complex dimension at least 60 in the weakly special envelope. The elliptic equations give the matching upper bound. Corner labels contribute no extra fiber because their differences from w are Weierstrass 2-torsion. [Baldi and Urbanik, Remark 6.1 and the monodromy domain in §6.2.1](https://arxiv.org/pdf/2406.16628#page=32)
+
+    δ(F,N) = (64 − 60) − (6 − 2) = 0.
+
+**Route close.** R34 refutes the unrestricted implication from darkness to positive marking excess. Its 34 walls leave the wall-restricted conjecture logically open. The calculation decides typicality in F only. An avoidable expense would be computing D74's total excess after this result. The surprise was that the archived corner directions already certify full translation monodromy on the complementary Jacobian.
