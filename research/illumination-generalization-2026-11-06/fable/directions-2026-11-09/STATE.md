@@ -673,3 +673,6 @@ d271 SOUND WITH GAPS: marks near the boundary of an intact <=10-wall room are li
 
 ## 2026-11-30 20:37 HST: boundary route closed
 Non-effective degeneration lemmas (d270, d271) reduce T10 to primitive rank-two loci plus the L1 height bound. Closed by the same-blocker rule. Both Astras idle. Estimates: T10 17%; W <= 20 3 to 5%.
+
+## 2026-11-30 22:01 HST: back to word-by-word closure
+Audit: compactness was already ruled out (d59). Cross-field pitches closed. T10: 2 of 8 words closed; Astra 1 and Astra 2 each take one non-8052 word. Stop rule 2026-12-03 20:00 HST. Estimates: T10 17%; W <= 20 3 to 5%.

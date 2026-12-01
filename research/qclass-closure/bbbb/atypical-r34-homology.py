@@ -1,6 +1,16 @@
+# /// script
+# requires-python = ">=3.12"
+# dependencies = ["numpy==2.5.5", "python-flint==0.9.0"]
+# ///
 """Exact finite-field rank certificates for the prescribed R34 marking.
 
-Run with uv run --python 3.12 --with numpy --with python-flint.
+From this file's directory, run:
+    uv run --python 3.12 atypical-r34-homology.py
+    uv run --python 3.12 atypical-r34-homology.py --prime 1013
+
+uv installs NumPy and python-flint in an isolated environment. For plain
+Python, install both packages in your environment. The import name for
+python-flint is flint.
 """
 
 from fractions import Fraction
@@ -9,8 +19,17 @@ import argparse
 import json
 import re
 
-import numpy as np
-from flint import nmod_mat
+try:
+    import numpy as np
+    from flint import nmod_mat
+except ModuleNotFoundError as exc:
+    if exc.name not in {"numpy", "flint"}:
+        raise
+    import shlex
+    import sys
+
+    command = shlex.join(["uv", "run", "--python", "3.12", *sys.argv])
+    raise SystemExit(f"This checker requires NumPy and python-flint. Run:\n  {command}") from None
 
 PRIME = 1009
 HERE = Path(__file__).resolve().parent

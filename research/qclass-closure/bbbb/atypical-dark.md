@@ -124,4 +124,4 @@ In the mixed Jacobian, translations by the real homology of C fill the correspon
 
     δ(F,N) = (64 − 60) − (6 − 2) = 0.
 
-**Route close.** R34 refutes the unrestricted implication from darkness to positive marking excess. Its 34 walls leave the wall-restricted conjecture logically open. The calculation decides typicality in F only. An avoidable expense would be computing D74's total excess after this result. The surprise was that the archived corner directions already certify full translation monodromy on the complementary Jacobian.
+**Route close.** R34 refutes the unrestricted implication from darkness to positive marking excess. The example has 34 walls. The wall-restricted version is also closed as a research route. No evidence from this test supports a different marking criterion below 20 walls. The calculation decides typicality in F only. An avoidable expense would be computing D74's total excess after this result. The surprise was that the archived corner directions already certify full translation monodromy on the complementary Jacobian.
