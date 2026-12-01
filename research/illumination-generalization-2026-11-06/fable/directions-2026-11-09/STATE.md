@@ -676,3 +676,4 @@ Non-effective degeneration lemmas (d270, d271) reduce T10 to primitive rank-two 
 
 ## 2026-11-30 22:01 HST: back to word-by-word closure
 Audit: compactness was already ruled out (d59). Cross-field pitches closed. T10: 2 of 8 words closed; Astra 1 and Astra 2 each take one non-8052 word. Stop rule 2026-12-03 20:00 HST. Estimates: T10 17%; W <= 20 3 to 5%.
+**2026-12-01 05:21. T10:** stacked hall LLLLLLRLRR hit the thin-passage blocker (mask 6623 integer family; d238/stacked-hall-certificate.md). Astra 2 on LLLRLLLRLR; Astra 1 checking for leverage on 6623 or moving to rank 3/4. Estimates: T10 14%, W <= 20 3-5%.
