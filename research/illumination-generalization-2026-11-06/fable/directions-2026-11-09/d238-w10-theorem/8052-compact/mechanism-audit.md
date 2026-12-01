@@ -45,3 +45,15 @@ For odd J, every nearest residual has absolute value at most t+a/2. D269 already
 Even J gives residuals near an odd integer. This choice changes what the path must clear. For example, use the permitted centered launch α=1/2 and write the slope as 1/2+e. The first gate imposes |e|<h/b. Suppose the residual F+ue reaches a value near +1 from |F|<h. Before the target it crosses 1/2. At contacts j congruent to 3 modulo 4, the reference height is 3/2 modulo two. These contacts occur on the far side. The nearest such contact to that crossing has residual within 2|e| of 1/2. For sufficiently small h the crossing is more than two travel units from either endpoint, since |e|<h/b. If the far opening depth (y₃−y₂)/R exceeds 2h/b, that contact lies in the opening or at its corner. The analogous residues for a crossing of −1/2 are j congruent to 1 modulo 4. Larger odd target representatives must also pass one of these half levels. The six-gap face permits this opening depth since b tends to three and the two passage gaps have unrestricted relative size.
 
 Consequently an image near the corner can require a small-residual argument or a separate far-opening argument on the very same face. The four-image rule alone supplies neither a uniform bound nor a dark pair. I stopped before attempting a case-dependent proof. No room, ray, or label search was run.
+
+## Coverage after d269
+
+[D269 (SOUND)](../../d269-review-threshold-uniformity/review.md) covers a neighborhood of one M/H/E/D point. Its normalized-gap radius is 10⁻¹³. The review separates the following residuals:
+
+- **Interior thickness.** A gap below 1/12 and h≥10⁻¹² puts a placement outside both K(12) and d269. This is an interior coverage condition, with no new degeneration tag. The recorded sequence for 1000≤m below about 5·10¹¹ is in this layer. The [horizontal identity](README.md#a-partial-degeneration-lemma) already lights that sequence for every real m≥1000. The identity supplies no collar for the whole layer.
+- **Mark contact (M).** A mark can reach an outer wall at fixed positive h, such as t→0 at h=1/100. The cover table's left-wall estimate applies only under its own hypotheses.
+- **Corner plus pinch (M/H/E/D).** At the adjacent six-gap point a,t→0. The target reaches the convex corner. The four-image calculation above still applies.
+- **Other surviving ratios.** The same M/H/E/D label permits α near 1/3, 2/3 or 1. The half-period estimate and large-denominator alternative in d269 give no uniform collar there. Other surviving b,c,a or t can also leave its box.
+- **Other faces and placements.** D269 supplies no general result for them. Retain the applicable cover-table tests and the seven incidence tags.
+
+[D270 (SOUND WITH GAPS)](../../d270-review-two-passage/review.md) gives a non-effective two-passage result conditional on marked EMM. The H tag on 8052 still lacks a general lemma. The proposed generalization requires comparing the pinching passage's parallel class with cylinders outside its band at the seed. Applicability awaits Astra 2's full hypotheses.

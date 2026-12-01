@@ -1,10 +1,10 @@
 Advances: T10, mask 8052, degeneration and compact-interior certificates.
 
-The finite calculation covers all three real source placements when each normalized refined gap is at least 1/12. The boundary-neighborhood lemma remains open.
+The finite calculation covers all three real source placements when each normalized refined gap is at least 1/12. D269 proves the recorded boundary neighborhood with normalized-gap radius 10⁻¹³. [Uniform threshold](threshold-uniformity.md)
 
 ## The recorded frontier
 
-The [recorded short-winding frontier](../orthoconvex-8052-short-winding.md#frontier) defeats two sufficient winding estimates. The horizontal identity below lights that sequence eventually. Its full boundary neighborhood remains open.
+The [recorded short-winding frontier](../orthoconvex-8052-short-winding.md#frontier) defeats two sufficient winding estimates. The horizontal identity below lights that sequence eventually. D269 also covers a neighborhood of the limiting point.
 
 Normalize each bounding span to one, including mark levels when taking consecutive differences. Independent axial scalings preserve every unfolded itinerary. Use the notation of the frontier, with ε=1/100 and X=4799·17. In the above-shoulder chart the normalized refined gaps, left to right and bottom to top, are
 
@@ -15,7 +15,7 @@ Here B=8(12m+ε)/(8m+4−ε) and A=12(8m+4−ε)/(159(12m+ε)). Thus B→12 and 
 
 Keep horizontal coordinates in units of 1/X. Above level 2/5 the surviving rectangle spans [0,12]. Below it the surviving rectangle spans [13,17]. The connector [12,13] collapses to a **positive-length segment** on that level. The right extension [17,X] also flattens onto the level. Keep its two banks and its attachment at 17. The source tends to the upper-left convex corner (0,1). The target tends to a smooth floor point with horizontal coordinate (13+8/159)/X. Thus the boundary type combines a narrowing passage, a disappearing appendage and two moving marks. It involves one separating passage. [Compactness induction](../../../../../qclass-closure/bbbb/compactness-induction.md#boundary-data-and-lower-wall-problems)
 
-## Required neighborhood lemma (open)
+## Required neighborhood lemma (proved in d269)
 
 Let b be the two normalized vectors at this limit. There exists η>0 such that every valid marked 8052 configuration at sup-norm distance less than η from b has a legal chord. Include perturbations of every surviving dimension and arbitrary relative rates among the five small coordinates. This statement implies eventual lighting of the recorded frontier. A proof on that sequence alone would establish less.
 
@@ -109,4 +109,4 @@ Completed stage logs record 584 CPU-seconds across discovery, failed solver quer
 
 The ordinary d262 nonlinear oracle timed out on all three placements. The barycentric relaxation certified the two lower placements directly. On the upper placement, adding the products implied by the ratio equalities eliminated the remaining relaxed countermodels. A feasible relaxed model does not establish a dark configuration.
 
-**First open implication.** A whole relative neighborhood of the recorded passage collapse must light its marked pair, even when the closing gaps have independent rates. The rule covers the original sequence eventually and all sufficiently close configurations with noninteger vertical ratio. It leaves simultaneous exact resonances with horizontal periods large relative to the shrinking aperture. Other boundary faces also remain outside this compact certificate. No closure claim for mask 8052.
+**Remaining coverage.** D269 supplies the neighborhood proof for the recorded limit. The adjacent convex-corner target and other faces remain outside that result. [Mechanism audit](mechanism-audit.md)

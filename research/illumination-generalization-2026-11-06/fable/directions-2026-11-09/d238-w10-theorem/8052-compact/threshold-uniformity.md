@@ -1,4 +1,4 @@
-Advances: T10, mask 8052. A uniform first-return neighborhood of the recorded passage collapse. Proof for review.
+Advances: T10, mask 8052. A uniform first-return neighborhood of the recorded passage collapse. [D269 verdict: SOUND](../../d269-review-threshold-uniformity/review.md).
 
 **Claim.** Scale horizontal distances by the width w of the right chamber and vertical distances by its height R. Use the following dimensionless quantities:
 
@@ -14,6 +14,8 @@ Then a ray from S crosses the passage once and reaches T during its first stay i
 
 At the recorded limit (b,c,a,α,t)→(3,1/4,2/159,1/2,0). The strict bounds therefore give a relative neighborhood for all valid configurations approaching this point. The upper bound on t includes the limiting value in the relative physical domain. In physical units the new threshold here is H₀=10⁻¹²R. The chart placement already requires H<min(P−ρ,R−τ). There is no constraint on the relative sizes of the source abscissa, the two endpoint depths, or the two passage row heights.
 
+**Normalized-gap radius.** Take η=10⁻¹³ in the [README sup norm](README.md#the-recorded-frontier). Write U=P−ρ and X=4799·17. At the limit, w=4/X, R=2/5 and U=3/5. Within η, B,C,A each change by at most η, w by 2η, R by 4η and U by 3η. These are sums of consecutive refined gaps. Hence w≥4/X−2η and R>0.39. Each of b,c,a differs from its limit by at most 7η/(4/X−2η)<2·10⁻⁸. Also |U/R−3/2|≤9η/R<24η. Thus |α−1/2|≤(24η+10⁻⁸)/2.9<1/131072. The two passage gaps and the floor offset give h≤2η/R<10⁻¹² and t≤η/R<0.01. All valid inputs in this ball satisfy the stated strict bounds.
+
 ## What fails in the earlier threshold
 
 For a centered launch λ₀ with wλ₀/R=p/q, put D=B+C, G=1+D/B. For q≥2, qw>4B and 0<C≤2B the [previous proof](first-return-winding.md) gives the following sufficient physical threshold. Include P−ρ and R−τ in each minimum. Here Δ is the distance of z−σAλ₀ to (2R/q)ℤ for the selected axial image sign σ, with z=R−τ.
@@ -25,11 +27,11 @@ Take the largest valid threshold if several image choices apply. An irrational c
 
 ## Shared equations
 
-Use downward height from the passage roof. With source image v=h−bα the gate representatives satisfy
+Use downward height from the passage roof. With source image vₛ=h−bα the gate representatives satisfy
 
-    E=v+b s in (0,2h),     F=E+c s−2hi in (−h,h).
+    E=vₛ+b s in (0,2h),     F=E+c s−2hi in (−h,h).
 
-The reflected source image 2h−v permits replacing α by −α. Write D=b+c. Choose a reference slope s₀ and put e=s−s₀, f=h+b(s₀−α)+c s₀, so F=f+De−2hi. At horizontal travel u in the right rectangle, its developed height is us₀+F+ue. The target images occur at u=2J±a and signed height ±(1−t) modulo two. A contact with a side at travel j has height js₀+F+je. Both openings are within distance h of even integers. Odd integer heights are solid floor corners.
+The reflected source image 2h−vₛ permits replacing α by −α. Write D=b+c. Choose a reference slope s₀ and put e=s−s₀, f=h+b(s₀−α)+c s₀, so F=f+De−2hi. At horizontal travel u in the right rectangle, its developed height is us₀+F+ue. The target images occur at u=2J±a and signed height ±(1−t) modulo two. A contact with a side at travel j has height js₀+F+je. Both openings are within distance h of even integers. Odd integer heights are solid floor corners. At either convex-corner truncation, point reflection about the unfolded corner maps the target image at u to another image on the line at 2j−u. The two images fold to the same physical target because the two perpendicular wall reflections compose to that point reflection.
 
 The change from the fixed-data proof is the order of rounding. Once an image class supplies a travel u and signed residual d, impose F+ue=d. Round i nearest to (f+Dd/u)/(2h), and put e=(d−f+2hi)/(D+u). Then
 
@@ -39,21 +41,21 @@ This makes the target exact and clears the right entrance. The remaining checks 
 
 ## Large denominator, with a possibly detuned entrance
 
-Assume s₀=p/q in lowest terms, p odd, q>64b, h<1/(64q) and |b(s₀−α)|≤h/8. Put Q=1/q. Choose a target image Z and axial sign σ so that Z−σa s₀ has nearest signed residue Δ∈[0,Q] modulo 2Q. Negating Z and σ together permits this sign choice. Solve Z−us₀≡Δ modulo two. Since p is invertible modulo q, the eligible u form one progression of step 2q with u=2J+σa.
+Assume s₀=p/q in lowest terms, p odd, q>64b, h<1/(64q) and |b(s₀−α)|≤h/8. Put κ=1/q. Choose a target image Z and axial sign σ so that Z−σa s₀ has nearest signed residue Δ∈[0,κ] modulo 2κ. Negating Z and σ together permits this sign choice. At the tie Δ=κ, choose +κ explicitly: +κ and −κ represent the same residue modulo 2κ. Solve Z−us₀≡Δ modulo two. Since p is invertible modulo q, the eligible u form one progression of step 2q with u=2J+σa.
 
-**Small target residue, Δ≤16h.** The opposite travel and target signs permit residual −Δ. Take the longer of the two representatives u and −u modulo 2q, with the corresponding signed d. Thus q<u<2q, since a is strictly between zero and one. By (1), |e|≤17h/q. Consequently |b(s−α)|<h and the first gate clears. Throughout the rectangle the residual F+je lies between F and d, of magnitude at most 16h. The only side contact centered on an integer is j=q. All other centers are at least Q from any integer. At j=q the center is the floor, since p is odd. If the ray hits that convex corner exactly, its formal continuation retraces the incoming segment. The earlier target at travel 2q−u>0 gives the legal truncated path. There is no earlier mouth hit.
+**Small target residue, Δ≤16h.** The opposite travel and target signs permit residual −Δ. Take the longer of the two representatives u and −u modulo 2q, with the corresponding signed d. Thus q<u<2q, since a is strictly between zero and one. By (1), |e|≤17h/q. Consequently |b(s−α)|<h and the first gate clears. Throughout the rectangle the residual F+je lies between F and d, of magnitude at most 16h. The only side contact centered on an integer is j=q. All other centers are at least κ from any integer. At j=q the center is the floor, since p is odd. If the ray hits that convex corner exactly, its formal continuation retraces the incoming segment. The earlier target at travel 2q−u>0 gives the legal truncated path. There is no earlier mouth hit.
 
-**Large target residue, Δ>16h.** If Δ≤Q−h, keep this travel class and set d=Δ. Otherwise there is one dangerous roof residue j₀ with j₀p≡−1 modulo 2q. In addition to u, the class 2j₀−u with opposite target and axial signs permits residual 2Q−Δ. This follows by negating the endpoint congruence and using 2j₀s₀≡−2Q modulo two. The two distances from the preceding dangerous roof contact add to 2q. Choose the class with distance at least q. Set d to its residual. In both cases 16h<d<Q+h.
+**Large target residue, Δ>16h.** If Δ≤κ−h, keep this travel class and set d=Δ. Otherwise there is one dangerous roof residue j₀ with j₀p≡−1 modulo 2q. In addition to u, the class 2j₀−u with opposite target and axial signs permits residual 2κ−Δ. This follows by negating the endpoint congruence and using 2j₀s₀≡−2κ modulo two. The two distances from the preceding dangerous roof contact add to 2q. Choose the class with distance at least q. Set d to its residual. In both cases 16h<d<κ+h.
 
 Put K=d/h. Choose the first member of that travel progression strictly above 2b(K+1). It lies below q(K−1)/2: the interval length exceeds q(15K−17)/32>2q. Formula (1) now gives
 
     2h/q < e < h/(2b).
 
-Both gates clear. The residual at side contacts increases from F to d. It exceeds h at j≥q. Centers divisible by Q but outside the nearest grid positions to a roof or floor give ordinary wall hits. More explicitly, a center equal to a roof or floor requires q dividing j, where the residual exceeds h and stays below Q+h. Centers at least 2Q from every integer stay more than h away. At centers one step above an integer the residual stays above −h and below Q+h, so no such contact hits a corner or opening (q>64b). At centers one step below an integer, the case d≤Q−h is safe since the residual is strictly below d before the target.
+Both gates clear. The residual at side contacts increases from F to d. It exceeds h at j≥q. Centers divisible by κ but outside the nearest grid positions to a roof or floor give ordinary wall hits. More explicitly, a center equal to a roof or floor requires q dividing j, where the residual exceeds h and stays below κ+h. Centers at least 2κ from every integer stay more than h away. At centers one step above an integer the residual stays above −h and below κ+h, so no such contact hits a corner or opening (q>64b). At centers one step below an integer, the case d≤κ−h is safe since the residual is strictly below d before the target.
 
-In the other case a roof one step above the center is safe because d−(F+je)≥qe>2h at the preceding dangerous residue and at all its predecessors. A floor one step above the center could be hit exactly once, when F+je=Q. This can occur only for d>Q. Its remaining travel satisfies
+In the other case a roof one step above the center is safe because d−(F+je)≥qe>2h at the preceding dangerous residue and at all its predecessors. A floor one step above the center could be hit exactly once, when F+je=κ. This can occur only for d>κ. Its remaining travel satisfies
 
-    (u−j)/u = (d−Q)/(d−F) < h/(Q−h) < 1/2.
+    (u−j)/u = (d−κ)/(d−F) < h/(κ−h) < 1/2.
 
 The formal continuation at this convex corner retraces to a target already reached at positive travel 2j−u. Truncate there. This covers the exact grid boundaries as well as arbitrarily close offsets.
 
@@ -80,3 +82,5 @@ Its denominator is greater than 64b and at most 2N≤1/(128h). Since b<4, the la
 This covers every relative ordering, including different scales, of the five vanishing refined gaps at the specified limit. The finite split uses the entrance approximation and the target residue. No split by a geometric rate is necessary. The proof is independent of the relative thicknesses of the two rows making up the passage.
 
 This neighborhood and [K(12)](README.md) do not exhaust the 8052 parameter space. For instance, a mark can approach an outer wall with H/R bounded away from zero. Such configurations leave K(12) and stay outside this neighborhood. Other arguments may cover parts of that complement. A coverage proof for every remaining face and the intervening interior, or an explicit cover by already proved regions, is still needed for mask closure.
+
+**Post-review edit.** Added the normalized-gap radius and the point-reflection explanation, renamed the source image and grid spacing, and specified the residue tie. D269 reviewed snapshot `bce918abbed0`.
