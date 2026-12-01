@@ -2027,6 +2027,9 @@ For every realizable orthogonal turn word, at Lebesgue-almost every wall-length 
 ### Pointed chart map closes d132 gap 2 (d267, SOUND WITH GAPS, 2026-11-30)
 [bbbb/l1-pointed-chart-map.md](../../../../qclass-closure/bbbb/l1-pointed-chart-map.md) constructs the classifying map d132 gap 2 needs, for axial rooms, on every weak-order cell; Schwarz-Christoffel periods are definable in R_an,exp (same structure as d132). Low gaps only (wording, citations, d134 coarse-space identification). Finite-flat theorem now rests on: d134 gap 1 (revision of marked-algebraicity.md, under review in d268) and the marked EMM remark of Lelievre-Monteil-Weiss. 45-degree version stays conditional. Review: [d267](../d267-review-pointed-chart/review.md).
 
+### Marked-algebraicity revision closes d134 gap 1 (d268, SOUND WITH GAPS, 2026-11-30)
+The revised [bbbb/marked-algebraicity.md](../../../../qclass-closure/bbbb/marked-algebraicity.md) (snapshot sha1 e03cd5d6) builds the cube-root torsor as a finite etale cover, descends it to coarse spaces, and closes d134 gap 1. d134 gaps 2, 5, 6, 7 closed; 3 and 4 mostly closed (missing Filip p. 4 citation). Low gaps only: citations for level charts and coarse-space existence, SGA 1 XII cited from memory. For axial rooms the finite-flat theorem now rests only on marked EMM, which has no published proof; Eskin-Mirzakhani (arXiv 1302.3320) Section 1.1 asserts the marked case for orbit closures, and Lelievre-Monteil-Weiss assert the finite-union case. d266 claim (B) holds as stated under that input. Bounded denominators also rely on d80 and Apisa-Wright theorems checked from memory in d89. 45-degree version stays conditional. Existence only. Review: [d268](../d268-review-markalg-rev/review.md).
+
 ### Open core
 
 - **Open lemma.** In a room with r ≤ 8 and d ≥ 2n/3, one of the
