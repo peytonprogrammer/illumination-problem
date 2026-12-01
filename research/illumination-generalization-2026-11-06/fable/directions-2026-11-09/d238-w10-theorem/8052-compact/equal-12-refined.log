@@ -1,0 +1,30 @@
+iteration 0 sat witnesses 2
+add return-1-2 (('S', -1), ('H', -1), ('D', 0), (0, 0), (0, 0))
+iteration 1 sat witnesses 3
+add h (('S', 0), ('H', 0), ('D', 0))
+iteration 2 sat witnesses 4
+add return-1-2 (('S', -1), ('H', -1), ('R', 0), (0, 0), (0, 0))
+iteration 3 sat witnesses 5
+add h (('S', -1), ('H', 0), ('D', 0))
+iteration 4 sat witnesses 6
+add h (('S', 0), ('H', -1), ('D', 0))
+iteration 5 sat witnesses 7
+add v (('S', 0), ('H', 0), ('D', 2))
+iteration 6 sat witnesses 8
+add v (('S', 0), ('H', 0), ('R', 3))
+iteration 7 sat witnesses 9
+add return-1-2 (('S', 0), ('H', -1), ('D', 0), (0, 0), (0, 0))
+iteration 8 sat witnesses 10
+add v (('S', 0), ('H', -1), ('D', 0))
+iteration 9 sat witnesses 11
+add v (('S', 0), ('H', -1), ('R', 0))
+iteration 10 sat witnesses 12
+add h (('S', -1), ('H', -1), ('D', 0))
+iteration 11 sat witnesses 13
+add v (('S', 0), ('H', 0), ('D', 8))
+iteration 12 sat witnesses 14
+add return-1-1 (('S', -1), ('H', -1), ('D', 0), (0, 0))
+iteration 13 sat witnesses 15
+add v (('S', 0), ('H', 0), ('D', 5))
+iteration 14 unknown witnesses 16
+timeout cpu_s 30.46

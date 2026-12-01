@@ -1,0 +1,33 @@
+0 sat
+add return-1-2 (('S', 0), ('H', 0), ('D', 0), (0, 0), (0, 0))
+1 sat
+add v (('S', 0), ('H', 0), ('D', 2))
+2 sat
+add return-1-2 (('S', 0), ('H', -1), ('D', 0), (0, 0), (0, 0))
+3 sat
+add v (('S', 0), ('H', 0), ('R', 3))
+4 sat
+add return-1-1 (('S', -1), ('H', -1), ('D', 0), (0, 0))
+5 sat
+add v (('S', 0), ('H', 0), ('D', 5))
+6 sat
+add v (('S', 0), ('H', 0), ('D', 8))
+7 sat
+add return-1-1 (('S', 1), ('H', 0), ('R', 1), (0, 1))
+8 sat
+add v (('S', 0), ('H', 0), ('D', 3))
+9 sat
+add v (('S', 0), ('H', -1), ('D', 0))
+10 sat
+add h (('S', 0), ('H', -1), ('D', 0))
+11 sat
+add h (('S', 0), ('H', 0), ('D', 0))
+12 sat
+add v (('S', 0), ('H', -1), ('R', 0))
+13 sat
+add return-1-1 (('S', 0), ('H', 0), ('R', 0), (0, 0))
+14 sat
+add h (('S', -1), ('H', -1), ('D', 0))
+15 unsat
+dual replay ('unsat', 'unsat')
+unsat cpu_s 2.83

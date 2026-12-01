@@ -1,0 +1,9 @@
+0 sat
+add h (('S', 0), ('H', -1), ('D', 0))
+1 sat
+add return-1-2 (('S', 0), ('H', 0), ('D', 0), (0, 0), (0, 0))
+2 sat
+add v (('S', 0), ('H', 0), ('D', 2))
+3 unsat
+dual replay ('unsat', 'unsat')
+unsat cpu_s 0.05

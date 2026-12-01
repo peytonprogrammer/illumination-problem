@@ -1,0 +1,46 @@
+0 sat
+add return-4-1 (('H', 0), ('S', 1), ('D', 0), (0, 0))
+1 sat
+add return-4-1 (('H', 0), ('S', 1), ('R', 1), (0, 0))
+2 sat
+add v (('S', 1), ('S', 0), ('H', 0), ('D', 1))
+3 sat
+add v (('S', 0), ('S', 0), ('H', 0), ('D', 0))
+4 sat
+add h (('S', 0), ('H', -1), ('D', 0))
+5 sat
+add h (('S', 1), ('H', 0), ('R', 1))
+6 sat
+add vertical-return-5-1 (('S', 0), ('S', 0), ('H', -1), ('D', -1), (0, -1))
+7 sat
+add return-4-2 (('H', 0), ('S', 1), ('R', 2), (0, 1), (0, 2))
+8 sat
+add return-4-2 (('H', 0), ('S', 1), ('D', 1), (0, 1), (0, 2))
+9 sat
+add h (('S', 0), ('H', -1), ('R', 0))
+10 sat
+add h (('S', 0), ('H', -2), ('R', 0))
+11 sat
+add vertical-return-1-1 (('H', 0), ('S', 1), ('S', 0), ('R', 5), (0, 6))
+12 sat
+add vertical-return-1-1 (('H', 0), ('S', 1), ('S', 0), ('D', 5), (0, 7))
+13 sat
+add vertical-return-1-1 (('H', 0), ('S', 1), ('S', 0), ('R', 6), (0, 8))
+14 sat
+add return-4-2 (('H', 0), ('S', 1), ('D', 0), (0, 0), (0, 0))
+15 sat
+add vertical-return-1-1 (('H', 0), ('S', 1), ('S', 0), ('R', 3), (0, 3))
+16 sat
+add vertical-return-1-1 (('H', 0), ('S', 1), ('S', 0), ('R', 4), (0, 5))
+17 sat
+add return-4-2 (('H', 0), ('S', 1), ('R', 1), (0, 0), (0, 0))
+18 sat
+add return-4-1 (('H', 0), ('S', 2), ('D', 0), (0, 0))
+19 sat
+add return-4-1 (('H', 0), ('S', 2), ('R', 1), (0, 0))
+20 sat
+add h (('S', 0), ('H', -3), ('D', 0))
+21 sat
+add h (('S', 0), ('H', -3), ('R', 0))
+22 unknown (TIMEOUT)
+unknown (TIMEOUT) cpu_s 51.69

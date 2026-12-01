@@ -221,6 +221,121 @@ class Axis:
         return out
 
 
+class TerminalReturn:
+    """Axial sweep followed by exactly n side reflections inside the target strip.
+
+    Provide the room in either endpoint order. Normal-axis travel stays increasing
+    in the unfolding. Each side reflection must land inside a maximal solid wall.
+    """
+
+    def __init__(self, room, n, which='h'):
+        if which not in ('h','v'):
+            raise ValueError("expected a horizontal or vertical sweep")
+        if which == 'h':
+            normal, transverse, cells = room.xs, room.ys, room.cells
+            src, tgt = room.S[0], room.T[0]
+        else:
+            normal, transverse = room.ys, room.xs
+            cells = {(y,x) for x,y in room.cells}
+            src, tgt = room.S[1], room.T[1]
+        if n < 1 or src == tgt:
+            raise ValueError("need different axial levels and at least one side contact")
+        self.n = n
+        prefix = 'return' if which == 'h' else 'vertical-return'
+        self.name = f"{prefix}-{src}-{n}"
+        self.axis = room.axis(which)
+        if len(self.axis.strips) < 2:
+            raise ValueError("need an entrance to the terminal strip")
+        lo, hi, _, _, entry_to_target = self.axis.strips[-1]
+        direction = 1 if tgt > src else -1
+        col = tgt - (direction == 1)
+        terminal_rows = set(range(lo, hi))
+
+        def same_column(c):
+            return {r for cc, r in cells if cc == c} == terminal_rows
+
+        left, right = col, col + 1
+        while same_column(left - 1):
+            left -= 1
+        while same_column(right):
+            right += 1
+        if not left < tgt < right:
+            raise ValueError("terminal mark must be axially inside the destination strip")
+        width = lin(*normal[left:right])
+        self.entry = self.axis.Tg[-1]
+        self.width = width
+        extra = psc(width, 2 * ((n + 1) // 2))
+        if n % 2:
+            extra = padd(extra, psc(entry_to_target, -2))
+        self.axis.D = self.D = padd(self.axis.D, extra)
+
+        def solid_intervals(neighbor):
+            intervals = []
+            r = lo
+            while r < hi:
+                if (neighbor, r) in cells:
+                    r += 1
+                    continue
+                start = r
+                while r < hi and (neighbor, r) not in cells:
+                    r += 1
+                intervals.append((lin(*transverse[lo:start]), lin(*transverse[lo:r])))
+            return intervals
+
+        sides = (right, left - 1) if direction == 1 else (left - 1, right)
+        self.walls = [solid_intervals(side) for side in sides]
+        self.height = self.axis.width(-1)
+
+    def _frame(self, base):
+        alpha, beta = 1, {}
+        for j, (kind, m) in enumerate(base[:-1]):
+            _, _, alpha, beta = self.axis.gate_window(j, kind, m, beta, alpha)
+        return alpha, beta
+
+    def _window(self, i, index, tile):
+        a, b = self.walls[i % 2][index]
+        if tile % 2:
+            offset = psc(self.height, tile + 1)
+            return padd(offset, psc(b, -1)), padd(offset, psc(a, -1))
+        offset = psc(self.height, tile)
+        return padd(offset, a), padd(offset, b)
+
+    def build(self, wit):
+        base, contacts = wit[:-self.n], wit[-self.n:]
+        N, margins, frames = self.axis.build(base)
+        alpha, beta = self._frame(base)
+        initial = pmul(padd(psc(self.axis.u0, alpha), beta), self.D)
+        for i, (index, tile) in enumerate(contacts):
+            travel = padd(self.entry, psc(self.width, i + 1))
+            pos = padd(initial, psc(pmul(N, travel), alpha))
+            lo, hi = self._window(i, index, tile)
+            margins.extend((padd(pos, psc(pmul(lo, self.D), -1)),
+                            padd(pmul(hi, self.D), psc(pos, -1))))
+        return N, margins, frames
+
+    def hits(self, val, K):
+        ev = lambda p: peval(p, val)
+        H, D, entry, W = map(ev, (self.height, self.D, self.entry, self.width))
+        for base, N in self.axis.hits(val, K):
+            alpha, beta = self._frame(base)
+            initial = alpha * ev(self.axis.u0) + ev(beta)
+            contacts = []
+            for i in range(self.n):
+                pos = initial + alpha * (entry + (i + 1) * W) * N / D
+                tile = math.floor(pos / H)
+                ordinate = pos - tile * H
+                if tile % 2:
+                    ordinate = H - ordinate
+                for j, (a, b) in enumerate(self.walls[i % 2]):
+                    if ev(a) < ordinate < ev(b):
+                        contacts.append((j, tile))
+                        break
+                else:
+                    break
+            if len(contacts) == self.n:
+                yield base + tuple(contacts), N
+
+
 # ---------- solver glue ----------
 
 def z3expr(p, zv):
