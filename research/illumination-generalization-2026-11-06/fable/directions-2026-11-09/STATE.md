@@ -667,3 +667,6 @@ Cover table: about 4,000 face labels per placement; d269 covers one small box. F
 
 ## 2026-11-30 18:56 HST: first degeneration step reviewed (d270)
 Two perpendicular pinching passages hide no dark pair (non-effective, marked EMM). First reviewed degeneration step of the compactness induction. Transfer needs passage band isolation. Estimates: T10 20%; W <= 20 3 to 5% -> 4 to 6%.
+
+## 2026-11-30 19:46 HST: 8052 open core is room degeneration
+d271 SOUND WITH GAPS: marks near the boundary of an intact <=10-wall room are lit (non-effective, marked EMM). On 8052 it covers 173 of 9,891 labels; 9,702 labels degenerate the room and stay open. Estimates: T10 20%; W <= 20 4 to 6%.

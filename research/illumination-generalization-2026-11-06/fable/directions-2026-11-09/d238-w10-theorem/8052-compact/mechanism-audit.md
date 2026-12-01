@@ -57,3 +57,16 @@ Consequently an image near the corner can require a small-residual argument or a
 - **Other faces and placements.** D269 supplies no general result for them. Retain the applicable cover-table tests and the seven incidence tags.
 
 [D270 (SOUND WITH GAPS)](../../d270-review-two-passage/review.md) gives a non-effective two-passage result conditional on marked EMM. The H tag on 8052 still lacks a general lemma. The proposed generalization requires comparing the pinching passage's parallel class with cylinders outside its band at the seed. The [four-check audit](pinch-check.md) finds a shrinking outside run at every 8052 H face. It leaves band isolation unresolved for constant algebraic ratios.
+
+## D271 scope count, 2026-11-30
+
+| Placement | Intact M | M with room degeneration | Intact G alone | Interior, no tag | Non-M with room degeneration |
+|---|---:|---:|---:|---:|---:|
+| Above shoulder | 77 | 3,840 | 3 | 1 | 48 |
+| At shoulder | 25 | 1,904 | 1 | 1 | 22 |
+| Below shoulder | 71 | 3,778 | 9 | 1 | 110 |
+| **Total** | **173** | **9,522** | **13** | **3** | **180** |
+
+Intact means every original wall gap stays positive. Counts precede gluing placements. Each free mark coordinate can stay strictly between its wall levels or meet either endpoint. That gives 81, 27 and 81 intact labels respectively. To avoid M, T has two choices: keep its abscissa interior and stay above the floor, possibly reaching y₁. S has two choices above the shoulder, one at it and five below. Below, S can reach x₁ in the interior at either y₂ or a level strictly between y₂ and y₃. This gives 4, 2 and 10 intact non-M labels. Each placement includes one untagged interior.
+
+Under marked EMM, [d271](../../../../../qclass-closure/bbbb/mark-boundary.md) would cover all 173 intact M labels locally if its proof passes review. Among room degenerations, [d269](threshold-uniformity.md) covers its five-gap neighborhood, the [left-wall rule](cover-table.md) covers the region 8PRx_S < BH², and the [pinch audit](pinch-check.md) adds zero whole H labels.
