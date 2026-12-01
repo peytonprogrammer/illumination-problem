@@ -1,0 +1,11 @@
+n=36 a=1/36 b=1/1296 slope=3888 status=HIT
+  reflections=143857 claimed=143857 match=True
+  by region: {'square1': 1944, 'P': 139968, 'square2': 1944, 'Q': 1}; expected square1=1944 P=139968 square2=1944 Q=1 square3=0
+  crossing P-left x=2 at 1 (lip clearance 1/72, half-width a/2)
+  crossing P-right x=3 at 1 (lip clearance 1/72, half-width a/2)
+  crossing Q-bottom y=2 at 15553/3888 (lip clearance 1/7776, half-width b/2)
+  crossing Q-top y=3 at 15553/3888 (lip clearance 1/7776, half-width b/2)
+  Q reflection points: [(Fraction(10369, 2592), Fraction(5, 2))]; expected (4+3w/2, 5/2) = (Fraction(10369, 2592), Fraction(5, 2))
+  ALL CLAIMS OK: True
+SUMMARY {36: True}
+timeout 120 python3 replay_center_path.py 36  7.05s user 0.04s system 99% cpu 7.127 total

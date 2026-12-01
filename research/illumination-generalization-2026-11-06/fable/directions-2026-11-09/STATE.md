@@ -664,3 +664,6 @@ d268 SOUND WITH GAPS: the marked-algebraicity revision closes d134 gap 1. With d
 
 ## 2026-11-30 18:53 HST: 8052 boundary is thousands of faces
 Cover table: about 4,000 face labels per placement; d269 covers one small box. Face-by-face route stopped; mechanism classification next. Estimates: T10 20%; W <= 20 3 to 5%.
+
+## 2026-11-30 18:56 HST: first degeneration step reviewed (d270)
+Two perpendicular pinching passages hide no dark pair (non-effective, marked EMM). First reviewed degeneration step of the compactness induction. Transfer needs passage band isolation. Estimates: T10 20%; W <= 20 3 to 5% -> 4 to 6%.
