@@ -2,7 +2,7 @@ Advances: T10, stacked hall LLLLLLRLRR. The word remains open.
 
 ## Decision
 
-Stop at the thin-passage boundary. Mask 6623 admits integral placements where neither axis has a one-pass witness, even with arbitrary side winding. The proof uses the two terminal signed rows and allows contacts at both gate endpoints. This rules out applying the d262 one-pass generator to the whole word. It leaves lighting by a path reversing both velocity components open.
+Stop at the thin-passage boundary. Mask 6623 admits integral placements where neither axis has a one-pass witness, even with arbitrary side winding. The proof uses the two terminal signed rows and allows contacts at both gate endpoints. This rules out applying the d262 one-pass generator to the whole word. A subsequent [floor-return certificate](mask6623-floor-return.md) lights this family for every m and all its interior lattice pairs. General mask dimensions remain open.
 
 ## Priority from the existing ledgers
 
