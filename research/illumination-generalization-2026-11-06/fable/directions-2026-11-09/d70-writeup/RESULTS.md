@@ -2024,6 +2024,9 @@ If a strictly simple orthogonal room with real gaps has a dark pair and its wall
 ### Generic lighting for every turn word (d18 Theorem B, independently checked in d266, 2026-11-30)
 For every realizable orthogonal turn word, at Lebesgue-almost every wall-length choice (lengths independent over the real algebraic numbers), every pair of interior points is lit. Proof: Wright field of definition, X_min = X, Apisa-Wright Theorems 1.4 and 3.6. First stated in [d18](../d18-incommensurable/exploration.md) (unreviewed until now); restated in [bbbb/projected-dark-interior.md](../../../../qclass-closure/bbbb/projected-dark-interior.md). The stronger claim (dark rooms lie on finitely many proper affine subspaces per chart) is CONDITIONAL on the finite-flat theorem, whose input l1-pointed-chart-map.md is unreviewed. Review: [d266](../d266-review-lemma-d/review.md).
 
+### Pointed chart map closes d132 gap 2 (d267, SOUND WITH GAPS, 2026-11-30)
+[bbbb/l1-pointed-chart-map.md](../../../../qclass-closure/bbbb/l1-pointed-chart-map.md) constructs the classifying map d132 gap 2 needs, for axial rooms, on every weak-order cell; Schwarz-Christoffel periods are definable in R_an,exp (same structure as d132). Low gaps only (wording, citations, d134 coarse-space identification). Finite-flat theorem now rests on: d134 gap 1 (revision of marked-algebraicity.md, under review in d268) and the marked EMM remark of Lelievre-Monteil-Weiss. 45-degree version stays conditional. Review: [d267](../d267-review-pointed-chart/review.md).
+
 ### Open core
 
 - **Open lemma.** In a room with r ≤ 8 and d ≥ 2n/3, one of the
