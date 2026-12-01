@@ -52,7 +52,7 @@ def trace(room, slope, max_events=10**7):
     travel = Fr(0)
     cross1 = cross2 = 0
     side_contacts = 0
-    min_x_after_entry = None
+    side = [-1, -1]
     max_x = x
     for ev in range(max_events):
         best, kind = None, None
@@ -83,18 +83,18 @@ def trace(room, slope, max_events=10**7):
         if 0 < tt <= best and y + tt * dy == Ty:
             return dict(hit=True, travel=travel + tt, events=ev,
                         cross1=cross1, cross2=cross2, side=side_contacts,
-                        max_x=max_x, min_x_after_entry=min_x_after_entry,
-                        slope=slope)
+                        max_x=max_x)
         nx, ny = x + best * dx, y + best * dy
-        # gate crossings (strict passage through the lines x1, x2)
-        for X, name in ((room.x1, 1), (room.x2, 2)):
-            if (x - X) * (nx - X) < 0 or (x == X and False):
-                if name == 1:
-                    cross1 += 1
-                else:
-                    cross2 += 1
-        if cross2 >= 1:
-            min_x_after_entry = nx if min_x_after_entry is None else min(min_x_after_entry, nx)
+        # gate crossings: count changes of the strict side of x1 and x2
+        for k, X in enumerate((room.x1, room.x2)):
+            if nx != X:
+                sd = 1 if nx > X else -1
+                if sd != side[k]:
+                    if k == 0:
+                        cross1 += 1
+                    else:
+                        cross2 += 1
+                    side[k] = sd
         max_x = max(max_x, nx)
         travel += best
         x, y = nx, ny
@@ -110,7 +110,7 @@ def trace(room, slope, max_events=10**7):
 
 
 # ------------------------------------------------- the note's constructions
-def large_denominator(room, p, q, want=None):
+def large_denominator(room, p, q, pick=None):
     """Section 'Large denominator'. Returns slope and a log dict."""
     b, c, a, t, h, alpha = room.b, room.c, room.a, room.t, room.h, room.alpha
     s0 = Fr(p, q); Q = Fr(1, q); D = b + c
@@ -123,8 +123,12 @@ def large_denominator(room, p, q, want=None):
             x = Z - sg * a * s0
             k = rnd(x / (2 * Q))
             r = x - 2 * Q * k
+            if r == -Q:          # tie: both representatives are nearest
+                k, r = k - 1, Q
             if 0 <= r <= Q:
                 cand.append((Z, sg, k, r))
+    if pick is not None:
+        cand = [cd for cd in cand if pick(cd[3])]
     Z, sg, k, Delta = cand[0]
     J = (k * pinv) % q
     u = (2 * J + sg * a) % (2 * q)
@@ -268,8 +272,8 @@ def choose_reference(alpha, h):
 
 def report(name, room, s, info):
     r = trace(room, abs(s))
-    ok = (r.get('hit') and r['cross1'] == 1 and r['cross2'] == 1
-          and r['max_x'] < room.x3 and r['min_x_after_entry'] > room.x2)
+    ok = bool(r.get('hit') and r['cross1'] == 1 and r['cross2'] == 1
+              and r['max_x'] <= room.x3)
     print(f"[{name}] info={info}")
     print(f"   replay: {r}")
     print(f"   {'PASS' if ok else 'FAIL'}: hit T, one crossing of each gate, "

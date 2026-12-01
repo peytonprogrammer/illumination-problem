@@ -1,0 +1,29 @@
+OK   limit (3,1/4,2/159,1/2,0) inside box
+OK   17/64 + 1/8 < 1
+OK   15K-17 > 64 at K=16
+OK   16(K-1)-(K+1) = 15K-17
+OK   Q - h > 16h needs Q > 17h; have Q > 64h
+OK   first gate in large branch: 1/8 + 1/2 < 1
+OK   (u-j)/u < h/(Q-h) < 1/2 with Q > 64h
+OK   1/(2b) > 5/32 for b < 3.1
+OK   4/b >= 5/4 for b < 3.1
+OK   1 <= D/b <= 6/5 (range 1.0645..1.1034)
+OK   -2 + 9/4 - (6/5)/8 == 1/10
+OK   slope D/b+4/b < 3 (max 2.5793)
+OK   3/64 < min(5/32, 1/10, 1/4)
+OK   1/200 < d < 1/8 (d in (0.005,0.02))
+OK   e_c + h/b < 257h
+OK   |f1| <= 1 + (b+c)*257 < 1100 (units of h)
+OK   travel window length d/(512*257^2 h) > 8 (= 147.9)
+OK   128 b 257^2 <= 512*257^2 for b < 4
+     worst-case half-period step needs h < 1.848e-11
+OK   N >= 1/(512h)
+OK   1/(2N) <= 256h
+OK   q > 32768 from 1/(4q) < 1/131072
+OK   1024/32768 == 1/32
+OK   2N <= 1/(128h)
+OK   64 b < 32768
+OK   b/32 < 1/8 so |b(s0-alpha)| <= h/8
+OK   frontier at m=5e11 is in the box (h=1.00e-12)
+OK   frontier at m=4e11 is NOT in the box (h >= 1e-12)
+ALL OK

@@ -51,7 +51,7 @@ There is also a sequential check on that continuation. Stretch Q alone at L=1 to
 
 ## Choose lengths that light the pair
 
-For any fixed positive widths and rectangular chamber sizes there exist passage lengths, as large as needed, that light the marks under that transport rule. This optical step requires no arithmetic condition on the marks or widths.
+For any fixed positive widths and rectangular chamber sizes there exist passage lengths, as large as needed, that light the marks under that transport rule. This optical step requires no arithmetic condition on the marks or widths. The earlier large-length theorem covers outer-chamber marks in general sealed chambers. [Perpendicular bridges](perpendicular-bridges.md)
 
 First put S and T in the outer chambers. Choose a straight segment in the middle chamber from the interior of its left opening to the interior of its roof opening. These segments give an open interval of finite positive slopes. Choose a slope s there whose unfolded line has irrational slope relative to each outer rectangle's side ratio. Exclude also the countably many slopes from either mark to an unfolded corner or aperture endpoint. In either outer rectangle the unfolded flow is dense on the doubled rectangle torus. More explicitly the successive contacts with the desired side are an irrational rotation in the transverse coordinate. The forward ray from S and the backward ray from T therefore each have a first strict mouth hit after finitely many smooth reflections. Each outer chamber has only one opening.
 
@@ -92,3 +92,5 @@ Along the segment the widths are ta₁ and tb₁. Their ratios to 2 and 5 are si
 - [ ] State which boundary configurations and mark placements pass. Any unverified item leaves that case open.
 
 This test states sufficient conditions. A passage can consist of several complete classes. Distinct directions exclude a shared class between the two passages but leave the same-direction outsiders to check. The checklist makes no determination for mask 8052.
+
+**2026-11-30 d270 scope correction.** D270 confirms the named square model, conditional on marked EMM. In a general room, another run can occupy the same longitudinal strip. Check the actual marked cylinder classes and physical stretch family before using the transfer. The optical argument also needs clearance at other openings. [D270 review](../../illumination-generalization-2026-11-06/fable/directions-2026-11-09/d270-review-two-passage/review.md) · [General pinch test](general-pinch.md)

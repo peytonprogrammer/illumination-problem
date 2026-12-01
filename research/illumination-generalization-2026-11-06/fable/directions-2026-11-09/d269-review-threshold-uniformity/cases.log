@@ -1,0 +1,42 @@
+[T1 large-den, Delta=0] info={'branch': 'small', 'Delta_over_Q': Fraction(0, 1), 'd_over_h': Fraction(0, 1), 'u': Fraction(33279, 80), 'e_q_over_h': Fraction(15375, 33539), 'F_over_h': Fraction(-102332925, 113227664), 'E_over_h': Fraction(106888935, 113227664), 'i': 1245, 'Z': Fraction(-3349, 3376), 'sg': -1}
+   replay: {'hit': True, 'travel': Fraction(33539, 80), 'events': 3112, 'cross1': 1, 'cross2': 1, 'side': 415, 'max_x': Fraction(123, 28)}
+   PASS: hit T, one crossing of each gate, no extension entry, no return to passage
+   control (slope + 1e-9): {'hit': False, 'timeout': True}
+[T2 large-den, corner at j=q] info={'branch': 'small', 'Delta_over_Q': Fraction(0, 1), 'd_over_h': Fraction(0, 1), 'u': Fraction(33279, 80), 'e_q_over_h': Fraction(0, 1), 'F_over_h': Fraction(0, 1), 'E_over_h': Fraction(1, 1), 'i': 1245, 'Z': Fraction(-3349, 3376), 'sg': -1}
+   replay: {'hit': True, 'travel': Fraction(19451429, 2100000), 'events': 2498, 'cross1': 1, 'cross2': 1, 'side': 6, 'max_x': Fraction(9225179, 2100000)}
+   PASS: hit T, one crossing of each gate, no extension entry, no return to passage
+   same ray with T moved away (expect a corner hit): {'hit': False, 'corner': (Fraction(9225179, 2100000), Fraction(0, 1)), 'travel': Fraction(449925179, 2100000), 'events': 2804, 'cross1': 1, 'cross2': 1}
+[T3 large-den, Delta=Q/2] info={'branch': 'large-keep', 'Delta_over_Q': Fraction(1, 2), 'd_over_h': Fraction(10000, 211), 'u': Fraction(34241, 80), 'e_q_over_h': Fraction(815375, 34501), 'F_over_h': Fraction(-63691075, 116475376), 'E_over_h': Fraction(148333665, 116475376), 'i': 1245, 'Z': Fraction(3357, 3376), 'sg': 1}
+   replay: {'hit': True, 'travel': Fraction(34501, 80), 'events': 3130, 'cross1': 1, 'cross2': 1, 'side': 428, 'max_x': Fraction(123, 28)}
+   PASS: hit T, one crossing of each gate, no extension entry, no return to passage
+[T4 large-den, Delta=Q] info={'branch': 'large-boundary-keep', 'Delta_over_Q': Fraction(1, 1), 'd_over_h': Fraction(20000, 211), 'u': Fraction(68001, 80), 'e_q_over_h': Fraction(1615375, 68261), 'F_over_h': Fraction(-125903075, 230449136), 'E_over_h': Fraction(293584065, 230449136), 'i': 1245, 'Z': Fraction(3365, 3376), 'sg': 1}
+   replay: {'hit': True, 'travel': Fraction(68261, 80), 'events': 3762, 'cross1': 1, 'cross2': 1, 'side': 850, 'max_x': Fraction(123, 28)}
+   PASS: hit T, one crossing of each gate, no extension entry, no return to passage
+[T5 large-den, switch, floor corner above centre] info={'branch': 'large-boundary-switch', 'Delta_over_Q': Fraction(5401553971, 5414400000), 'd_over_h': Fraction(5427246029, 57121920), 'u': Fraction(67841, 80), 'e_q_over_h': Fraction(79789, 3384), 'F_over_h': Fraction(1, 4), 'E_over_h': Fraction(317797, 238008), 'i': 1245, 'Z': Fraction(8079839, 5414400000), 'sg': 1}
+   replay: {'hit': True, 'travel': Fraction(481670135612851, 568518383120), 'events': 3752, 'cross1': 1, 'cross2': 1, 'side': 843, 'max_x': Fraction(218527928006, 49745358523)}
+   PASS: hit T, one crossing of each gate, no extension entry, no return to passage
+   design: F=h/4? True  residual at j hits Q? True  j = 846  u = 67841/80  target at 2j-u = 67519/80
+   same ray with T moved away (expect floor corner at travel j): {'hit': False, 'corner': (Fraction(168782569483, 49745358523), Fraction(0, 1)), 'travel': Fraction(6035178485736, 7106479789), 'events': 3755, 'cross1': 1, 'cross2': 1}
+[T6 half, alpha>1/2] info={'case': 'no seam', 'seam': [], 'u': Fraction(2076959, 80), 'd': Fraction(9, 800), 'F_over_h': Fraction(2249533, 20772190), 'v': 0.9999650012829654, 'sgn': 1, 'i': 62501}
+   replay: {'hit': True, 'travel': Fraction(2077219, 80), 'events': 163944, 'cross1': 1, 'cross2': 1, 'side': 25961, 'max_x': Fraction(123, 28)}
+   PASS: hit T, one crossing of each gate, no extension entry, no return to passage
+[T7 half, alpha<1/2 (reflected image)] info={'case': 'no seam', 'seam': [], 'u': Fraction(1890081, 80), 'd': Fraction(9, 800), 'F_over_h': Fraction(1574190, 13232387), 'v': 0.9999236721235556, 'sgn': -1, 'i': -62499}
+   replay: {'hit': True, 'travel': Fraction(1890341, 80), 'events': 160438, 'cross1': 1, 'cross2': 1, 'side': 23626, 'max_x': Fraction(123, 28)}
+   PASS: hit T, one crossing of each gate, no extension entry, no return to passage
+[T8 half, alpha=1/2] info={'case': 'no seam', 'seam': [], 'u': Fraction(2699999, 80), 'd': Fraction(9, 800), 'F_over_h': Fraction(225001, 2700259), 'v': 0.9999929636379326, 'sgn': 1, 'i': 62501}
+   replay: {'hit': True, 'travel': Fraction(2700259, 80), 'events': 175626, 'cross1': 1, 'cross2': 1, 'side': 33749, 'max_x': Fraction(123, 28)}
+   PASS: hit T, one crossing of each gate, no extension entry, no return to passage
+[T9 half, seam at 1/2] info={'case': 'seam>=1/8', 'seam': [Fraction(1, 2)], 'u': Fraction(5399839, 80), 'd': Fraction(9, 800), 'F_over_h': Fraction(16199784024839, 16200302399839), 'v': 0.4999704635044649, 'sgn': 1, 'i': 62500}
+   replay: {'hit': True, 'travel': Fraction(16200302399839, 240000080), 'events': 226246, 'cross1': 1, 'cross2': 1, 'side': 67497, 'max_x': Fraction(92250008, 21000007)}
+   PASS: hit T, one crossing of each gate, no extension entry, no return to passage
+[T10 half, seam at 1/32] info={'case': 'seam<1/8', 'seam': [Fraction(1, 32)], 'u': Fraction(2699999, 80), 'd': Fraction(9, 800), 'F_over_h': Fraction(6412546925001, 129612434699999), 'v': 0.9999959726104968, 'sgn': 1, 'i': 62501}
+   replay: {'hit': True, 'travel': Fraction(129612434699999, 3840000080), 'events': 175626, 'cross1': 1, 'cross2': 1, 'side': 33749, 'max_x': Fraction(210857144, 48000001)}
+   PASS: hit T, one crossing of each gate, no extension entry, no return to passage
+[ref] alpha-1/2=1.000e-06 -> large, q=2000006, N=39062500000 branch=large-keep u=4.001e+06
+[ref] alpha-1/2=-1.000e-06 -> large(adjusted), q=39062578123, N=39062500000 branch=large-keep u=7.793e+10
+[ref] alpha-1/2=1.000e-11 -> half, q=2, N=39062500000 case=seam>=1/8 u=1.122e+09
+[ref] alpha-1/2=1.414e-06 -> large, q=15170622437, N=39062500000 branch=large-keep u=1.683e+10
+[ref] alpha-1/2=-6.676e-06 -> large, q=1048576, N=39062500000 branch=large-keep u=3.805e+07
+summary: {'T1 large-den, Delta=0': True, 'T1 control misses': True, 'T2 large-den, corner at j=q': True, 'T2 uncut ray hits floor corner': True, 'T3 large-den, Delta=Q/2': True, 'T4 large-den, Delta=Q': True, 'T5 large-den, switch, floor corner above centre': True, 'T5 uncut ray hits floor corner': True, 'T5 design reproduced': True, 'T6 half, alpha>1/2': True, 'T7 half, alpha<1/2 (reflected image)': True, 'T8 half, alpha=1/2': True, 'T9 half, seam at 1/2': True, 'T10 half, seam at 1/32': True}
+all pass: True
+cpu seconds: 30.7
