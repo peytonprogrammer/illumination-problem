@@ -670,3 +670,6 @@ Two perpendicular pinching passages hide no dark pair (non-effective, marked EMM
 
 ## 2026-11-30 19:46 HST: 8052 open core is room degeneration
 d271 SOUND WITH GAPS: marks near the boundary of an intact <=10-wall room are lit (non-effective, marked EMM). On 8052 it covers 173 of 9,891 labels; 9,702 labels degenerate the room and stay open. Estimates: T10 20%; W <= 20 4 to 6%.
+
+## 2026-11-30 20:37 HST: boundary route closed
+Non-effective degeneration lemmas (d270, d271) reduce T10 to primitive rank-two loci plus the L1 height bound. Closed by the same-blocker rule. Both Astras idle. Estimates: T10 17%; W <= 20 3 to 5%.
