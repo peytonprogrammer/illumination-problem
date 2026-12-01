@@ -6,9 +6,11 @@
 
 ## Result and scope
 
-**Lemma D for a full turn word, proof for review.** Fix a realizable cyclic turn word for a strictly simple orthogonal polygon without holes. Allow all its independent wall lengths to vary. Almost every room in this space lights every pair of distinct interior points. In particular, the rooms with any dark interior pair have empty interior. The proof applies at every wall count, including 22.
+**Generic illumination for a full turn word.** Fix a realizable cyclic turn word for a strictly simple orthogonal polygon without holes. Allow all its independent wall lengths to vary. Almost every room in this space lights every pair of distinct interior points. In particular, the rooms with any dark interior pair have empty interior. The proof applies at every wall count, including 22.
 
-Using the project's finite-flat description in marked gap coordinates gives the stronger conclusion. On each full-dimensional order chart the exceptional rooms lie in a finite union of proper affine subspaces. This gives a proper real algebraic exceptional set after projectivization. There is no assertion of relative generic lighting within each of those subspaces. In particular, prescribing coincidences of unrelated supporting lines can restrict the entire parameter space to an exceptional subspace.
+D18 Theorem B already proves generic illumination, including more endpoint cases. D266 independently confirmed the argument here. [D18 Theorem B](../../illumination-generalization-2026-11-06/fable/directions-2026-11-09/d18-incommensurable/exploration.md) · [D266 review](../../illumination-generalization-2026-11-06/fable/directions-2026-11-09/d266-review-lemma-d/review.md)
+
+**Conditional on the project's finite-flat description.** D132's physical classifying map and the D134 marked-algebraicity gaps still require review. On each full-dimensional order chart the exceptional rooms lie in a finite union of proper affine subspaces. This gives a proper real algebraic exceptional set after projectivization. There is no assertion of relative generic lighting within each of those subspaces. In particular, prescribing coincidences of unrelated supporting lines can restrict the entire parameter space to an exceptional subspace.
 
 ## Closest results and the projection issue
 
