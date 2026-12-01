@@ -2021,6 +2021,9 @@ For every m >= 2 a mask-8052 room of LLLRLLRLLR (10 walls) has an interior latti
 ### Real-to-lattice specialization for dark pairs (d265, SOUND WITH GAPS, 2026-11-30)
 If a strictly simple orthogonal room with real gaps has a dark pair and its wall coordinates are commensurable on one axis, then a lattice room with the same wall count has a dark pair of interior lattice points. A dark pair that exists only off the lattice needs the horizontal and vertical width-ratio fields to share an irrational algebraic number. The proof uses orbit closures (Wright 2013, 2014; Lelièvre-Monteil-Weiss) and implies d16 Corollary 1. The R22 dark pair disappears under every small nonzero shift of x = 1. Gaps: wording only (fixed marking of zeros under the deck symmetry; state the fixed-room corollary). Note: [bbbb/compactness-real-pairs.md](../../../../qclass-closure/bbbb/compactness-real-pairs.md); review: [d265](../d265-review-compactness/review.md).
 
+### Generic lighting for every turn word (d18 Theorem B, independently checked in d266, 2026-11-30)
+For every realizable orthogonal turn word, at Lebesgue-almost every wall-length choice (lengths independent over the real algebraic numbers), every pair of interior points is lit. Proof: Wright field of definition, X_min = X, Apisa-Wright Theorems 1.4 and 3.6. First stated in [d18](../d18-incommensurable/exploration.md) (unreviewed until now); restated in [bbbb/projected-dark-interior.md](../../../../qclass-closure/bbbb/projected-dark-interior.md). The stronger claim (dark rooms lie on finitely many proper affine subspaces per chart) is CONDITIONAL on the finite-flat theorem, whose input l1-pointed-chart-map.md is unreviewed. Review: [d266](../d266-review-lemma-d/review.md).
+
 ### Open core
 
 - **Open lemma.** In a room with r ≤ 8 and d ≥ 2n/3, one of the
