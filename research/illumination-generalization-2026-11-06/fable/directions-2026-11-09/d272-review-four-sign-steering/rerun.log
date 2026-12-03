@@ -1,0 +1,20 @@
+== control 1 (k=8 family, h+=7^8,h-=5^8,v+=11^8,v-=3^8)
+ g++ = factored: [7] (7 digits)
+ g-- = 390625
+ g+- = factored: [11] (9 digits)
+ g-+ = 6561
+ parities s (1, 1) t (0, 1)  grid gcd x 1 y 1
+ Lh(1/h+ + 1/h-) = 0.01377667128880945  Lv(1/v+ + 1/v-) = 0.7681990949623604
+ S tile (1, 1, 0, 8)  T tile (1, 1, 1, 7)
+ steps 2  final S tile (1, 1, 0, 8)  final T tile (1, 1, 0, 8)  distinct True  worst rounding error 0.01649081963052787
+ final S [0.505217638454337, 8.48352007686892]  T [0.49531669964622843, 8.516490819630528]
+== control 2 (h+=3^8,h-=5^8,v+=7^8,v-=11^8), T tile (8,0) -> S tile (0,8)
+ g++ = 1
+ g-- = 1
+ g+- = 1
+ g-+ = 1
+ parities s (1, 1) t (0, 0)  grid gcd x 1 y 1
+ Lh(1/h+ + 1/h-) = 0.7810779829903978  Lv(1/v+ + 1/v-) = 0.0008977832607720195
+ S tile (1, 1, 0, 8)  T tile (1, 1, 8, 0)
+ steps 16  final S tile (1, 1, 0, 8)  final T tile (1, 1, 0, 8)  distinct True  worst rounding error 0.29185196970550487
+ final S [0.21047568504801098, 8.500236104094697]  T [0.20814803029449513, 8.500231966094079]

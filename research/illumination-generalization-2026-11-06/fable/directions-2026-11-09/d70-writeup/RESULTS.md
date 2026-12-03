@@ -2145,3 +2145,13 @@ The revised [bbbb/marked-algebraicity.md](../../../../qclass-closure/bbbb/marked
   coordinator proposed that legal chords of a maximal-rectangle itinerary
   form a lattice coset. They don't: switch ordinates have unbounded
   denominators (`l1-rectangle-itineraries.md`).
+
+- **Four-sign steering lights coarse-wall pairs** (d272, 2026-12-03; SOUND, scope issues only).
+  Keywords: G1, different parity, wall gcd, affine shear, CRT, steering, four moduli, coarse walls.
+  Rescale a room by its wall gcds d_x, d_y. Two distinct interior lattice marks are lit if four
+  pairwise coprime moduli dividing gcd(d_x, d_y) meet four congruences and two strict
+  inequalities (each modulus exceeds L_h or L_v). Parity isn't used. Scope: gcd(d_x, d_y) needs at
+  least four distinct prime factors, so the G1 residue (d_x = d_y = 1) is untouched, and L_h is
+  unbounded in W. No room or wall count closes.
+  Where: `qclass-closure/bbbb/four-sign-steering.md`, `d272-review-four-sign-steering/review.md`.
+
