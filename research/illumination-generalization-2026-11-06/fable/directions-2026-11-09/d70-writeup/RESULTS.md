@@ -2155,3 +2155,12 @@ The revised [bbbb/marked-algebraicity.md](../../../../qclass-closure/bbbb/marked
   unbounded in W. No room or wall count closes.
   Where: `qclass-closure/bbbb/four-sign-steering.md`, `d272-review-four-sign-steering/review.md`.
 
+- **Axial first contacts: a dark pair needs a reflex corner beyond them** (d273, 2026-12-03; SOUND, three Low wording issues).
+  Keywords: axial first contact, cross cut, unhit reflex, ninth corner, rectangle decomposition, real coordinates.
+  From each of two interior marks draw the four axis-parallel segments to the boundary; let A be the
+  reflex corners among the eight endpoints. If every reflex corner is in A, the marks see each other
+  directly or with one bounce. So any dark pair has r >= |A| + 1. At r <= 8 this closes only |A| = 8.
+  |A| can be 0, so W <= 20 would need: a dark pair has at least 9 - |A| unhit reflex corners. In R22,
+  |A| = 4 with 5 unhit (tight at 9). One unhit reflex is open and can't be decided inside the central
+  piece (`one-hidden-reflex.md`: a lit 14-wall room shares R22's central L).
+  Where: `qclass-closure/bbbb/eight-axial-corners.md`, `d273-review-eight-axial/review.md`.
