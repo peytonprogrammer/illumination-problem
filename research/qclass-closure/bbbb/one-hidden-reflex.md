@@ -10,7 +10,7 @@ For the lit room, take the two four-cell stars and add
 
     (0,1), (3,1), and (0,−i) for 2 ≤ i ≤ H,
 
-where H is an integer at least three. The four horizontal bands have the following spans in their open interiors.
+where H is an integer at least two. The four horizontal bands have the following spans in their open interiors.
 
 | Vertical range | Horizontal span |
 |---|---|
@@ -33,13 +33,15 @@ Any legal trajectory confined to the closed central piece in the lit room would 
 
 Put e=1/(H+1) and s=2−e. Launch from S to the right and downward, with horizontal travel s per vertical unit. During the downward trip to y=−1, the reflection at x=1 sends the ray into the lower opening at x=2−s=e, moving left.
 
-Inside the width-one lower rectangle, unfold the side reflections. At its floor the unfolded abscissa is e−(H−1)s. This equals 1−e modulo two, so the physical floor contact has x=1−e. At the return to y=−1, the unfolded abscissa is e−2(H−1)s, equal to 2−3e modulo two. Folding gives x=3e and rightward motion. Since H≥3, both passages cross strictly inside (0,1).
+Inside the width-one lower rectangle, unfold the side reflections. At its floor the unfolded abscissa is e−(H−1)s. This equals 1−e modulo two, so the physical floor contact has x=1−e. At the return to y=−1, the unfolded abscissa is e−2(H−1)s, equal to 2−3e modulo two. For H≥3, folding gives x=3e and rightward motion. Both passages then cross strictly inside (0,1).
 
-Over the next two vertical units the ray traverses the width-two band [−1,1]. Its unfolded abscissa at y=1 is 3e+2s=4+e. It folds to x=e with rightward motion. The last unit of ascent runs from (e,1) to (2,2) inside the upper band, since e+s=2. All side reflections take place on open vertical walls. The floor hit and both changes of band avoid the corners.
+For H≥3, over the next two vertical units the ray traverses the width-two band [−1,1]. Its unfolded abscissa at y=1 is 3e+2s=4+e. It folds to x=e with rightward motion. The last unit of ascent runs from (e,1) to (2,2) inside the upper band, since e+s=2. All side reflections take place on open vertical walls. The floor hit and both changes of band avoid the corners.
 
-At H=3 the downward opening, floor, return opening, and upper opening have abscissas 1/4, 3/4, 3/4, and 1/4 respectively. At H=2 this formula puts the return at x=1, precisely a reflex corner. This failure concerns the specified itinerary.
+At H=3 the downward opening, floor, return opening, and upper opening have abscissas 1/4, 3/4, 3/4, and 1/4 respectively. At H=2, direction (5,−3) enters at x=1/3, reflects from the floor at x=2/3, and returns to (1,−1). Both incident cells are west of x=1, so this smooth vertical wall reverses the horizontal velocity. Over the next two upward units, the unfolded abscissa reaches 1−2(5/3)=−7/3. This folds to x=1/3 with rightward motion. The ray reaches T=(2,2) after one vertical reversal.
 
 ## Implication for the next proof
+
+**Scope.** The argument gives no bound on the surviving slope interval through another elbow, so even a general one-unhit proof would cover only |A|≥7 at r≤8.
 
 When just one reflex escapes the first contacts, cutting along disjoint marked crosses leaves rectangles and at most one L. If the L lies in an outer piece, the connecting rectangle from the axial theorem suffices. The remaining disjoint-cross case has the L between the marks and six rectangular pieces outside it.
 
